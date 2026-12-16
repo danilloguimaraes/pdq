@@ -1,0 +1,51 @@
+# Estado do produto pdq
+
+- **Pedido:** Rodar o processo no PDQ (github.com/danilloguimaraes/pdq) a partir da especificação do MVP em `docs/especificacao.md` (branch feature/recomeco-mvp), que já cobre problema, necessidades e boa parte dos casos de uso; usar como entrada em vez de refazer do zero. Tudo da primeira versão (branch develop e branches feature/issue-N) é ignorado. Quadro versionado no repositório, na branch feature/recomeco-mvp. Stack a decidir na arquitetura; preferência por Java e TypeScript, sem ser condição; Postgres já definido. Commits Conventional Commits pt-BR, uma linha, --no-verify, issue #0. Não mexer na main nem na develop. Cada validação é aprovada pelo Danillo.
+- **Issue/workitem:** #0 (sem issue no momento)
+- **Repositório:** `/home/danillo/workspace/danillo/pdq`
+- **Quadro:** `/home/danillo/workspace/danillo/pdq/docs/quadro` (dentro do repositório)
+- **Branch do produto:** `feature/recomeco-mvp` (definida pelo Danillo)
+- **Aguardando:** nada
+- **Voltas:** desenho 0/3, testes 0/3, gate 0/3
+
+## Artefatos
+
+Situação: `falta`, `em andamento`, `pronto` ou `validado`. Uma linha muda a cada gravação.
+
+| Passo | Artefato | Situação | Atualizado |
+|---|---|---|---|
+| 1 | 01-problema.md | validado | 2026-12-16 |
+| 2 | 02-necessidades.md | validado | 2026-12-16 |
+| 3 | 03-casos-de-uso/ | em andamento | 2026-12-16 |
+| 4 | 04-dominio.md | falta | |
+| 5 | 05-ux.md | falta | |
+| 6 | 06-ui.md + prototipo/ | falta | |
+| 7 | 07-arquitetura.md + adr/ + gate.json | falta | |
+| 8 | 08-plano-testes.md (parte n2n) | falta | |
+| 8 | 08-plano-testes.md (parte integração) | falta | |
+| base | fatia base (estrutura do repositório) | falta | |
+| 12 | 12-versionamento.md | falta | |
+| 13 | 13-release.md | falta | |
+
+## Fatias
+
+Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falta`, `em andamento`, `pronto`, `falhou`.
+
+| UC | Cópia de trabalho | Integração (9) | Aceitação (10) | Implementação (11) | Integrada |
+|---|---|---|---|---|---|
+
+## Validações
+
+| Ponto | Quando | Resultado | Observação |
+|---|---|---|---|
+| V1 | 2026-12-16 | ok | repassado pelo coordenador; da planilha só o Histórico, Página5 fora (S-02, N-25 ajustados) |
+
+## Histórico
+
+| Quando | Passo | Resultado | Observação |
+|---|---|---|---|
+| 2026-12-16 | preparação | quadro criado | quadro em docs/quadro, branch feature/recomeco-mvp, issue #0 |
+| 2026-12-16 | 1 | pronto | sem pergunta que bloqueia; 9 perguntas não bloqueantes com premissa |
+| 2026-12-16 | 2 | pronto | 32 necessidades, 16 RNF; V1 aguardando |
+| 2026-12-16 | 1 | ajuste | S-06 reescrito conforme P-02 (só redação) |
+| 2026-12-16 | V1 | validado | ajustes da decisão sobre a Página5 em 01 e 02 |
