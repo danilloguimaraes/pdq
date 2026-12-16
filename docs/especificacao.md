@@ -8,7 +8,7 @@ O PDQ substitui a planilha “Pdq - Frequência” por um sistema com banco Post
 
 A lista do WhatsApp continua sendo o lugar onde a turma se inscreve. Depois do jogo, o organizador cola a versão final da lista no sistema, e o sistema registra quem jogou. Os pagamentos são confirmados pelo extrato bancário que o organizador envia. A planilha deixa de ser mantida. O controle de pagamentos começa do zero, sem dívidas ou pagamentos antigos.
 
-- **Fica dentro:** cadastro de jogadores com histórico de mensalista, registro de jogos e presenças, cobranças de mensalidade e avulso, conciliação com o extrato, pagamento em dinheiro marcado à mão, acesso com usuário e senha e importação do Histórico.
+- **Fica dentro:** cadastro de jogadores, registro de jogos e presenças, cobranças de mensalidade e avulso, conciliação com o extrato, pagamento em dinheiro marcado à mão, acesso com usuário e senha e importação do Histórico.
 - **Fica fora:** inscrição pelo próprio sistema, envio de mensagens no WhatsApp e cobrança automática por PIX.
 - **Onde roda:** numa estação local, com o código versionado no GitHub. Por enquanto só o organizador usa.
 
