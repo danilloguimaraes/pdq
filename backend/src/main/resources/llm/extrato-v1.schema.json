@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "periodo": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "de": { "type": "string" },
+            "ate": { "type": "string" }
+          },
+          "required": ["de", "ate"],
+          "additionalProperties": false
+        },
+        { "type": "null" }
+      ]
+    },
+    "lancamentos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "data": { "type": "string" },
+          "natureza": {
+            "type": "string",
+            "enum": ["credito", "debito", "indefinida"]
+          },
+          "pagador": { "type": ["string", "null"] },
+          "valor": { "type": "string" },
+          "descricao": { "type": "string" }
+        },
+        "required": ["data", "natureza", "pagador", "valor", "descricao"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["periodo", "lancamentos"],
+  "additionalProperties": false
+}

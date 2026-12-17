@@ -14,8 +14,11 @@ import { TelaValores } from "../telas/t11-valores/TelaValores.tsx";
 import { TelaMensalidades } from "../telas/t12-mensalidades/TelaMensalidades.tsx";
 import { TelaCobrancas } from "../telas/t13-cobrancas/TelaCobrancas.tsx";
 import { TelaCobrancasDoJogador } from "../telas/t15-cobrancas-jogador/TelaCobrancasDoJogador.tsx";
+import { TelaConciliacao } from "../telas/t17-conciliacao/TelaConciliacao.tsx";
+import { TelaExtratos } from "../telas/t16-extratos/TelaExtratos.tsx";
 import { TelaPendencias } from "../telas/t19-pendencias/TelaPendencias.tsx";
 import { TelaPresencas } from "../telas/t20-presencas/TelaPresencas.tsx";
+import { TelaResumoConciliacao } from "../telas/t18-resumo-conciliacao/TelaResumoConciliacao.tsx";
 import { Layout } from "./Layout.tsx";
 import { TelaPendente } from "./TelaPendente.tsx";
 
@@ -42,15 +45,9 @@ export const roteador = createBrowserRouter([
       { path: "jogos/:id/lista/resumo", element: <TelaResumoLista /> },
       { path: "mensalidades", element: <TelaMensalidades /> },
       { path: "cobrancas", element: <TelaCobrancas /> },
-      { path: "extratos", element: <TelaPendente titulo="Extratos" /> },
-      {
-        path: "extratos/:id/conciliacao",
-        element: <TelaPendente titulo="Conciliação do extrato" />,
-      },
-      {
-        path: "extratos/:id/conciliacao/resumo",
-        element: <TelaPendente titulo="Resumo da conciliação" />,
-      },
+      { path: "extratos", element: <TelaExtratos /> },
+      { path: "extratos/:id/conciliacao", element: <TelaConciliacao /> },
+      { path: "extratos/:id/conciliacao/resumo", element: <TelaResumoConciliacao /> },
       { path: "pendencias", element: <TelaPendencias /> },
       { path: "presencas", element: <TelaPresencas /> },
       { path: "*", element: <TelaPendente titulo="Página não encontrada" /> },
