@@ -81,3 +81,4 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | 2026-12-17 | volta desenho 1 | pronto | 03, 04, 05, 06 e 08 alinhados; volta 2 para P-31 a P-34 |
 | 2026-12-17 | volta desenho 3 | em andamento | 07 (P-28, P-31, contrato com cobrança já dispensada, Java 21 e Node 24) e texto de UC-13 E4 em 05 |
 | 2026-12-17 | volta desenho 3 | pronto | 07 com Java 21 e Node 24, códigos e contrato de mover; gate.json atualizado; limite de 3 voltas de desenho atingido |
+| 2026-12-17 | ajuste do protótipo | pronto | foto e contatos do jogador, perfil do local, valor por N partidas (P-37) |

@@ -44,9 +44,10 @@
   <div class="tabela-moldura"><table>
     <thead><tr><th scope="col">Código</th><th scope="col">Tela</th><th scope="col">Casos de uso</th><th scope="col">Estados</th></tr></thead>
     <tbody>
-      <tr><td><a href="t03-jogadores.html">T-03</a></td><td>Jogadores</td><td>UC-02, UC-14</td><td>Sucesso, sem jogadores, busca sem resultado, carregando, erro</td></tr>
-      <tr><td><a href="t04-jogador.html">T-04</a></td><td>Jogador</td><td>UC-02, UC-11, UC-14</td><td>Cadastro vazio, edição, salvando, erro de campos, nome repetido, apelido de outro, excluir, excluir bloqueado, falha</td></tr>
-      <tr><td><a href="t05-locais.html">T-05</a></td><td>Locais</td><td>UC-03</td><td>Sucesso, vazio, carregando, nome repetido, renomear, excluir</td></tr>
+      <tr><td><a href="t03-jogadores.html">T-03</a></td><td>Jogadores</td><td>UC-02, UC-14</td><td>Sucesso (com foto ou iniciais de cada jogador), sem jogadores, busca sem resultado, carregando, erro</td></tr>
+      <tr><td><a href="t04-jogador.html">T-04</a></td><td>Jogador</td><td>UC-02, UC-11, UC-14</td><td>Edição com foto e contatos, sem foto e sem contatos, editar contatos, contato com formato inválido, trocar foto, foto inválida, remover foto, foto removida, cadastro vazio, salvando, erro de campos, nome repetido, apelido de outro, excluir, excluir bloqueado, falha</td></tr>
+      <tr><td><a href="t05-locais.html">T-05</a></td><td>Locais</td><td>UC-03</td><td>Sucesso (nome abre o perfil do local), vazio, carregando, nome repetido, renomear, excluir</td></tr>
+      <tr><td><a href="t05b-local.html">T-05b</a></td><td>Local (perfil). Tela nova, a entrar no inventário da UX</td><td>UC-03</td><td>Consulta (galeria, endereço com mapa, contatos, observações), edição, salvo, sem fotos, adicionar fotos, enviando, foto inválida, remover foto, erro de campos, falha ao salvar, carregando, erro ao carregar</td></tr>
       <tr><td><a href="t11-valores.html">T-11</a></td><td>Valores</td><td>UC-07</td><td>Sucesso, vazio, carregando, nova vigência, erro de campos, vigência repetida</td></tr>
     </tbody>
   </table></div>
@@ -68,7 +69,7 @@
   <div class="tabela-moldura"><table>
     <thead><tr><th scope="col">Código</th><th scope="col">Tela</th><th scope="col">Casos de uso</th><th scope="col">Estados</th></tr></thead>
     <tbody>
-      <tr><td><a href="t12-mensalidades.html">T-12</a></td><td>Gerar mensalidades</td><td>UC-08</td><td>Vazio, montando prévia, prévia, gerando, sucesso, nada a gerar, sem vigente, sem mensalistas, falha</td></tr>
+      <tr><td><a href="t12-mensalidades.html">T-12</a></td><td>Gerar mensalidades</td><td>UC-08</td><td>Vazio, montando prévia, prévia ("R$ 80,00 por 5 partidas", quintas realizadas e previstas), prévia de mês futuro, gerando, sucesso, nada a gerar, sem vigente, sem mensalistas, falha</td></tr>
       <tr><td><a href="t13-cobrancas.html">T-13</a></td><td>Cobranças em aberto</td><td>UC-11, UC-09, UC-12</td><td>Sucesso, vazio, filtro sem resultado, carregando, erro, pagamento registrado</td></tr>
       <tr><td><a href="t15-cobrancas-jogador.html">T-15</a></td><td>Cobranças do jogador</td><td>UC-11, UC-09, UC-12</td><td>Sucesso, vazio, carregando, erro; excluir pagamento em dinheiro com confirmação e sucesso nos três casos (paga volta a aberta, aberta segue aberta, dispensada segue dispensada), excluindo, falha na exclusão</td></tr>
       <tr><td><a href="d01-pagamento.html">D-01</a></td><td>Pagamento em dinheiro (diálogo)</td><td>UC-09</td><td>Preenchido, registrando, valor acima, data futura, falha</td></tr>
@@ -110,6 +111,7 @@ T-08 (aberto)    ─> T-09 ─> T-10 ─> T-08
 T-08 (conferido) ─> T-09 (substituição) ─> T-10 (substituição) ─> T-08 | T-19
 T-08 ─> T-04 · T-09 ─> T-11 (link do erro de valor de avulso)
 T-03 ─> T-04 ─> T-20 | T-15 · T-20 ─> T-08
+T-05 ─> T-05b (nome do local) ─> T-05
 T-13 ─> D-01 | D-02 | T-15 · T-15 ─> D-01 | D-02 | T-08
 T-12 ─> T-13 | T-11 | T-03
 T-16 ─> enviar ─> T-17 (lendo) ─> T-18 ─> T-16

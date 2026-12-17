@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-12 Gerar mensalidades</strong> (UC-08)
   <span class="estados">Estados:
-    <a href="#vazio">Vazio</a><a href="#montando">Montando prévia</a><a href="#previa">Prévia</a><a href="#gerando">Gerando</a><a href="#sucesso">Sucesso</a><a href="#nada">Nada a gerar</a><a href="#sem-vigente">Sem vigente</a><a href="#sem-mensalistas">Sem mensalistas</a><a href="#falha">Falha</a>
+    <a href="#vazio">Vazio</a><a href="#montando">Montando prévia</a><a href="#previa">Prévia</a><a href="#previa-futuro">Prévia de mês futuro</a><a href="#gerando">Gerando</a><a href="#sucesso">Sucesso</a><a href="#nada">Nada a gerar</a><a href="#sem-vigente">Sem vigente</a><a href="#sem-mensalistas">Sem mensalistas</a><a href="#falha">Falha</a>
   </span>
 </div>
 <div class="app">
@@ -51,21 +51,38 @@
 
   <!-- Prévia -->
   <section class="estado" id="previa">
-    <span class="rotulo-estado">Estado: prévia (RN-36 a RN-40, CA-51, CA-52, CA-54)</span>
+    <span class="rotulo-estado">Estado: prévia com "valor por N partidas" (RN-36 a RN-40, CA-51, CA-52, CA-54)</span>
     <form class="barra-filtros">
       <div class="campo"><label for="m3">Mês de referência</label><input id="m3" value="12/2026" size="8"></div>
       <button class="btn sec">Ver prévia</button>
     </form>
+    <section class="cartao" aria-labelledby="mp1">
+      <div class="destaque-mensalidade">
+        <div>
+          <h2 id="mp1" style="margin-bottom:4px">Mensalidade de 12/2026</h2>
+          <p class="numero-grande por-partidas" style="margin:0">R$ 80,00 por 5 partidas</p>
+        </div>
+        <p class="fraco" style="margin:0">Vencimento 10/12/2026</p>
+      </div>
+      <p style="margin:8px 0 0">5 quintas em 12/2026: <strong>3 realizadas</strong> e <strong>2 previstas</strong>.</p>
+      <ul class="lista-quintas" aria-label="Quintas de 12/2026">
+        <li>03/12 · realizada</li>
+        <li>10/12 · realizada</li>
+        <li>17/12 · realizada</li>
+        <li class="prevista">24/12 · prevista</li>
+        <li class="prevista">31/12 · prevista</li>
+      </ul>
+    </section>
     <div class="msg aviso" role="status"><strong>Alertas</strong><ul><li>Juca está como mensalista e tem posição padrão goleiro.</li></ul></div>
     <div class="grade-2">
       <section class="cartao">
         <h2>Vão receber (3)</h2>
         <table>
-          <thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Valor</th><th scope="col">Vencimento</th></tr></thead>
+          <thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
           <tbody>
-            <tr><td>Juca</td><td class="valor">R$ 80,00</td><td>10/12/2026</td></tr>
-            <tr><td>Naaldi</td><td class="valor">R$ 80,00</td><td>10/12/2026</td></tr>
-            <tr><td>Tiago</td><td class="valor">R$ 80,00</td><td>10/12/2026</td></tr>
+            <tr><td>Juca</td><td class="valor">R$ 80,00 por 5 partidas</td><td>10/12/2026</td></tr>
+            <tr><td>Naaldi</td><td class="valor">R$ 80,00 por 5 partidas</td><td>10/12/2026</td></tr>
+            <tr><td>Tiago</td><td class="valor">R$ 80,00 por 5 partidas</td><td>10/12/2026</td></tr>
           </tbody>
           <tfoot><tr><td>Total</td><td class="valor">R$ 240,00</td><td></td></tr></tfoot>
         </table>
@@ -79,6 +96,48 @@
       </section>
     </div>
     <div class="acoes"><a class="btn" href="#sucesso">Gerar 3 mensalidades</a></div>
+    <p class="nota-proto">Premissa deste passo: a quantidade de partidas é o número de quintas do mês de referência com jogo. "Realizada" é quinta que já tem jogo registrado (aberto ou conferido; 17/12 está aberto). "Prevista" é quinta que ainda não chegou. Quinta que já passou sem jogo não conta. Num mês sem nenhum jogo ainda, todas as quintas do mês contam como previstas (ver o estado "Prévia de mês futuro"). A cobrança gerada guarda o número mostrado aqui. Cada quinta tem a palavra "realizada" ou "prevista", e a prevista tem borda tracejada: a borda não é o único sinal.</p>
+  </section>
+
+  <!-- Prévia de mês futuro -->
+  <section class="estado" id="previa-futuro">
+    <span class="rotulo-estado">Estado: prévia de mês futuro, sem jogo ainda (A2, CA-57)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m8">Mês de referência</label><input id="m8" value="01/2027" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+    <section class="cartao" aria-labelledby="mp2">
+      <div class="destaque-mensalidade">
+        <div>
+          <h2 id="mp2" style="margin-bottom:4px">Mensalidade de 01/2027</h2>
+          <p class="numero-grande por-partidas" style="margin:0">R$ 90,00 por 4 partidas</p>
+        </div>
+        <p class="fraco" style="margin:0">Vencimento 10/01/2027</p>
+      </div>
+      <p style="margin:8px 0 0">4 quintas em 01/2027, todas <strong>previstas</strong>. Ainda não há jogo registrado neste mês.</p>
+      <ul class="lista-quintas" aria-label="Quintas de 01/2027">
+        <li class="prevista">07/01 · prevista</li>
+        <li class="prevista">14/01 · prevista</li>
+        <li class="prevista">21/01 · prevista</li>
+        <li class="prevista">28/01 · prevista</li>
+      </ul>
+    </section>
+    <div class="msg aviso" role="status"><strong>Alertas</strong><ul><li>Juca está como mensalista e tem posição padrão goleiro.</li></ul></div>
+    <section class="cartao">
+      <h2>Vão receber (4)</h2>
+      <table>
+        <thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
+        <tbody>
+          <tr><td>Bruno Lima</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
+          <tr><td>Juca</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
+          <tr><td>Naaldi</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
+          <tr><td>Tiago</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="valor">R$ 360,00</td><td></td></tr></tfoot>
+      </table>
+    </section>
+    <div class="acoes"><a class="btn" href="#sucesso">Gerar 4 mensalidades</a></div>
+    <p class="nota-proto">O valor de 01/2027 vem da vigência de 01/01/2027 em T-11 (R$ 90,00).</p>
   </section>
 
   <!-- Gerando -->

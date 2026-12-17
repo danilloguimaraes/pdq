@@ -391,6 +391,45 @@ details.grupo-recolhivel > .conteudo { padding: 0 var(--esp-4) var(--esp-4); }
 .caixa-entrada input { width: 100%; }
 .caixa-entrada .btn { width: 100%; justify-content: center; }
 
+/* ---------- Foto do jogador (miniatura redonda ou iniciais) ---------- */
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex: none; object-fit: cover;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cor-neutra); color: var(--cor-texto); border: 1px solid var(--cor-borda);
+  font-size: var(--texto-xs); font-weight: var(--peso-titulo); line-height: 1; letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.avatar.grande { width: 96px; height: 96px; font-size: var(--texto-xl); }
+.com-avatar { display: flex; align-items: center; gap: var(--esp-2); }
+.perfil-topo { display: flex; align-items: center; gap: var(--esp-4); }
+.perfil-topo .foto-acoes { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-1); }
+
+/* ---------- Contatos ---------- */
+.contatos { display: grid; grid-template-columns: max-content 1fr; gap: var(--esp-2) var(--esp-4); margin: 0 0 var(--esp-3); }
+.contatos dt { color: var(--cor-texto-2); }
+.contatos dd { margin: 0; font-weight: var(--peso-forte); overflow-wrap: anywhere; }
+
+/* ---------- Mensalidade por partidas (T-12) ---------- */
+.por-partidas { font-weight: var(--peso-titulo); }
+.destaque-mensalidade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-3) var(--esp-5); align-items: flex-end; }
+.lista-quintas { list-style: none; margin: var(--esp-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.lista-quintas li { border: 1px solid var(--cor-borda-campo); border-radius: var(--raio-1); padding: 2px var(--esp-2); font-size: var(--texto-sm); font-variant-numeric: tabular-nums; background: var(--cor-superficie); }
+.lista-quintas li.prevista { border-style: dashed; }
+
+/* ---------- Galeria do local (T-05b) ---------- */
+.galeria .principal { margin: 0 0 var(--esp-3); }
+.galeria .principal img { display: block; width: 100%; max-width: 640px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio-2); border: 1px solid var(--cor-borda); }
+.galeria .principal figcaption { font-size: var(--texto-sm); color: var(--cor-texto-2); margin-top: var(--esp-1); }
+.miniaturas { list-style: none; margin: 0 0 var(--esp-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--esp-3); }
+.miniaturas li { display: flex; flex-direction: column; align-items: center; gap: var(--esp-1); }
+.miniaturas .mini { padding: 0; border: 1px solid var(--cor-borda-campo); border-radius: var(--raio-1); background: none; cursor: pointer; line-height: 0; }
+.miniaturas .mini img { width: 96px; height: 72px; object-fit: cover; border-radius: var(--raio-1); }
+.miniaturas .mini[aria-current="true"] { outline: 3px solid var(--cor-primaria); outline-offset: 2px; }
+.miniaturas .marca-atual { font-size: var(--texto-xs); font-weight: var(--peso-titulo); color: var(--cor-primaria); }
+.envio-fotos { list-style: none; margin: 0 0 var(--esp-3); padding: 0; }
+.envio-fotos li { display: grid; grid-template-columns: 96px 1fr; gap: var(--esp-3); align-items: start; padding: var(--esp-2) 0; border-bottom: 1px solid var(--cor-borda); }
+.envio-fotos img { width: 96px; height: 72px; object-fit: cover; border-radius: var(--raio-1); border: 1px solid var(--cor-borda); }
+
 /* ---------- Índice ---------- */
 .indice main { margin: 0 auto; }
 .indice table td:first-child { white-space: nowrap; font-weight: var(--peso-forte); }

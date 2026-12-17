@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-04 Jogador</strong> (UC-02, UC-11, UC-14)
   <span class="estados">Estados:
-    <a href="#edicao">Edição</a><a href="#cadastro">Cadastro (vazio)</a><a href="#salvando">Salvando</a><a href="#erro-campos">Erro de campos</a><a href="#nome-repetido">Nome repetido</a><a href="#apelido-outro">Apelido de outro</a><a href="#tipo-mudou">Tipo alterado</a><a href="#salvo">Salvo</a><a href="#excluir">Excluir</a><a href="#excluir-bloqueado">Excluir bloqueado</a><a href="#falha">Falha</a>
+    <a href="#edicao">Edição (com contatos)</a><a href="#sem-contatos">Sem foto e sem contatos</a><a href="#contatos-editar">Editar contatos</a><a href="#contatos-erro">Contato com formato inválido</a><a href="#foto-trocar">Trocar foto</a><a href="#foto-erro">Foto inválida</a><a href="#foto-remover">Remover foto</a><a href="#foto-removida">Foto removida</a><a href="#cadastro">Cadastro (vazio)</a><a href="#salvando">Salvando</a><a href="#erro-campos">Erro de campos</a><a href="#nome-repetido">Nome repetido</a><a href="#apelido-outro">Apelido de outro</a><a href="#tipo-mudou">Tipo alterado</a><a href="#salvo">Salvo</a><a href="#excluir">Excluir</a><a href="#excluir-bloqueado">Excluir bloqueado</a><a href="#falha">Falha</a>
   </span>
 </div>
 <div class="app">
@@ -31,11 +31,18 @@
 <main>
   <p class="pequeno"><a href="t03-jogadores.html">Jogadores</a> ›</p>
 
-  <!-- Edição (sucesso) -->
+  <!-- Edição (sucesso), com foto e contatos -->
   <section class="estado padrao" id="edicao">
-    <span class="rotulo-estado">Estado: sucesso, modo edição (A1)</span>
+    <span class="rotulo-estado">Estado: sucesso, modo edição (A1), com foto e contatos</span>
     <div class="cabecalho">
-      <div><h1>Carlos Alberto</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p></div>
+      <div class="perfil-topo">
+        <img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto">
+        <div>
+          <h1>Carlos Alberto</h1>
+          <p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p>
+          <div class="acoes" style="margin-top:4px"><a class="btn link peq" href="#foto-trocar">Trocar foto</a><a class="btn link peq" href="#foto-remover">Remover foto</a></div>
+        </div>
+      </div>
       <div class="acoes">
         <a class="btn sec" href="t20-presencas.html">Presenças e faltas</a>
         <a class="btn sec" href="t15-cobrancas-jogador.html">Cobranças</a>
@@ -53,26 +60,163 @@
         <div class="campo"><label for="c1">Convidado por</label><input id="c1" type="search" value="Naaldi"><span class="ajuda">Opcional. Busque entre os jogadores.</span></div>
         <div class="acoes"><button class="btn" type="submit">Salvar</button><a class="btn link" href="t03-jogadores.html">Cancelar</a></div>
       </form>
-      <section class="cartao">
-        <h2>Apelidos</h2>
-        <table>
-          <thead><tr><th scope="col">Apelido</th><th scope="col">Origem</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
-          <tbody>
-            <tr><td>Alemão</td><td>lista</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
-            <tr><td>Carlão</td><td>migração</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
-          </tbody>
-        </table>
-        <div class="linha-campos" style="margin-top:12px;align-items:flex-end">
-          <div class="campo" style="margin-bottom:0"><label for="a1">Novo apelido</label><input id="a1"></div>
-          <button class="btn sec">Adicionar</button>
-        </div>
-      </section>
+      <div>
+        <section class="cartao" aria-labelledby="ct1">
+          <div class="cabecalho" style="margin-bottom:8px"><h2 id="ct1" style="margin:0">Contatos</h2><a class="btn sec peq" href="#contatos-editar">Editar contatos</a></div>
+          <dl class="contatos">
+            <dt>Telefone</dt><dd><a href="tel:+5511912345678">(11) 91234-5678</a></dd>
+            <dt>E-mail</dt><dd><a href="mailto:carlos.alberto@exemplo.com">carlos.alberto@exemplo.com</a></dd>
+            <dt>WhatsApp</dt><dd><a href="https://wa.me/5511912345678" target="_blank" rel="noopener">(11) 91234-5678<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+            <dt>Instagram</dt><dd><a href="https://www.instagram.com/carlos.alberto.exemplo" target="_blank" rel="noopener">@carlos.alberto.exemplo<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+            <dt>Facebook</dt><dd><a href="https://www.facebook.com/carlos.alberto.exemplo" target="_blank" rel="noopener">facebook.com/carlos.alberto.exemplo<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+          </dl>
+          <p class="nota-proto">Modo de consulta: cada contato preenchido vira link (telefone: tel:, e-mail: mailto:, WhatsApp: https://wa.me/55DDDNÚMERO, Instagram, Facebook e LinkedIn: endereço do perfil). Contato vazio não aparece. Aqui o LinkedIn está vazio; quando preenchido, aparece como "linkedin.com/in/usuario" com link para https://www.linkedin.com/in/usuario. Links de perfil e WhatsApp abrem em nova aba.</p>
+        </section>
+        <section class="cartao">
+          <h2>Apelidos</h2>
+          <table>
+            <thead><tr><th scope="col">Apelido</th><th scope="col">Origem</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+            <tbody>
+              <tr><td>Alemão</td><td>lista</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
+              <tr><td>Carlão</td><td>migração</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
+            </tbody>
+          </table>
+          <div class="linha-campos" style="margin-top:12px;align-items:flex-end">
+            <div class="campo" style="margin-bottom:0"><label for="a1">Novo apelido</label><input id="a1"></div>
+            <button class="btn sec">Adicionar</button>
+          </div>
+        </section>
+      </div>
     </div>
     <section class="cartao">
       <h2>Situação</h2>
       <p>Jogador ativo. Inativo não recebe mensalidade, mas continua sendo reconhecido nas listas e nos extratos.</p>
       <div class="acoes"><button class="btn sec">Inativar</button><a class="btn perigo-sec" href="#excluir">Excluir jogador</a></div>
     </section>
+  </section>
+
+  <!-- Sem foto e sem contatos -->
+  <section class="estado" id="sem-contatos">
+    <span class="rotulo-estado">Estado: vazio, sem foto e sem contatos</span>
+    <div class="cabecalho">
+      <div class="perfil-topo">
+        <span class="avatar grande" role="img" aria-label="Fábio Costa">FC</span>
+        <div>
+          <h1>Fábio Costa</h1>
+          <p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p>
+          <div class="acoes" style="margin-top:4px"><a class="btn link peq" href="#foto-trocar">Adicionar foto</a></div>
+        </div>
+      </div>
+      <div class="acoes">
+        <a class="btn sec" href="t20-presencas.html">Presenças e faltas</a>
+        <a class="btn sec" href="t15-cobrancas-jogador.html">Cobranças</a>
+      </div>
+    </div>
+    <div class="grade-2">
+      <section class="cartao" aria-labelledby="ct2">
+        <h2 id="ct2">Contatos</h2>
+        <div class="vazio" style="padding:16px">
+          <p>Nenhum contato cadastrado.</p>
+          <a class="btn sec" href="#contatos-editar">Adicionar contatos</a>
+        </div>
+      </section>
+      <section class="cartao">
+        <h2>Apelidos</h2>
+        <table><tbody><tr><td>Fabinho</td><td>lista</td><td class="valor"><button class="btn link peq">Remover</button></td></tr></tbody></table>
+      </section>
+    </div>
+    <p class="nota-proto">Sem foto, o perfil e a lista mostram as iniciais do nome sobre fundo neutro. Dados e Situação seguem como no estado Edição (omitidos aqui).</p>
+  </section>
+
+  <!-- Editar contatos -->
+  <section class="estado" id="contatos-editar">
+    <span class="rotulo-estado">Estado: edição de contatos (todos opcionais)</span>
+    <div class="cabecalho"><div class="perfil-topo"><img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto"><h1>Carlos Alberto</h1></div></div>
+    <form class="cartao" style="max-width:640px" aria-labelledby="ct3">
+      <h2 id="ct3">Contatos</h2>
+      <p class="fraco pequeno">Todos os campos são opcionais. Campo vazio não aparece no perfil.</p>
+      <div class="campo"><label for="ce1">Telefone</label><input id="ce1" type="tel" autocomplete="tel" value="(11) 91234-5678" aria-describedby="ce1a"><span class="ajuda" id="ce1a">Com DDD, como (11) 91234-5678.</span></div>
+      <div class="campo"><label for="ce2">E-mail</label><input id="ce2" type="email" autocomplete="email" value="carlos.alberto@exemplo.com"></div>
+      <div class="campo"><label for="ce3">WhatsApp</label><input id="ce3" type="tel" value="(11) 91234-5678" aria-describedby="ce3a"><span class="ajuda" id="ce3a">Número com DDD. Pode ser o mesmo do telefone.</span></div>
+      <div class="campo"><label for="ce4">Instagram</label><input id="ce4" value="@carlos.alberto.exemplo" aria-describedby="ce4a"><span class="ajuda" id="ce4a">Usuário, com ou sem @, ou o endereço do perfil.</span></div>
+      <div class="campo"><label for="ce5">LinkedIn</label><input id="ce5" value="" aria-describedby="ce5a"><span class="ajuda" id="ce5a">Endereço do perfil, como linkedin.com/in/usuario.</span></div>
+      <div class="campo"><label for="ce6">Facebook</label><input id="ce6" value="facebook.com/carlos.alberto.exemplo" aria-describedby="ce6a"><span class="ajuda" id="ce6a">Endereço do perfil ou usuário.</span></div>
+      <div class="acoes"><a class="btn" href="#salvo">Salvar</a><a class="btn link" href="#edicao">Cancelar</a></div>
+    </form>
+  </section>
+
+  <!-- Contato com formato inválido -->
+  <section class="estado" id="contatos-erro">
+    <span class="rotulo-estado">Estado: erro de formato, e-mail e telefone inválidos</span>
+    <div class="cabecalho"><div class="perfil-topo"><img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto"><h1>Carlos Alberto</h1></div></div>
+    <form class="cartao" style="max-width:640px" aria-labelledby="ct4">
+      <h2 id="ct4">Contatos</h2>
+      <div class="msg erro" role="alert">Corrija os campos marcados. Nada foi salvo.</div>
+      <div class="campo erro"><label for="cx1">Telefone</label><input id="cx1" type="tel" value="1234-56" aria-invalid="true" aria-describedby="cx1e"><span class="msg-campo" id="cx1e">Informe o telefone com DDD, como (11) 91234-5678.</span></div>
+      <div class="campo erro"><label for="cx2">E-mail</label><input id="cx2" type="email" value="carlos.alberto@" aria-invalid="true" aria-describedby="cx2e"><span class="msg-campo" id="cx2e">Informe um e-mail válido, como nome@exemplo.com.</span></div>
+      <div class="campo"><label for="cx3">WhatsApp</label><input id="cx3" type="tel" value="(11) 91234-5678"></div>
+      <div class="campo"><label for="cx4">Instagram</label><input id="cx4" value="@carlos.alberto.exemplo"></div>
+      <div class="campo"><label for="cx5">LinkedIn</label><input id="cx5" value=""></div>
+      <div class="campo"><label for="cx6">Facebook</label><input id="cx6" value="facebook.com/carlos.alberto.exemplo"></div>
+      <div class="acoes"><button class="btn">Salvar</button><a class="btn link" href="#edicao">Cancelar</a></div>
+    </form>
+    <p class="nota-proto">Os erros aparecem ao salvar. Borda de 2 px e mensagem escrita, ligada ao campo por aria-describedby. O WhatsApp segue a mesma regra do telefone. Os textos das mensagens são premissa deste passo.</p>
+  </section>
+
+  <!-- Trocar foto -->
+  <section class="estado" id="foto-trocar">
+    <span class="rotulo-estado">Estado: trocar ou adicionar foto</span>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <form class="cartao" style="max-width:560px" aria-labelledby="cf1">
+      <h2 id="cf1">Foto</h2>
+      <div class="perfil-topo" style="margin-bottom:16px">
+        <img class="avatar grande" src="fotos/jogador-1.svg" alt="Foto atual de Carlos Alberto">
+        <p class="fraco pequeno" style="margin:0">A foto aparece recortada em círculo no perfil e na lista de jogadores.</p>
+      </div>
+      <div class="campo"><label for="ff1">Nova foto</label><input id="ff1" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="ff1a"><span class="ajuda" id="ff1a">JPG, PNG ou WebP, até 5 MB.</span></div>
+      <div class="acoes"><a class="btn" href="#salvo">Salvar foto</a><a class="btn link" href="#edicao">Cancelar</a></div>
+    </form>
+    <p class="nota-proto">Enquanto a foto é enviada, o botão mostra "Enviando foto…" desabilitado. Sem foto, o link do perfil se chama "Adicionar foto" e abre este mesmo formulário.</p>
+  </section>
+
+  <!-- Foto inválida -->
+  <section class="estado" id="foto-erro">
+    <span class="rotulo-estado">Estado: erro, foto inválida</span>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <form class="cartao" style="max-width:560px" aria-labelledby="cf2">
+      <h2 id="cf2">Foto</h2>
+      <div class="campo erro"><label for="ff2">Nova foto</label><input id="ff2" type="file" accept="image/jpeg,image/png,image/webp" aria-invalid="true" aria-describedby="ff2e ff2a"><span class="pequeno">Arquivo escolhido: <span class="mono">contrato.pdf</span></span><span class="msg-campo" id="ff2e">Use uma imagem JPG, PNG ou WebP de até 5 MB.</span><span class="ajuda" id="ff2a">A foto atual continua.</span></div>
+      <div class="acoes"><button class="btn">Salvar foto</button><a class="btn link" href="#edicao">Cancelar</a></div>
+    </form>
+  </section>
+
+  <!-- Remover foto -->
+  <section class="estado" id="foto-remover">
+    <span class="rotulo-estado">Estado: confirmação, remover foto</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="drf" aria-describedby="drfc">
+        <header><h2 id="drf">Remover foto</h2></header>
+        <div class="corpo"><p id="drfc">Remover a foto de Carlos Alberto? No lugar dela aparecem as iniciais do nome.</p></div>
+        <footer><a class="btn sec" href="#edicao">Cancelar</a><a class="btn perigo" href="#foto-removida">Remover foto</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foto removida -->
+  <section class="estado" id="foto-removida">
+    <span class="rotulo-estado">Estado: sucesso, foto removida</span>
+    <div class="msg sucesso" role="status">Foto removida.</div>
+    <div class="cabecalho">
+      <div class="perfil-topo">
+        <span class="avatar grande" role="img" aria-label="Carlos Alberto">CA</span>
+        <div>
+          <h1>Carlos Alberto</h1>
+          <p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p>
+          <div class="acoes" style="margin-top:4px"><a class="btn link peq" href="#foto-trocar">Adicionar foto</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="fraco pequeno">Ao salvar uma foto nova, a mensagem é "Foto salva."</p>
   </section>
 
   <!-- Cadastro (vazio) -->
@@ -89,6 +233,16 @@
         </fieldset>
         <div class="campo"><label for="p2">Posição padrão</label><select id="p2"><option selected>Não informada</option><option>Linha</option><option>Goleiro</option></select></div>
         <div class="campo"><label for="c2">Convidado por</label><input id="c2" type="search" placeholder="Buscar jogador"><span class="ajuda">Opcional.</span></div>
+        <div class="campo"><label for="fc2">Foto</label><input id="fc2" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="fc2a"><span class="ajuda" id="fc2a">Opcional. JPG, PNG ou WebP, até 5 MB.</span></div>
+        <fieldset><legend>Contatos</legend>
+          <p class="ajuda pequeno fraco">Todos opcionais.</p>
+          <div class="campo"><label for="k1">Telefone</label><input id="k1" type="tel"></div>
+          <div class="campo"><label for="k2">E-mail</label><input id="k2" type="email"></div>
+          <div class="campo"><label for="k3">WhatsApp</label><input id="k3" type="tel"></div>
+          <div class="campo"><label for="k4">Instagram</label><input id="k4"></div>
+          <div class="campo"><label for="k5">LinkedIn</label><input id="k5"></div>
+          <div class="campo"><label for="k6">Facebook</label><input id="k6"></div>
+        </fieldset>
         <div class="acoes"><a class="btn" href="t03-jogadores.html#cadastrado">Salvar</a><a class="btn link" href="t03-jogadores.html">Cancelar</a></div>
       </form>
       <section class="cartao">
@@ -186,8 +340,8 @@
   <section class="estado" id="salvo">
     <span class="rotulo-estado">Estado: sucesso</span>
     <div class="msg sucesso" role="status">Alterações salvas.</div>
-    <p class="fraco">Outras mensagens de sucesso desta tela: "Jogador inativado." · "Jogador reativado."</p>
-    <div class="cabecalho"><div><h1>Carlos Alberto</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Mensalista · Linha</p></div></div>
+    <p class="fraco">Outras mensagens de sucesso desta tela: "Jogador inativado." · "Jogador reativado." · "Foto salva." · "Foto removida."</p>
+    <div class="cabecalho"><div class="perfil-topo"><img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto"><div><h1>Carlos Alberto</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p></div></div></div>
   </section>
 
   <!-- Excluir -->

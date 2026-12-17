@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-05b Local</strong> (UC-03; tela nova, ainda fora do inventário da UX)
+  <span class="estados">Estados:
+    <a href="#consulta">Consulta</a><a href="#edicao">Edição</a><a href="#salvo">Salvo</a><a href="#sem-fotos">Sem fotos</a><a href="#adicionar-fotos">Adicionar fotos</a><a href="#enviando">Enviando fotos</a><a href="#foto-erro">Foto inválida</a><a href="#remover-foto">Remover foto</a><a href="#erro-campos">Erro de campos</a><a href="#falha">Falha ao salvar</a><a href="#carregando">Carregando</a><a href="#erro">Erro ao carregar</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html" aria-current="page">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <p class="pequeno">Configurações › <a href="t05-locais.html">Locais</a> ›</p>
+
+  <!-- Consulta -->
+  <section class="estado padrao" id="consulta">
+    <span class="rotulo-estado">Estado: sucesso, consulta</span>
+    <div class="cabecalho">
+      <div><h1>Fair Play</h1><p class="sub">45 jogos neste local</p></div>
+      <a class="btn" href="#edicao">Editar</a>
+    </div>
+    <div class="grade-2">
+      <section class="cartao galeria" aria-labelledby="g1">
+        <div class="cabecalho" style="margin-bottom:8px"><h2 id="g1" style="margin:0">Fotos (4)</h2><a class="btn sec peq" href="#adicionar-fotos">Adicionar fotos</a></div>
+        <figure class="principal">
+          <img src="fotos/local-1.svg" alt="Quadra 2 vista de cima, com as marcações do campo">
+          <figcaption>Quadra 2 vista de cima · foto 1 de 4</figcaption>
+        </figure>
+        <ul class="miniaturas" aria-label="Miniaturas das fotos">
+          <li><button class="mini" type="button" aria-current="true"><img src="fotos/local-1.svg" alt="Quadra 2 vista de cima, com as marcações do campo"></button><span class="marca-atual">Em destaque</span><a class="btn link peq" href="#remover-foto">Remover<span class="so-leitor"> foto 1</span></a></li>
+          <li><button class="mini" type="button"><img src="fotos/local-2.svg" alt="Fachada e entrada do Fair Play"></button><a class="btn link peq" href="#remover-foto">Remover<span class="so-leitor"> foto 2</span></a></li>
+          <li><button class="mini" type="button"><img src="fotos/local-3.svg" alt="Vestiário com bancos e cabides"></button><a class="btn link peq" href="#remover-foto">Remover<span class="so-leitor"> foto 3</span></a></li>
+          <li><button class="mini" type="button"><img src="fotos/local-4.svg" alt="Estacionamento ao lado da quadra"></button><a class="btn link peq" href="#remover-foto">Remover<span class="so-leitor"> foto 4</span></a></li>
+        </ul>
+        <p class="nota-proto">No produto, clicar numa miniatura põe a foto em destaque. A miniatura em destaque tem contorno e a marca escrita "Em destaque". O texto alternativo de cada foto é a legenda dada ao enviar.</p>
+      </section>
+      <div>
+        <section class="cartao" aria-labelledby="e1">
+          <h2 id="e1">Endereço</h2>
+          <address style="font-style:normal">Rua das Acácias, 1200 – Jardim Exemplo<br>São Paulo – SP, 04000-000</address>
+          <p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20das%20Ac%C3%A1cias%2C%201200%2C%20S%C3%A3o%20Paulo%20SP" target="_blank" rel="noopener">Abrir no mapa<span class="so-leitor"> (abre em nova aba)</span></a></p>
+        </section>
+        <section class="cartao" aria-labelledby="k1">
+          <h2 id="k1">Contatos</h2>
+          <dl class="contatos">
+            <dt>Telefone</dt><dd><a href="tel:+551134567890">(11) 3456-7890</a></dd>
+            <dt>WhatsApp</dt><dd><a href="https://wa.me/5511987654321" target="_blank" rel="noopener">(11) 98765-4321<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+            <dt>E-mail</dt><dd><a href="mailto:reservas@fairplay.exemplo">reservas@fairplay.exemplo</a></dd>
+            <dt>Site</dt><dd><a href="https://fairplay.exemplo" target="_blank" rel="noopener">fairplay.exemplo<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+            <dt>Instagram</dt><dd><a href="https://www.instagram.com/fairplay.society.exemplo" target="_blank" rel="noopener">@fairplay.society.exemplo<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+          </dl>
+          <p class="fraco pequeno">Contato vazio não aparece.</p>
+        </section>
+        <section class="cartao" aria-labelledby="o1">
+          <h2 id="o1">Observações</h2>
+          <p>Quadra 2, coberta. Reserva fixa às quintas, das 20h às 22h.</p>
+          <p>Estacionamento gratuito na rua de trás. O local não empresta coletes.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Edição -->
+  <section class="estado" id="edicao">
+    <span class="rotulo-estado">Estado: edição</span>
+    <div class="cabecalho"><div><h1>Fair Play</h1><p class="sub">45 jogos neste local</p></div></div>
+    <form class="cartao" style="max-width:720px">
+      <h2>Dados do local</h2>
+      <div class="campo"><label for="ln1">Nome</label><input id="ln1" value="Fair Play"></div>
+      <fieldset><legend>Endereço</legend>
+        <div class="campo"><label for="le1">Endereço</label><textarea id="le1" style="min-height:72px;font-family:var(--fonte)" aria-describedby="le1a">Rua das Acácias, 1200 – Jardim Exemplo
+São Paulo – SP, 04000-000</textarea><span class="ajuda" id="le1a">Opcional. O link "Abrir no mapa" usa este texto.</span></div>
+      </fieldset>
+      <fieldset><legend>Contatos</legend>
+        <p class="ajuda pequeno fraco">Todos opcionais. Campo vazio não aparece no perfil.</p>
+        <div class="linha-campos">
+          <div class="campo"><label for="lc1">Telefone</label><input id="lc1" type="tel" value="(11) 3456-7890"></div>
+          <div class="campo"><label for="lc2">WhatsApp</label><input id="lc2" type="tel" value="(11) 98765-4321"></div>
+        </div>
+        <div class="campo"><label for="lc3">E-mail</label><input id="lc3" type="email" value="reservas@fairplay.exemplo"></div>
+        <div class="campo"><label for="lc4">Site</label><input id="lc4" type="url" value="https://fairplay.exemplo"></div>
+        <div class="campo"><label for="lc5">Instagram</label><input id="lc5" value="@fairplay.society.exemplo" aria-describedby="lc5a"><span class="ajuda" id="lc5a">Usuário, com ou sem @, ou o endereço do perfil.</span></div>
+      </fieldset>
+      <div class="campo"><label for="lo1">Observações</label><textarea id="lo1" style="min-height:96px;font-family:var(--fonte)">Quadra 2, coberta. Reserva fixa às quintas, das 20h às 22h.
+Estacionamento gratuito na rua de trás. O local não empresta coletes.</textarea><span class="ajuda">Opcional.</span></div>
+      <div class="acoes"><a class="btn" href="#salvo">Salvar</a><a class="btn link" href="#consulta">Cancelar</a></div>
+    </form>
+    <p class="nota-proto">As fotos são geridas na própria galeria (Adicionar fotos, Remover), fora deste formulário. O nome segue a regra de nome único (RN-11, INV-07): "Já existe o local {nome}."</p>
+  </section>
+
+  <!-- Salvo -->
+  <section class="estado" id="salvo">
+    <span class="rotulo-estado">Estado: sucesso após salvar</span>
+    <div class="msg sucesso" role="status">Alterações salvas.</div>
+    <p class="fraco pequeno">Outras mensagens: "2 fotos adicionadas." · "Foto removida."</p>
+    <div class="cabecalho"><div><h1>Fair Play</h1><p class="sub">45 jogos neste local</p></div><a class="btn" href="#edicao">Editar</a></div>
+    <p class="fraco">O perfil volta ao modo de consulta, como no estado Consulta.</p>
+  </section>
+
+  <!-- Sem fotos -->
+  <section class="estado" id="sem-fotos">
+    <span class="rotulo-estado">Estado: vazio, sem fotos e sem dados opcionais</span>
+    <div class="cabecalho">
+      <div><h1>Society do Parque</h1><p class="sub">Nenhum jogo neste local</p></div>
+      <a class="btn" href="#edicao">Editar</a>
+    </div>
+    <div class="grade-2">
+      <section class="cartao" aria-labelledby="g2">
+        <h2 id="g2">Fotos</h2>
+        <div class="vazio">
+          <p>Nenhuma foto do local.</p>
+          <a class="btn sec" href="#adicionar-fotos">Adicionar fotos</a>
+        </div>
+      </section>
+      <div>
+        <section class="cartao"><h2>Endereço</h2><p class="fraco">Endereço não informado.</p></section>
+        <section class="cartao"><h2>Contatos</h2><p class="fraco">Nenhum contato cadastrado.</p></section>
+        <section class="cartao"><h2>Observações</h2><p class="fraco">Sem observações.</p></section>
+      </div>
+    </div>
+  </section>
+
+  <!-- Adicionar fotos -->
+  <section class="estado" id="adicionar-fotos">
+    <span class="rotulo-estado">Estado: adicionar fotos, arquivos escolhidos</span>
+    <div class="cabecalho"><h1>Fair Play</h1></div>
+    <form class="cartao" style="max-width:720px" aria-labelledby="af1">
+      <h2 id="af1">Adicionar fotos</h2>
+      <div class="campo"><label for="af">Fotos</label><input id="af" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="afa"><span class="ajuda" id="afa">JPG, PNG ou WebP, até 5 MB cada. Pode escolher várias.</span></div>
+      <ul class="envio-fotos" aria-label="Fotos escolhidas">
+        <li><img src="fotos/local-2.svg" alt=""><div class="campo" style="margin:0"><label for="lg1">Legenda da foto 1</label><input id="lg1" value="Fachada e entrada do Fair Play" aria-describedby="lg1a"><span class="ajuda" id="lg1a">Opcional. Vira o texto alternativo. Vazio: "Foto 5 de Fair Play".</span></div></li>
+        <li><img src="fotos/local-4.svg" alt=""><div class="campo" style="margin:0"><label for="lg2">Legenda da foto 2</label><input id="lg2" value=""></div></li>
+      </ul>
+      <div class="acoes"><a class="btn" href="#enviando">Enviar 2 fotos</a><a class="btn link" href="#consulta">Cancelar</a></div>
+    </form>
+  </section>
+
+  <!-- Enviando -->
+  <section class="estado" id="enviando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, enviando fotos</span>
+    <div class="cabecalho"><h1>Fair Play</h1></div>
+    <div class="cartao" style="max-width:720px">
+      <h2>Adicionar fotos</h2>
+      <p class="carregando" role="status"><span class="giro" aria-hidden="true"></span> Enviando 2 fotos…</p>
+      <button class="btn" disabled><span class="giro" aria-hidden="true"></span> Enviando…</button>
+    </div>
+    <p class="nota-proto">Ao terminar, volta à consulta com "2 fotos adicionadas." e as fotos novas no fim da galeria.</p>
+  </section>
+
+  <!-- Foto inválida -->
+  <section class="estado" id="foto-erro">
+    <span class="rotulo-estado">Estado: erro, foto inválida</span>
+    <div class="cabecalho"><h1>Fair Play</h1></div>
+    <form class="cartao" style="max-width:720px" aria-labelledby="af2">
+      <h2 id="af2">Adicionar fotos</h2>
+      <div class="campo erro"><label for="afx">Fotos</label><input id="afx" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-invalid="true" aria-describedby="afxe"><span class="msg-campo" id="afxe"><span class="mono">quadra-video.mp4</span>: use uma imagem JPG, PNG ou WebP de até 5 MB.</span></div>
+      <p class="fraco pequeno">Nenhuma foto foi enviada. Tire o arquivo inválido e tente de novo.</p>
+      <div class="acoes"><button class="btn">Enviar fotos</button><a class="btn link" href="#consulta">Cancelar</a></div>
+    </form>
+  </section>
+
+  <!-- Remover foto -->
+  <section class="estado" id="remover-foto">
+    <span class="rotulo-estado">Estado: confirmação, remover foto</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="drl" aria-describedby="drlc">
+        <header><h2 id="drl">Remover foto</h2></header>
+        <div class="corpo">
+          <div class="com-avatar" style="gap:12px;align-items:flex-start">
+            <img src="fotos/local-3.svg" alt="" style="width:96px;height:72px;object-fit:cover;border-radius:4px;border:1px solid var(--cor-borda)">
+            <p id="drlc">Remover a foto "Vestiário com bancos e cabides" de Fair Play? Esta ação não pode ser desfeita.</p>
+          </div>
+        </div>
+        <footer><a class="btn sec" href="#consulta">Cancelar</a><a class="btn perigo" href="#salvo">Remover foto</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Erro de campos -->
+  <section class="estado" id="erro-campos">
+    <span class="rotulo-estado">Estado: erro de campos (formato)</span>
+    <div class="cabecalho"><h1>Fair Play</h1></div>
+    <form class="cartao" style="max-width:720px">
+      <div class="msg erro" role="alert">Corrija os campos marcados. Nada foi salvo.</div>
+      <div class="campo"><label for="xn">Nome</label><input id="xn" value="Fair Play"></div>
+      <fieldset><legend>Contatos</legend>
+        <div class="linha-campos">
+          <div class="campo erro"><label for="xc1">Telefone</label><input id="xc1" type="tel" value="3456-78" aria-invalid="true" aria-describedby="xc1e"><span class="msg-campo" id="xc1e">Informe o telefone com DDD, como (11) 3456-7890.</span></div>
+          <div class="campo"><label for="xc2">WhatsApp</label><input id="xc2" type="tel" value="(11) 98765-4321"></div>
+        </div>
+        <div class="campo erro"><label for="xc3">E-mail</label><input id="xc3" type="email" value="reservas.fairplay" aria-invalid="true" aria-describedby="xc3e"><span class="msg-campo" id="xc3e">Informe um e-mail válido, como nome@exemplo.com.</span></div>
+        <div class="campo erro"><label for="xc4">Site</label><input id="xc4" type="url" value="fair play" aria-invalid="true" aria-describedby="xc4e"><span class="msg-campo" id="xc4e">Informe um endereço válido, como https://site.com.br.</span></div>
+        <div class="campo"><label for="xc5">Instagram</label><input id="xc5" value="@fairplay.society.exemplo"></div>
+      </fieldset>
+      <div class="acoes"><button class="btn">Salvar</button><a class="btn link" href="#consulta">Cancelar</a></div>
+    </form>
+    <p class="nota-proto">Nome vazio: "Informe o nome do local." Nome igual a outro: "Já existe o local {nome}." Os textos de formato são premissa deste passo e iguais aos de T-04.</p>
+  </section>
+
+  <!-- Falha ao salvar -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro do servidor ao salvar</span>
+    <div class="msg erro" role="alert">Não foi possível salvar. Tente de novo.</div>
+    <div class="cabecalho"><h1>Fair Play</h1></div>
+    <p class="fraco">O formulário continua preenchido, como no estado Edição. Na falha do envio de fotos: "Não foi possível enviar as fotos. Nenhuma foto foi adicionada."</p>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="grade-2">
+      <div class="cartao"><span class="esqueleto" style="height:180px;width:100%"></span><span class="esqueleto" style="width:60%"></span></div>
+      <div class="cartao"><span class="esqueleto" style="width:70%"></span><span class="esqueleto" style="width:50%"></span><span class="esqueleto" style="width:80%"></span><span class="esqueleto" style="width:60%"></span></div>
+    </div>
+  </section>
+
+  <!-- Erro ao carregar -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro ao carregar</span>
+    <div class="msg erro" role="alert"><p>Não foi possível carregar o local. Tente de novo.</p><button class="btn sec peq">Tentar de novo</button></div>
+    <p><a href="t05-locais.html">Voltar para Locais</a></p>
+  </section>
+</main>
+</div>
+</body>
+</html>
