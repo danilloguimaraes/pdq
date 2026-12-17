@@ -1,11 +1,44 @@
 import { createBrowserRouter } from "react-router";
+import { TelaEntrada } from "../telas/t01-entrada/TelaEntrada.tsx";
+import { TelaInicio } from "../telas/t02-inicio/TelaInicio.tsx";
 import { Layout } from "./Layout.tsx";
+import { TelaPendente } from "./TelaPendente.tsx";
 
-// Rotas da SPA (07, catálogo de telas). Cada tela entra com a fatia do seu caso de uso.
+// Rotas da SPA (07, catálogo de telas). T-01 fica fora do layout; as outras exigem sessão (RN-01).
+// Cada tela ainda pendente entra com a fatia do seu caso de uso, no lugar de TelaPendente.
 export const roteador = createBrowserRouter([
+  { path: "/entrar", element: <TelaEntrada /> },
   {
     path: "/",
     element: <Layout />,
-    children: [],
+    children: [
+      { index: true, element: <TelaInicio /> },
+      { path: "jogadores", element: <TelaPendente titulo="Jogadores" /> },
+      { path: "jogadores/novo", element: <TelaPendente titulo="Novo jogador" /> },
+      { path: "jogadores/:id", element: <TelaPendente titulo="Jogador" /> },
+      { path: "jogadores/:id/cobrancas", element: <TelaPendente titulo="Cobranças do jogador" /> },
+      { path: "jogadores/:id/presencas", element: <TelaPendente titulo="Presenças" /> },
+      { path: "configuracoes/locais", element: <TelaPendente titulo="Locais" /> },
+      { path: "configuracoes/locais/:id", element: <TelaPendente titulo="Local" /> },
+      { path: "configuracoes/valores", element: <TelaPendente titulo="Valores e dias de jogo" /> },
+      { path: "jogos", element: <TelaPendente titulo="Jogos" /> },
+      { path: "jogos/:id", element: <TelaPendente titulo="Jogo" /> },
+      { path: "jogos/:id/lista", element: <TelaPendente titulo="Lista do jogo" /> },
+      { path: "jogos/:id/lista/resumo", element: <TelaPendente titulo="Resumo da lista" /> },
+      { path: "mensalidades", element: <TelaPendente titulo="Gerar mensalidades" /> },
+      { path: "cobrancas", element: <TelaPendente titulo="Cobranças em aberto" /> },
+      { path: "extratos", element: <TelaPendente titulo="Extratos" /> },
+      {
+        path: "extratos/:id/conciliacao",
+        element: <TelaPendente titulo="Conciliação do extrato" />,
+      },
+      {
+        path: "extratos/:id/conciliacao/resumo",
+        element: <TelaPendente titulo="Resumo da conciliação" />,
+      },
+      { path: "pendencias", element: <TelaPendente titulo="Pendências" /> },
+      { path: "presencas", element: <TelaPendente titulo="Presenças" /> },
+      { path: "*", element: <TelaPendente titulo="Página não encontrada" /> },
+    ],
   },
 ]);

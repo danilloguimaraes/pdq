@@ -33,6 +33,9 @@ server:
         path: /
 
 pdq:
+  acesso:
+    # Cabeçalho Host aceito (RNF-03, ADR-07); outro Host recebe 421 host_invalido.
+    hosts-permitidos: ${PDQ_HOSTS_PERMITIDOS:localhost:8080,127.0.0.1:8080}
   fuso: ${PDQ_FUSO:America/Sao_Paulo}
   dados: ${PDQ_DADOS:${user.home}/.local/share/pdq}
   sessao:

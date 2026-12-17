@@ -1,14 +1,15 @@
 package br.pdq.cli;
 
 import br.pdq.PdqAplicacao;
+import br.pdq.cli.usuario.LinhaDeComandoUsuario;
 import java.util.Arrays;
 import org.springframework.boot.SpringApplication;
 
 /**
  * Escolhe o que o jar roda pelo primeiro argumento: {@code servidor} (padrão) ou um subcomando.
  *
- * <p>Os subcomandos {@code usuario} (CT-CLI-01) e {@code migracao} (CT-CLI-02 a CT-CLI-04) entram nas fatias
- * dos casos de uso.
+ * <p>{@code usuario} (CT-CLI-01) roda a rotina de usuário. {@code migracao} (CT-CLI-02 a CT-CLI-04) entra na fatia
+ * do seu caso de uso.
  */
 public final class Despacho {
 
@@ -27,6 +28,9 @@ public final class Despacho {
         String[] resto = Arrays.copyOfRange(args, 1, args.length);
         if (subcomando.equals("servidor")) {
             return servidor(resto);
+        }
+        if (subcomando.equals("usuario")) {
+            return LinhaDeComandoUsuario.executar(resto);
         }
         System.err.println("Subcomando desconhecido: " + subcomando);
         System.err.println("Uso: pdq servidor | usuario <ação> ... | migracao <ação> ...");

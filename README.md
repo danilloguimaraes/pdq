@@ -25,6 +25,8 @@ Formatar: `npm run formatar` e `bin/java21 ./mvnw -B -q spotless:apply`.
 2. Banco: `docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml up -d`.
 3. Build: `npm ci && npm run build -w frontend && bin/java21 ./mvnw -B package -DskipTests`.
 4. Servidor: `bin/pdq servidor` (ou a unidade `infra/systemd/pdq.service`).
+5. Usuário: `bin/pdq usuario criar --login <login>` (senha de 15 a 128 caracteres, pedida duas vezes, sem eco).
+   Também `bin/pdq usuario senha|desativar|ativar --login <login>`. Saída 0 ok, 2 dado inválido, 3 login inexistente.
 
 ## Desenvolvimento
 - Servidor: `bin/java21 ./mvnw -pl backend spring-boot:run -Dspring-boot.run.profiles=desenvolvimento`.

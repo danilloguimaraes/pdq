@@ -2,3 +2,7 @@
 spring:
   datasource:
     url: ${PDQ_BANCO_URL:jdbc:postgresql://127.0.0.1:5434/pdq_dev}
+pdq:
+  acesso:
+    # O Vite (npm run dev -w frontend) repassa o Host da porta 5173.
+    hosts-permitidos: localhost:8080,127.0.0.1:8080,localhost:5173,127.0.0.1:5173
