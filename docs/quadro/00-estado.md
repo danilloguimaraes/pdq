@@ -33,22 +33,24 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 
 | UC | Cópia de trabalho | Integração (9) | Aceitação (10) | Implementação (11) | Integrada |
 |---|---|---|---|---|---|
-| UC-01 | | falta | falta | falta | não |
-| UC-02 | | falta | falta | falta | não |
-| UC-03 | | falta | falta | falta | não |
-| UC-04 | | falta | falta | falta | não |
-| UC-05 | | falta | falta | falta | não |
-| UC-06 | | falta | falta | falta | não |
-| UC-07 | | falta | falta | falta | não |
-| UC-08 | | falta | falta | falta | não |
-| UC-09 | | falta | falta | falta | não |
-| UC-10 | | falta | falta | falta | não |
-| UC-11 | | falta | falta | falta | não |
-| UC-12 | | falta | falta | falta | não |
-| UC-13 | | falta | falta | falta | não |
-| UC-14 | | falta | falta | falta | não |
-| UC-15 | | falta | falta | falta | não |
-| UC-16 | | falta | falta | falta | não |
+| base | /home/danillo/workspace/danillo/pdq | n/a | n/a | pronto | sim |
+| UC-01 | /home/danillo/workspace/danillo/pdq.fatias/uc-01 | em andamento | em andamento | falta | não |
+| UC-02 | /home/danillo/workspace/danillo/pdq.fatias/uc-02 | em andamento | em andamento | falta | não |
+| UC-03 | /home/danillo/workspace/danillo/pdq.fatias/uc-03 | em andamento | em andamento | falta | não |
+| UC-04 | /home/danillo/workspace/danillo/pdq.fatias/uc-04 | em andamento | em andamento | falta | não |
+| UC-05 | /home/danillo/workspace/danillo/pdq.fatias/uc-05 | em andamento | em andamento | falta | não |
+| UC-06 | /home/danillo/workspace/danillo/pdq.fatias/uc-06 | em andamento | em andamento | falta | não |
+| UC-07 | /home/danillo/workspace/danillo/pdq.fatias/uc-07 | em andamento | em andamento | falta | não |
+| UC-08 | /home/danillo/workspace/danillo/pdq.fatias/uc-08 | em andamento | em andamento | falta | não |
+| UC-09 | /home/danillo/workspace/danillo/pdq.fatias/uc-09 | em andamento | em andamento | falta | não |
+| UC-10 | /home/danillo/workspace/danillo/pdq.fatias/uc-10 | em andamento | em andamento | falta | não |
+| UC-11 | /home/danillo/workspace/danillo/pdq.fatias/uc-11 | em andamento | em andamento | falta | não |
+| UC-12 | /home/danillo/workspace/danillo/pdq.fatias/uc-12 | em andamento | em andamento | falta | não |
+| UC-13 | /home/danillo/workspace/danillo/pdq.fatias/uc-13 | em andamento | em andamento | falta | não |
+| UC-14 | /home/danillo/workspace/danillo/pdq.fatias/uc-14 | em andamento | em andamento | falta | não |
+| UC-15 | /home/danillo/workspace/danillo/pdq.fatias/uc-15 | em andamento | em andamento | falta | não |
+| UC-16 | /home/danillo/workspace/danillo/pdq.fatias/uc-16 | em andamento | em andamento | falta | não |
+| UC-17 | /home/danillo/workspace/danillo/pdq.fatias/uc-17 | em andamento | em andamento | falta | não |
 
 ## Validações
 
@@ -85,3 +87,4 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | 2026-12-17 | volta 4 do desenho | pronto | pedidos do Danillo (P-37, P-38, P-39) levados a 01 a 08; aguarda revalidação |
 | 2026-12-17 | ambiente | pronto | Java 21.0.13 Temurin instalado pelo SDKMAN com ok do Danillo |
 | 2026-12-17 | revalidação V1 a V4 (volta 4) | ok | Danillo: "ok" às regras decididas na volta 4 |
+| 2026-12-17 | fatia base | pronto | gate completo passou; commit 67898d5 |
