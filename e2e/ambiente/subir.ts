@@ -53,6 +53,8 @@ const aplicacao: ChildProcess = spawn(java, ["-jar", APLICACAO.jar], {
     PDQ_LLM_LIMITE_LISTA: "5s",
     PDQ_LLM_LIMITE_EXTRATO: "10s",
     PDQ_FUSO: "America/Sao_Paulo",
+    SERVER_PORT: String(APLICACAO.porta),
+    PDQ_ACESSO_HOSTSPERMITIDOS: `localhost:${String(APLICACAO.porta)},127.0.0.1:${String(APLICACAO.porta)}`,
   },
 });
 
