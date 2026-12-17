@@ -54,8 +54,7 @@ class ConferirMigracaoIT {
     private static final String PASTA_EXPORTACOES = "historico/conferencia/";
     private static final String EXPORTACAO_BASE = "exportacao-base.csv";
     private static final String EXPORTACAO_TOTAL_ALTERADO = "exportacao-total-alterado.csv";
-    private static final String AVISO_ARQUIVO =
-            "Arquivo exportado não encontrado ou ilegível. Relatório não gerado.";
+    private static final String AVISO_ARQUIVO = "Arquivo exportado não encontrado ou ilegível. Relatório não gerado.";
     private static final Pattern NOME_RELATORIO = Pattern.compile("conferencia-historico-\\d{8}-\\d{6}\\.txt");
 
     @Autowired
@@ -140,8 +139,7 @@ class ConferirMigracaoIT {
                 .contains("Resultado: CONFERE")
                 .doesNotContain("DIVERGE")
                 .doesNotContain("Divergências");
-        assertTotais(
-                conferencia.terminal(), JOGADORES, JOGADORES, JOGOS, JOGOS, PRESENCAS, PRESENCAS, FALTAS, FALTAS);
+        assertTotais(conferencia.terminal(), JOGADORES, JOGADORES, JOGOS, JOGOS, PRESENCAS, PRESENCAS, FALTAS, FALTAS);
     }
 
     @Test
@@ -169,8 +167,7 @@ class ConferirMigracaoIT {
                 .contains("Resultado: CONFERE")
                 .doesNotContain("DIVERGE")
                 .doesNotContain("jogo a mais no banco");
-        assertTotais(
-                conferencia.terminal(), JOGADORES, JOGADORES, JOGOS, JOGOS, PRESENCAS, PRESENCAS, FALTAS, FALTAS);
+        assertTotais(conferencia.terminal(), JOGADORES, JOGADORES, JOGOS, JOGOS, PRESENCAS, PRESENCAS, FALTAS, FALTAS);
     }
 
     @Test
