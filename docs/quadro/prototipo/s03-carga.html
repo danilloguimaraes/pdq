@@ -15,19 +15,19 @@
 </div>
 <main>
   <h1>S-03 Carga da migração</h1>
-  <p class="fraco">Saída no terminal. Nome do comando, opções e números são ilustrativos.</p>
+  <p class="fraco">Saída no terminal. Comando <code>bin/pdq migracao carregar</code> (CT-CLI-03, ADR-09). Uma transação só (RN-69). Números de exemplo.</p>
 
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso (RN-64, RN-66, RN-69, CA-100 a CA-103)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao carregar --exportacao historico.xlsx --revisao migracao/revisao.csv</span>
-<span class="dim">Hash do arquivo antes: 3f9a…c21e</span>
+    <span class="rotulo-estado">Estado: sucesso, código de saída 0 (RN-64, RN-66, RN-69, CA-100 a CA-103)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao carregar --exportacao historico.csv --revisao ~/.local/share/pdq/migracao/revisao-historico-20261217-143052.csv</span>
+<span class="dim">SHA-256 antes:  3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e</span>
 Conferindo o arquivo de revisão… <span class="ok">ok</span>
 Gravando…
 
 <span class="ok">Carga concluída.</span>
   Jogadores          145
   Jogos               68   (06/03/2025 a 03/12/2026)
-  Presenças        1.024
+  Presenças         1024
   Faltas              87
   Locais               2
     Bora Bola         31 jogos
@@ -36,32 +36,34 @@ Gravando…
   Cobranças            0
   Pagamentos           0
 
-<span class="dim">Hash do arquivo depois: 3f9a…c21e</span>
+<span class="dim">SHA-256 depois: 3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e</span>
 <span class="ok">Arquivo exportado sem alteração.</span>
 
 Conferindo a migração…</pre>
-    <p>Em seguida sai o relatório de conferência: <a href="s04-conferencia.html">S-04</a>.</p>
+    <p>Em seguida, o mesmo comando roda a conferência e mostra o relatório: <a href="s04-conferencia.html">S-04</a> (CT-CLI-04).</p>
   </section>
 
   <section class="estado" id="banco">
-    <span class="rotulo-estado">Estado: erro, banco não vazio (E1, CA-104)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao carregar --exportacao historico.xlsx --revisao migracao/revisao.csv</span>
-<span class="err">O banco já tem 145 jogadores, 68 jogos, 1.111 presenças e 2 locais. A migração só roda em banco vazio. Nada foi gravado.</span></pre>
+    <span class="rotulo-estado">Estado: erro, banco não vazio, código de saída 3 (E1, CA-104)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao carregar --exportacao historico.csv --revisao ~/.local/share/pdq/migracao/revisao-historico-20261217-143052.csv</span>
+<span class="err">O banco já tem 145 jogadores, 68 jogos, 1111 presenças e 2 locais. A migração só roda em banco vazio. Nada foi gravado.</span></pre>
   </section>
 
   <section class="estado" id="revisao">
-    <span class="rotulo-estado">Estado: erro, revisão inválida (E5, CA-108)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao carregar --exportacao historico.xlsx --revisao migracao/revisao.csv</span>
+    <span class="rotulo-estado">Estado: erro, revisão inválida, código de saída 2 (E5, CA-108)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao carregar --exportacao historico.csv --revisao ~/.local/share/pdq/migracao/revisao-historico-20261217-143052.csv</span>
 Conferindo o arquivo de revisão…
-<span class="err">2 linhas com problema:</span>
-  Linha 12: nome vazio.
-  Linha 47: posição "X" não é G, L ou vazia.
+<span class="err">3 linhas com problema:</span>
+  Linha 12: convidante_inexistente.
+  Linha 47: posicao_invalida.
+  Linha 99: nome_vazio.
 <span class="err">Nada foi gravado.</span></pre>
+    <p class="nota-proto">Os motivos possíveis são os de ADR-09: convidante_inexistente, convidante_ambiguo, nome_vazio, linha_inexistente, linha_repetida, posicao_invalida. Cada linha segue o texto "Linha {n}: {motivo}." da UX.</p>
   </section>
 
   <section class="estado" id="falha">
-    <span class="rotulo-estado">Estado: erro na gravação (E6, RN-69)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao carregar --exportacao historico.xlsx --revisao migracao/revisao.csv</span>
+    <span class="rotulo-estado">Estado: erro na gravação, código de saída 5 (E6, RN-69)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao carregar --exportacao historico.csv --revisao ~/.local/share/pdq/migracao/revisao-historico-20261217-143052.csv</span>
 Conferindo o arquivo de revisão… <span class="ok">ok</span>
 Gravando…
 <span class="err">Erro ao gravar no banco. Nada foi gravado.</span></pre>

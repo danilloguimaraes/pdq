@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-16 Extratos</strong> (UC-10)
   <span class="estados">Estados:
-    <a href="#sucesso">Sucesso</a><a href="#enviando">Enviando</a><a href="#tipo">Tipo não aceito</a><a href="#conciliado">Extrato conciliado</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+    <a href="#sucesso">Sucesso</a><a href="#enviando">Enviando</a><a href="#tipo">Tipo não aceito</a><a href="#conciliado">Extrato conciliado</a><a href="#descartado">Conferência descartada</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
   </span>
 </div>
 <div class="app">
@@ -36,17 +36,20 @@
 
   <!-- Sucesso -->
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso</span>
+    <span class="rotulo-estado">Estado: sucesso, uma linha por situação do arquivo (ADR-05)</span>
     <div class="tabela-moldura"><table>
-      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th><th scope="col" class="valor">Conciliadas</th><th scope="col" class="valor">Ignoradas</th><th scope="col" class="valor">Pendentes</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th><th scope="col" class="valor">Novas</th><th scope="col" class="valor">Conciliadas</th><th scope="col" class="valor">Ignoradas</th><th scope="col" class="valor">Pendentes</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
       <tbody>
-        <tr><td>17/12/2026</td><td><a href="#sucesso">print-pix-17-12.jpg</a></td><td>—</td><td><span class="etq erro">Leitura falhou</span></td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#lendo">Ler de novo</a></div></td></tr>
-        <tr><td>17/12/2026</td><td><a href="#sucesso">extrato-parcial.pdf</a></td><td>—</td><td><span class="etq">Não conferido</span></td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#lendo">Ler de novo</a></div></td></tr>
-        <tr><td>16/12/2026</td><td><a href="#sucesso">extrato-dez-2026.pdf</a></td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td><td class="valor">5</td><td class="valor">1</td><td class="valor">2</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#so-pendentes">Conciliar pendentes</a></div></td></tr>
-        <tr><td>04/12/2026</td><td><a href="#sucesso">extrato-nov-2026.pdf</a></td><td>01/11/2026 a 03/12/2026</td><td><span class="etq sucesso">Conciliado</span></td><td class="valor">4</td><td class="valor">0</td><td class="valor">0</td><td></td></tr>
+        <tr><td>17/12/2026</td><td><a href="#sucesso">extrato-dez-2026-b.pdf</a></td><td>—</td><td><span class="etq info">Lendo…</span></td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td></td></tr>
+        <tr><td>17/12/2026</td><td><a href="#sucesso">print-pix-17-12.jpg</a></td><td>—</td><td><span class="etq erro">Leitura falhou</span></td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#lendo">Ler de novo</a></div></td></tr>
+        <tr><td>17/12/2026</td><td><a href="#sucesso">extrato-parcial.pdf</a></td><td>10/12/2026 a 16/12/2026</td><td><span class="etq">Não conferido</span></td><td class="valor">4</td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#conferencia">Conferir</a></div></td></tr>
+        <tr><td>16/12/2026</td><td><a href="#sucesso">extrato-dez-2026.pdf</a></td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td><td class="valor">8</td><td class="valor">5</td><td class="valor">1</td><td class="valor">2</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#so-pendentes">Conciliar pendentes</a></div></td></tr>
+        <tr><td>05/12/2026</td><td><a href="#sucesso">print-tarifa.png</a></td><td>05/12/2026 a 05/12/2026</td><td><span class="etq sucesso">Conciliado</span></td><td class="valor">0</td><td class="valor">0</td><td class="valor">0</td><td class="valor">0</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#ver-sem-credito">Ver entradas</a></div></td></tr>
+        <tr><td>05/12/2026</td><td><a href="#sucesso">extrato-nov-2026-copia.pdf</a></td><td>01/11/2026 a 03/12/2026</td><td><span class="etq sucesso">Conciliado</span></td><td class="valor">0</td><td class="valor">0</td><td class="valor">0</td><td class="valor">0</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#ver-nada-novo">Ver entradas</a></div></td></tr>
+        <tr><td>04/12/2026</td><td><a href="#sucesso">extrato-nov-2026.pdf</a></td><td>01/11/2026 a 03/12/2026</td><td><span class="etq sucesso">Conciliado</span></td><td class="valor">5</td><td class="valor">4</td><td class="valor">1</td><td class="valor">0</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#ver-entradas">Ver entradas</a></div></td></tr>
       </tbody>
     </table></div>
-    <p class="nota-proto">O nome do arquivo abre o arquivo guardado. As situações do arquivo são proposta da UX; o domínio não tem esse atributo e a arquitetura decide como calcular (P-15).</p>
+    <p class="nota-proto">O nome do arquivo abre o arquivo guardado. A situação vem calculada do servidor (ADR-05). Cada situação tem uma só ação: "Ler de novo" só em Leitura falhou; "Conferir" reabre T-17 da leitura guardada, sem espera; "Ver entradas" abre T-17 só para leitura. Arquivo sem crédito (print-tarifa.png) e arquivo só com entradas já importadas (extrato-nov-2026-copia.pdf) ficam Conciliado. Lendo… não tem ação: a leitura continua no servidor.</p>
   </section>
 
   <!-- Enviando -->
@@ -63,7 +66,7 @@
         <tr><td>16/12/2026</td><td>extrato-dez-2026.pdf</td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td></tr>
       </tbody>
     </table></div>
-    <p class="nota-proto">Terminado o envio, a tela vai para <a href="t17-conciliacao.html#lendo">T-17 em estado Lendo</a>.</p>
+    <p class="nota-proto">Terminado o envio, a tela vai para <a href="t17-conciliacao.html#lendo">T-17 em estado Lendo</a>. Se ele sair de T-17, a leitura continua no servidor e o arquivo passa a "Não conferido" quando ela terminar.</p>
   </section>
 
   <!-- Tipo não aceito -->
@@ -78,11 +81,23 @@
     <span class="rotulo-estado">Estado: sucesso, vindo de T-18</span>
     <div class="msg sucesso" role="status">Extrato conciliado. 6 pagamentos registrados, 2 entradas pendentes.</div>
     <div class="tabela-moldura"><table>
-      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th><th scope="col" class="valor">Conciliadas</th><th scope="col" class="valor">Ignoradas</th><th scope="col" class="valor">Pendentes</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th><th scope="col" class="valor">Novas</th><th scope="col" class="valor">Conciliadas</th><th scope="col" class="valor">Ignoradas</th><th scope="col" class="valor">Pendentes</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
       <tbody>
-        <tr><td>16/12/2026</td><td>extrato-dez-2026.pdf</td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td><td class="valor">5</td><td class="valor">1</td><td class="valor">2</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#so-pendentes">Conciliar pendentes</a></div></td></tr>
+        <tr><td>16/12/2026</td><td>extrato-dez-2026.pdf</td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td><td class="valor">8</td><td class="valor">5</td><td class="valor">1</td><td class="valor">2</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#so-pendentes">Conciliar pendentes</a></div></td></tr>
       </tbody>
     </table></div>
+  </section>
+
+  <!-- Descartado -->
+  <section class="estado" id="descartado">
+    <span class="rotulo-estado">Estado: conferência descartada em T-17 (A7, ADR-05)</span>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th><th scope="col" class="valor">Novas</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <tbody>
+        <tr><td>16/12/2026</td><td>extrato-dez-2026.pdf</td><td>01/12/2026 a 15/12/2026</td><td><span class="etq">Não conferido</span></td><td class="valor">8</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#conferencia">Conferir</a></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">O arquivo e a leitura ficam guardados e nenhuma entrada é gravada. "Conferir" reabre T-17 sem nova espera e sem nova chamada ao serviço.</p>
   </section>
 
   <!-- Vazio -->

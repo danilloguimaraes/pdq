@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>D-03 Resolver pendência</strong> (UC-13) · abre sobre <a href="t19-pendencias.html">T-19</a>
   <span class="estados">Estados:
-    <a href="#vazio">Nada escolhido</a><a href="#manter">Manter</a><a href="#dispensar">Dispensar</a><a href="#sem-motivo">Dispensar sem motivo</a><a href="#mover">Mover pagamentos</a><a href="#parte-acima">Parte acima do saldo</a><a href="#aplicando">Aplicando</a><a href="#falha">Falha</a>
+    <a href="#vazio">Nada escolhido</a><a href="#manter">Manter</a><a href="#dispensar">Dispensar</a><a href="#sem-motivo">Dispensar sem motivo</a><a href="#mover">Mover pagamentos</a><a href="#mover-parcial">Mover parte</a><a href="#mover-dividido">Dividir entre destinos</a><a href="#parte-acima">Parte acima do saldo</a><a href="#aplicando">Aplicando</a><a href="#falha">Falha</a><a href="#ja-dispensada">Já dispensada: nada escolhido</a><a href="#ja-dispensada-manter">Já dispensada: manter</a><a href="#ja-dispensada-mover">Já dispensada: mover</a>
   </span>
 </div>
 <div class="app">
@@ -107,7 +107,7 @@
 
   <!-- Mover -->
   <section class="estado" id="mover">
-    <span class="rotulo-estado">Estado: Mover pagamentos (RN-60, CA-92; premissa: pode mover parte, P-09)</span>
+    <span class="rotulo-estado">Estado: Mover pagamentos, tudo para um destino (RN-60, CA-92)</span>
     <div class="fundo-dialogo">
       <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h5">
         <header><h2 id="h5">Resolver pendência</h2></header>
@@ -125,9 +125,73 @@
               <div class="linha-campos" style="align-items:flex-end">
                 <div class="campo" style="margin-bottom:0"><label for="ad5">Adicionar cobrança de destino</label><input id="ad5" type="search" placeholder="Buscar jogador ou cobrança"></div>
               </div>
-              <p class="pequeno" style="margin-top:8px">Total pago: R$ 25,00 · Distribuído: R$ 25,00</p>
+              <p class="pequeno" style="margin-top:8px" role="status">Total pago R$ 25,00 · a mover R$ 25,00 · fica na origem R$ 0,00</p>
               <div class="campo"><label for="m5">Motivo da dispensa da cobrança de origem</label><input id="m5" value="pagamentos movidos em 17/12/2026"></div>
               <p class="pequeno fraco" style="margin:0">O pagamento movido mantém data, forma e entrada do extrato. O que não for movido fica na cobrança de origem, que passa a dispensada.</p>
+            </div>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html">Cancelar</a><a class="btn" href="t19-pendencias.html#resolvida">Aplicar</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Mover parte -->
+  <section class="estado" id="mover-parcial">
+    <span class="rotulo-estado">Estado: Mover pagamentos, só uma parte (decisão do Danillo, P-09; RN-60)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h5p">
+        <header><h2 id="h5p">Resolver pendência</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogo</dt><dd>10/12/2026 · Fair Play</dd><dt>Jogador</dt><dd>Thiago Reis</dd><dt>Cobrança</dt><dd>Avulso · R$ 25,00 · pago R$ 25,00 · Paga</dd><dt>Pagamentos</dt><dd>11/12/2026 · R$ 25,00 · extrato (11/12/2026 · THIAGO REIS)</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <label class="opcao-bloco opcao"><input type="radio" name="o5p"> Manter como está</label>
+            <label class="opcao-bloco opcao"><input type="radio" name="o5p"> Dispensar a cobrança</label>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o5p" checked> Mover os pagamentos para outra cobrança</label>
+              <table class="partes">
+                <thead><tr><th scope="col">Destino</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
+                <tbody><tr><td>Vitor · Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pm1p">Parte</label><input id="pm1p" value="15,00"></td><td><button class="btn link peq" type="button">Remover</button></td></tr></tbody>
+              </table>
+              <div class="linha-campos" style="align-items:flex-end">
+                <div class="campo" style="margin-bottom:0"><label for="ad5p">Adicionar cobrança de destino</label><input id="ad5p" type="search" placeholder="Buscar jogador ou cobrança"></div>
+              </div>
+              <p class="pequeno" style="margin-top:8px" role="status">Total pago R$ 25,00 · a mover R$ 15,00 · fica na origem R$ 10,00</p>
+              <div class="campo"><label for="m5p">Motivo da dispensa da cobrança de origem</label><input id="m5p" value="pagamentos movidos em 17/12/2026"></div>
+              <p class="pequeno fraco" style="margin:0">R$ 10,00 continuam ligados à cobrança de origem, que passa a dispensada. A soma das partes pode ser menor que o total pago, nunca maior.</p>
+            </div>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html">Cancelar</a><a class="btn" href="t19-pendencias.html#resolvida">Aplicar</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dividir entre destinos -->
+  <section class="estado" id="mover-dividido">
+    <span class="rotulo-estado">Estado: Mover pagamentos, um pagamento dividido entre dois destinos (RN-60, CA-92)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h5d">
+        <header><h2 id="h5d">Resolver pendência</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogo</dt><dd>10/12/2026 · Fair Play</dd><dt>Jogador</dt><dd>Thiago Reis</dd><dt>Cobrança</dt><dd>Avulso · R$ 25,00 · pago R$ 25,00 · Paga</dd><dt>Pagamentos</dt><dd>11/12/2026 · R$ 25,00 · extrato (11/12/2026 · THIAGO REIS)</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <label class="opcao-bloco opcao"><input type="radio" name="o5d"> Manter como está</label>
+            <label class="opcao-bloco opcao"><input type="radio" name="o5d"> Dispensar a cobrança</label>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o5d" checked> Mover os pagamentos para outra cobrança</label>
+              <p class="pequeno fraco">Cobranças abertas de Thiago Reis: nenhuma. As do mesmo jogador aparecem primeiro quando existem.</p>
+              <table class="partes">
+                <thead><tr><th scope="col">Destino</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
+                <tbody>
+                  <tr><td>Vitor · Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pm1d">Parte</label><input id="pm1d" value="10,00"></td><td><button class="btn link peq" type="button">Remover</button></td></tr>
+                  <tr><td>Gustavo · Avulso · 17/12/2026</td><td class="valor">R$ 15,00</td><td class="valor"><label class="so-leitor" for="pm2d">Parte</label><input id="pm2d" value="15,00"></td><td><button class="btn link peq" type="button">Remover</button></td></tr>
+                </tbody>
+              </table>
+              <div class="linha-campos" style="align-items:flex-end">
+                <div class="campo" style="margin-bottom:0"><label for="ad5d">Adicionar cobrança de destino</label><input id="ad5d" type="search" placeholder="Buscar jogador ou cobrança"></div>
+              </div>
+              <p class="pequeno" style="margin-top:8px" role="status">Total pago R$ 25,00 · a mover R$ 25,00 · fica na origem R$ 0,00</p>
+              <div class="campo"><label for="m5d">Motivo da dispensa da cobrança de origem</label><input id="m5d" value="pagamentos movidos em 17/12/2026"></div>
+              <p class="pequeno fraco" style="margin:0">O pagamento de R$ 25,00 vira duas partes, uma em cada destino. Cada parte mantém data, forma e entrada do extrato.</p>
             </div>
           </fieldset>
         </div>
@@ -181,6 +245,76 @@
         <footer><button class="btn sec">Cancelar</button><button class="btn">Aplicar</button></footer>
       </form>
     </div>
+  </section>
+
+  <!-- Já dispensada: nada escolhido -->
+  <section class="estado" id="ja-dispensada">
+    <span class="rotulo-estado">Estado: cobrança já dispensada pela tela, nenhuma opção escolhida (UC-13 A3, INV-37, INV-38, P-32)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h9" aria-describedby="h9a">
+        <header><h2 id="h9">Resolver pendência</h2></header>
+        <div class="corpo">
+          <div class="msg aviso" id="h9a">Esta cobrança já foi dispensada em 17/12/2026 (motivo: jogador desistiu). Ela continua dispensada em qualquer escolha. Você pode manter os pagamentos nela ou movê-los para outra cobrança.</div>
+          <dl class="dados"><dt>Jogo</dt><dd>10/12/2026 · Fair Play</dd><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · R$ 25,00 · pago R$ 10,00 · Dispensada</dd><dt>Dispensada em</dt><dd>17/12/2026</dd><dt>Motivo da dispensa</dt><dd>jogador desistiu</dd><dt>Pagamentos</dt><dd>10/12/2026 · R$ 10,00 · dinheiro</dd><dt>Motivo da pendência</dt><dd>virou falta na lista substituída em 17/12/2026</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <label class="opcao-bloco opcao"><input type="radio" name="o9"> Manter como está</label>
+            <label class="opcao-bloco opcao"><input type="radio" name="o9"> Mover os pagamentos para outra cobrança</label>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html#ja-dispensada">Cancelar</a><button class="btn" disabled>Aplicar</button></footer>
+      </form>
+    </div>
+    <p class="nota-proto">A opção "Dispensar a cobrança" não aparece. O aviso do topo é lido ao abrir o diálogo, antes das opções.</p>
+  </section>
+
+  <!-- Já dispensada: manter -->
+  <section class="estado" id="ja-dispensada-manter">
+    <span class="rotulo-estado">Estado: cobrança já dispensada, Manter escolhido (UC-13 A3, CA-94, P-32)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h10" aria-describedby="h10a">
+        <header><h2 id="h10">Resolver pendência</h2></header>
+        <div class="corpo">
+          <div class="msg aviso" id="h10a">Esta cobrança já foi dispensada em 17/12/2026 (motivo: jogador desistiu). Ela continua dispensada em qualquer escolha. Você pode manter os pagamentos nela ou movê-los para outra cobrança.</div>
+          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · R$ 25,00 · pago R$ 10,00 · Dispensada</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o10" checked> Manter como está</label><p class="pequeno fraco" style="margin:0">A cobrança segue dispensada e o pagamento de R$ 10,00 fica nela. A pendência é fechada.</p></div>
+            <label class="opcao-bloco opcao"><input type="radio" name="o10"> Mover os pagamentos para outra cobrança</label>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html#ja-dispensada">Cancelar</a><a class="btn" href="t19-pendencias.html#resolvida">Aplicar</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Já dispensada: mover -->
+  <section class="estado" id="ja-dispensada-mover">
+    <span class="rotulo-estado">Estado: cobrança já dispensada, Mover pagamentos sem campo de motivo (UC-13 A3, RN-60, INV-38, P-32)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h11" aria-describedby="h11a">
+        <header><h2 id="h11">Resolver pendência</h2></header>
+        <div class="corpo">
+          <div class="msg aviso" id="h11a">Esta cobrança já foi dispensada em 17/12/2026 (motivo: jogador desistiu). Ela continua dispensada em qualquer escolha. Você pode manter os pagamentos nela ou movê-los para outra cobrança.</div>
+          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · R$ 25,00 · pago R$ 10,00 · Dispensada</dd><dt>Pagamentos</dt><dd>10/12/2026 · R$ 10,00 · dinheiro</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <label class="opcao-bloco opcao"><input type="radio" name="o11"> Manter como está</label>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o11" checked> Mover os pagamentos para outra cobrança</label>
+              <p class="pequeno fraco">Cobranças abertas de Gustavo primeiro:</p>
+              <table class="partes">
+                <thead><tr><th scope="col">Destino</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
+                <tbody><tr><td>Gustavo · Avulso · 17/12/2026</td><td class="valor">R$ 15,00</td><td class="valor"><label class="so-leitor" for="pm11">Parte</label><input id="pm11" value="10,00"></td><td><button class="btn link peq" type="button">Remover</button></td></tr></tbody>
+              </table>
+              <div class="linha-campos" style="align-items:flex-end">
+                <div class="campo" style="margin-bottom:0"><label for="ad11">Adicionar cobrança de destino</label><input id="ad11" type="search" placeholder="Buscar jogador ou cobrança"></div>
+              </div>
+              <p class="pequeno" style="margin-top:8px" role="status">Total pago R$ 10,00 · a mover R$ 10,00 · fica na origem R$ 0,00</p>
+              <p style="margin:0">A cobrança de origem continua dispensada, com o motivo original.</p>
+            </div>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html#ja-dispensada">Cancelar</a><a class="btn" href="t19-pendencias.html#resolvida">Aplicar</a></footer>
+      </form>
+    </div>
+    <p class="nota-proto">Sem campo "Motivo da dispensa da cobrança de origem": a data e o motivo da dispensa feita pela tela não mudam. O movimento também pode ser parcial ou dividido entre destinos, como nos estados "Mover parte" e "Dividir entre destinos".</p>
   </section>
 </main>
 </div>

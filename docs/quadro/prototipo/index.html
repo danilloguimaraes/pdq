@@ -26,6 +26,7 @@
       <li>Os links do menu lateral e os botões levam às outras telas, seguindo o mapa de navegação do passo 5.</li>
       <li>A barra amarela no topo de cada tela não faz parte do produto. Ela lista os estados desenhados; clique para trocar.</li>
       <li>Diálogos (D-) aparecem sobre um fundo escurecido, com a tela de origem indicada.</li>
+      <li>Nas conferências (T-09, T-10, T-17, T-18), o menu e as migalhas abrem o diálogo de saída. Fechar ou recarregar a aba mostra o aviso padrão do navegador, que o protótipo não reproduz.</li>
       <li>Saídas de script (S-) mostram o terminal; não têm tela no navegador.</li>
     </ul>
   </div>
@@ -56,9 +57,9 @@
     <tbody>
       <tr><td><a href="t06-jogos.html">T-06</a></td><td>Jogos</td><td>UC-04, UC-14</td><td>Sucesso, vazio, período sem jogos, carregando, erro</td></tr>
       <tr><td><a href="d04-abrir-jogo.html">D-04</a></td><td>Abrir jogo (diálogo)</td><td>UC-04</td><td>Sugerido, abrindo, campos faltando, fora de quinta, data repetida, sem local, edição</td></tr>
-      <tr><td><a href="t08-jogo.html">T-08</a></td><td>Jogo</td><td>UC-04, UC-05, UC-06, UC-14</td><td>Aberto sem lista, conferido (lista gravada), substituída, migrado, excluir, carregando, erro</td></tr>
-      <tr><td><a href="t09-lista.html">T-09</a></td><td>Lista do jogo</td><td>UC-05, UC-06</td><td>Colar, texto vazio, estruturando, falha, nenhum nome, conferência, revisão barrada, sem valor de avulso, estruturar de novo, substituição, sair sem gravar</td></tr>
-      <tr><td><a href="t10-resumo-lista.html">T-10</a></td><td>Resumo da lista</td><td>UC-05, UC-06</td><td>Resumo, gravando, erro, substituição, descartar</td></tr>
+      <tr><td><a href="t08-jogo.html">T-08</a></td><td>Jogo</td><td>UC-04, UC-05, UC-06, UC-14</td><td>Aberto sem lista, conferido (lista gravada, com nome como escrito), substituída, migrado (nome como escrito vazio), excluir, carregando, erro</td></tr>
+      <tr><td><a href="t09-lista.html">T-09</a></td><td>Lista do jogo</td><td>UC-05, UC-06, UC-01</td><td>Colar, texto vazio, estruturando, falha, nenhum nome, conferência, ações do item (apelido novo ao ligar, ao cadastrar com outro nome e ao trocar jogador), rascunho restaurado, revisão barrada, sem valor de avulso, estruturar de novo, substituição, descartar, sair sem gravar</td></tr>
+      <tr><td><a href="t10-resumo-lista.html">T-10</a></td><td>Resumo da lista</td><td>UC-05, UC-06</td><td>Resumo (com apelidos novos de dúvida, cadastro e troca), gravando, erro, substituição, descartar</td></tr>
       <tr><td><a href="t20-presencas.html">T-20</a></td><td>Presenças do jogador</td><td>UC-14</td><td>Sucesso, sem jogador, sem jogos, carregando, erro</td></tr>
     </tbody>
   </table></div>
@@ -69,11 +70,11 @@
     <tbody>
       <tr><td><a href="t12-mensalidades.html">T-12</a></td><td>Gerar mensalidades</td><td>UC-08</td><td>Vazio, montando prévia, prévia, gerando, sucesso, nada a gerar, sem vigente, sem mensalistas, falha</td></tr>
       <tr><td><a href="t13-cobrancas.html">T-13</a></td><td>Cobranças em aberto</td><td>UC-11, UC-09, UC-12</td><td>Sucesso, vazio, filtro sem resultado, carregando, erro, pagamento registrado</td></tr>
-      <tr><td><a href="t15-cobrancas-jogador.html">T-15</a></td><td>Cobranças do jogador</td><td>UC-11, UC-09, UC-12</td><td>Sucesso, vazio, carregando, erro, excluir pagamento, pagamento excluído</td></tr>
+      <tr><td><a href="t15-cobrancas-jogador.html">T-15</a></td><td>Cobranças do jogador</td><td>UC-11, UC-09, UC-12</td><td>Sucesso, vazio, carregando, erro; excluir pagamento em dinheiro com confirmação e sucesso nos três casos (paga volta a aberta, aberta segue aberta, dispensada segue dispensada), excluindo, falha na exclusão</td></tr>
       <tr><td><a href="d01-pagamento.html">D-01</a></td><td>Pagamento em dinheiro (diálogo)</td><td>UC-09</td><td>Preenchido, registrando, valor acima, data futura, falha</td></tr>
       <tr><td><a href="d02-dispensar.html">D-02</a></td><td>Dispensar cobrança (diálogo)</td><td>UC-12</td><td>Vazio, com pagamento parcial, sem motivo, dispensando, falha</td></tr>
-      <tr><td><a href="t19-pendencias.html">T-19</a></td><td>Pendências</td><td>UC-13, UC-06</td><td>Sucesso, vazio, com resolvidas, carregando, erro, resolvida</td></tr>
-      <tr><td><a href="d03-resolver-pendencia.html">D-03</a></td><td>Resolver pendência (diálogo)</td><td>UC-13</td><td>Nada escolhido, manter, dispensar, mover, parte acima do saldo, aplicando, falha</td></tr>
+      <tr><td><a href="t19-pendencias.html">T-19</a></td><td>Pendências</td><td>UC-13, UC-06</td><td>Sucesso, cobrança já dispensada pela tela, vazio, com resolvidas, carregando, erro, resolvida</td></tr>
+      <tr><td><a href="d03-resolver-pendencia.html">D-03</a></td><td>Resolver pendência (diálogo)</td><td>UC-13</td><td>Nada escolhido, manter, dispensar, mover, mover parte, dividir entre destinos, parte acima do saldo, aplicando, falha; cobrança já dispensada (nada escolhido, manter, mover sem motivo)</td></tr>
     </tbody>
   </table></div>
 
@@ -81,9 +82,9 @@
   <div class="tabela-moldura"><table>
     <thead><tr><th scope="col">Código</th><th scope="col">Tela</th><th scope="col">Casos de uso</th><th scope="col">Estados</th></tr></thead>
     <tbody>
-      <tr><td><a href="t16-extratos.html">T-16</a></td><td>Extratos</td><td>UC-10</td><td>Sucesso, vazio, enviando, tipo não aceito, conciliado</td></tr>
-      <tr><td><a href="t17-conciliacao.html">T-17</a></td><td>Conciliação do extrato</td><td>UC-10</td><td>Lendo, falha da leitura, sem crédito, nada novo, conferência, revisão barrada, só pendentes</td></tr>
-      <tr><td><a href="t18-resumo-conciliacao.html">T-18</a></td><td>Resumo da conciliação</td><td>UC-10</td><td>Resumo, gravando, erro</td></tr>
+      <tr><td><a href="t16-extratos.html">T-16</a></td><td>Extratos</td><td>UC-10</td><td>Sucesso (uma ação por situação: Ler de novo, Conferir, Conciliar pendentes, Ver entradas), enviando, tipo não aceito, conciliado, conferência descartada, vazio, carregando, erro</td></tr>
+      <tr><td><a href="t17-conciliacao.html">T-17</a></td><td>Conciliação do extrato</td><td>UC-10, UC-01</td><td>Lendo, falha da leitura, sem crédito, nada novo, conferência (com possível repetição), rascunho restaurado, revisão barrada, só pendentes, ver entradas (só leitura, também sem crédito e só já importadas), descartar, sair sem gravar</td></tr>
+      <tr><td><a href="t18-resumo-conciliacao.html">T-18</a></td><td>Resumo da conciliação</td><td>UC-10</td><td>Resumo, gravando, erro, descartar</td></tr>
     </tbody>
   </table></div>
 
@@ -92,7 +93,7 @@
     <thead><tr><th scope="col">Código</th><th scope="col">Saída</th><th scope="col">Casos de uso</th><th scope="col">Estados</th></tr></thead>
     <tbody>
       <tr><td><a href="s01-preparacao.html">S-01</a></td><td>Preparação</td><td>UC-15</td><td>Sucesso, marca inválida, banco não vazio, arquivo não encontrado</td></tr>
-      <tr><td><a href="s02-arquivo-revisao.html">S-02</a></td><td>Arquivo de revisão</td><td>UC-15</td><td>Linhas com e sem sinalização</td></tr>
+      <tr><td><a href="s02-arquivo-revisao.html">S-02</a></td><td>Arquivo de revisão</td><td>UC-15</td><td>Linhas com e sem sinalização (na planilha e como texto CSV)</td></tr>
       <tr><td><a href="s03-carga.html">S-03</a></td><td>Carga</td><td>UC-15</td><td>Sucesso, banco não vazio, revisão inválida, falha na gravação</td></tr>
       <tr><td><a href="s04-conferencia.html">S-04</a></td><td>Relatório de conferência</td><td>UC-16</td><td>CONFERE, DIVERGE, arquivo ilegível</td></tr>
     </tbody>
@@ -111,7 +112,12 @@ T-08 ─> T-04 · T-09 ─> T-11 (link do erro de valor de avulso)
 T-03 ─> T-04 ─> T-20 | T-15 · T-20 ─> T-08
 T-13 ─> D-01 | D-02 | T-15 · T-15 ─> D-01 | D-02 | T-08
 T-12 ─> T-13 | T-11 | T-03
-T-16 ─> T-17 ─> T-18 ─> T-16 · T-16 ─> T-17 (só pendentes)
+T-16 ─> enviar ─> T-17 (lendo) ─> T-18 ─> T-16
+T-16 "Ler de novo" (Leitura falhou) ─> T-17 (lendo)
+T-16 "Conferir" (Não conferido) ─> T-17 (da leitura guardada, sem espera)
+T-16 "Conciliar pendentes" (Com pendentes) ─> T-17 (só pendentes)
+T-16 "Ver entradas" (Conciliado) ─> T-17 (só leitura)
+T-01 (sessão expirada) ─> tela em que estava; T-10 ─> T-09 e T-18 ─> T-17, com o rascunho restaurado
 T-19 ─> D-03 | T-08 | T-15
 Terminal: S-01 ─> S-02 (edição) ─> S-03 ─> S-04</pre>
 </main>

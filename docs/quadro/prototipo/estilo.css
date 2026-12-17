@@ -135,6 +135,9 @@ p { margin: 0 0 var(--esp-3); }
 .estado { display: none; scroll-margin-top: var(--esp-4); }
 .estado:target, .estado:has(:target) { display: block; }
 main:not(:has(.estado:target)):not(:has(.estado :target)) .estado.padrao { display: block; }
+/* Estado com cabeçalho próprio (ex.: T-17 só leitura) esconde o cabeçalho comum da página. */
+main:has(.estado.proprio-cabecalho:target) .cabecalho-comum,
+main:has(.estado.proprio-cabecalho:target) > p.pequeno:first-child { display: none; }
 
 /* ---------- Layout ---------- */
 .app { display: grid; grid-template-columns: var(--largura-menu) 1fr; min-height: calc(100vh - 38px); }

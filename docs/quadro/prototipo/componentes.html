@@ -69,7 +69,7 @@
   <div class="msg sucesso" role="status">Pagamento registrado. Cobrança paga.</div>
   <div class="msg erro" role="alert">Não foi possível gravar. Nada foi salvo. Tente de novo.</div>
   <div class="msg aviso">Esta nova versão vai substituir a lista atual depois que você confirmar.</div>
-  <div class="msg info">O texto "Alemão" vira apelido de Carlos Alberto.</div>
+  <div class="msg info" role="status">Recuperamos a conferência que estava em andamento.</div>
 
   <h2>Etiquetas</h2>
   <div class="cartao acoes">
@@ -91,16 +91,17 @@
   <div class="vazio"><p>Nenhuma cobrança em aberto.</p></div>
 
   <h2>Item da lista e entrada do extrato</h2>
-  <div class="item reconhecido"><span class="n">2</span><div><div class="linha"><span class="escrito">Alemão</span><span class="etq sucesso">Reconhecido</span></div><span class="nota">O texto "Alemão" vira apelido de Carlos Alberto.</span></div><div class="direita"><span class="etq sucesso">Presente</span></div></div>
+  <div class="item reconhecido"><span class="n">5</span><div><div class="linha"><span class="escrito">Rafa</span><span class="etq sucesso">Reconhecido</span></div><span class="nota">O texto "Rafa" vira apelido de Rafael Lima.</span></div><div class="direita"><span class="etq sucesso">Presente</span></div></div>
+  <p class="pequeno fraco">Item reconhecido com o jogador trocado: a nota de apelido novo aparece (INV-42).</p>
   <div class="item duvida"><span class="n">9</span><div><div class="linha"><span class="escrito">Fabinho</span><span class="etq aviso">Dúvida</span></div></div><div class="direita"><span class="etq sucesso">Presente</span></div></div>
   <div class="item novo com-erro"><span class="n">10</span><div><div class="linha"><span class="escrito">Caio</span><span class="etq info">Novo</span></div><span class="msg-campo">Escolha o jogador.</span></div><div class="direita"><span class="etq sucesso">Presente</span></div></div>
-  <div class="entrada conciliar"><div class="topo"><span class="lido">15/12/2026 · JOSE PEREIRA · R$ 25,00</span><span class="etq sucesso">Conciliar</span></div></div>
+  <div class="entrada conciliar"><div class="topo"><span class="lido">15/12/2026 · JOSE PEREIRA · R$ 25,00</span><span class="etq sucesso">Conciliar</span></div><div class="msg aviso" style="margin:8px 0 0"><p><span class="etq aviso">Possível repetição</span> Já existe entrada gravada em 03/12/2026, de R$ 25,00, com pagador parecido. Pode ser o mesmo pagamento. Confira antes de conciliar.</p></div></div>
   <div class="entrada pendente"><div class="topo"><span class="lido">16/12/2026 · MARIA SOUZA · R$ 50,00</span><span class="etq aviso">Pendente</span></div></div>
   <div class="entrada ignorada"><div class="topo"><span class="lido">14/12/2026 · PIX RECEBIDO · R$ 120,00</span><span class="etq">Ignorada</span></div></div>
 
   <h2>Terminal</h2>
-  <pre class="terminal"><span class="cmd">$ pdq-migracao conferir historico.xlsx</span>
-<span class="ok">CONFERE</span>   <span class="err">DIVERGE</span>   <span class="av">3 linhas sinalizadas</span>   <span class="dim">relatório em ./conferencia.txt</span></pre>
+  <pre class="terminal"><span class="cmd">$ bin/pdq migracao conferir --exportacao historico.csv</span>
+<span class="ok">CONFERE</span>   <span class="err">DIVERGE</span>   <span class="av">3 linhas sinalizadas</span>   <span class="dim">SHA-256 antes: 3f9a1c0e…c21e</span></pre>
 </main>
 </body>
 </html>

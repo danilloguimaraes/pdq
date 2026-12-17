@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-17 Conciliação do extrato</strong> (UC-10)
   <span class="estados">Estados:
-    <a href="#lendo">Lendo</a><a href="#falha">Falha da leitura</a><a href="#sem-credito">Sem crédito</a><a href="#nada-novo">Nada novo</a><a href="#conferencia">Conferência</a><a href="#barrada">Revisão barrada</a><a href="#so-pendentes">Só pendentes</a><a href="#descartar">Descartar</a><a href="#sair">Sair sem gravar</a>
+    <a href="#lendo">Lendo</a><a href="#falha">Falha da leitura</a><a href="#sem-credito">Sem crédito</a><a href="#nada-novo">Nada novo</a><a href="#conferencia">Conferência</a><a href="#restaurado">Rascunho restaurado</a><a href="#barrada">Revisão barrada</a><a href="#so-pendentes">Só pendentes</a><a href="#ver-entradas">Ver entradas</a><a href="#ver-sem-credito">Ver entradas, sem crédito</a><a href="#ver-nada-novo">Ver entradas, só já importadas</a><a href="#descartar">Descartar</a><a href="#sair">Sair sem gravar</a>
   </span>
 </div>
 <div class="app">
@@ -30,7 +30,7 @@
 </nav>
 <main>
   <p class="pequeno"><a href="#sair">Extratos</a> ›</p>
-  <div class="cabecalho"><div><h1>Conciliação · extrato-dez-2026.pdf</h1><p class="sub">Enviado em 16/12/2026 · período lido: 01/12/2026 a 15/12/2026</p></div></div>
+  <div class="cabecalho cabecalho-comum"><div><h1>Conciliação · extrato-dez-2026.pdf</h1><p class="sub">Enviado em 16/12/2026 · período lido: 01/12/2026 a 15/12/2026</p></div></div>
 
   <!-- ===== Lendo ===== -->
   <section class="estado" id="lendo" aria-busy="true">
@@ -38,8 +38,9 @@
     <div class="progresso" role="status" aria-live="polite">
       <div class="topo"><span>Lendo o extrato. Pode levar até 2 minutos.</span><span class="tempo" aria-label="tempo decorrido">0:47</span></div>
       <div class="barra"></div>
-      <p style="margin-top:16px" class="fraco pequeno">O arquivo já está guardado. Você pode sair desta tela; a leitura feita até aqui não é aproveitada (premissa de UX, P-13).</p>
+      <p style="margin-top:16px" class="fraco pequeno">O arquivo já está guardado. Você pode sair desta tela: a leitura continua e o arquivo aparece em Extratos como "Não conferido" quando ela terminar.</p>
     </div>
+    <p class="nota-proto">Durante a leitura, o menu e as migalhas saem direto, sem diálogo, porque ainda não há escolha feita (ADR-05). Ao reabrir pela leitura guardada ("Conferir" em T-16), este estado não aparece.</p>
   </section>
 
   <!-- ===== Falha ===== -->
@@ -52,6 +53,7 @@
   <section class="estado" id="sem-credito">
     <span class="rotulo-estado">Estado: vazio, sem crédito (E3)</span>
     <div class="vazio"><p>Nenhuma entrada de crédito encontrada neste arquivo.</p><a class="btn sec" href="t16-extratos.html">Voltar a Extratos</a></div>
+    <p class="nota-proto">Nada é gravado. Em T-16, o arquivo fica "Conciliado" (ADR-05).</p>
   </section>
 
   <!-- ===== Nada novo ===== -->
@@ -60,7 +62,7 @@
     <div class="vazio"><p>Nenhuma entrada nova. Todas já foram importadas.</p></div>
     <details class="grupo-recolhivel" style="margin-top:16px"><summary>Já importadas (11)</summary><div class="conteudo"><p class="fraco pequeno">Só leitura.</p></div></details>
     <a class="btn sec" href="t16-extratos.html">Voltar a Extratos</a>
-    <p class="nota-proto">Sem botão de confirmar.</p>
+    <p class="nota-proto">Sem botão de confirmar. Em T-16, o arquivo fica "Conciliado" (ADR-05).</p>
   </section>
 
   <!-- ===== Conferência ===== -->
@@ -100,6 +102,7 @@
         <!-- 1: aceita -->
         <article class="entrada conciliar" aria-labelledby="e1">
           <div class="topo"><span class="lido" id="e1">15/12/2026 · JOSE PEREIRA · R$ 25,00 · PIX RECEBIDO</span><span class="etq sucesso">Conciliar</span></div>
+          <div class="msg aviso" style="margin:8px 0"><p><span class="etq aviso">Possível repetição</span> Já existe entrada gravada em 03/12/2026, de R$ 25,00, com pagador parecido. Pode ser o mesmo pagamento. Confira antes de conciliar.</p></div>
           <div class="linha-campos"><div class="campo"><label for="p1">Jogador pagador</label><select id="p1"><option selected>José Pereira</option><option>Outro jogador…</option></select></div></div>
           <table class="partes"><thead><tr><th scope="col">Cobrança</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
             <tbody><tr><td>José Pereira · Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa1">Parte</label><input id="pa1" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr></tbody></table>
@@ -182,7 +185,7 @@
         </details>
 
         <div class="acoes"><a class="btn" href="t18-resumo-conciliacao.html">Revisar e confirmar</a><a class="btn perigo-sec" href="#descartar">Descartar conferência</a></div>
-        <p class="nota-proto">Cada entrada nova começa como Pendente, com a sugestão preenchida; "Aceitar sugestão" muda para Conciliar (premissa de UX; P-16 pergunta sobre "Aceitar todas"). As entradas 3 e 4 aparecem resumidas no protótipo; no produto têm os mesmos controles da entrada 1.</p>
+        <p class="nota-proto">Cada entrada nova começa como Pendente, com a sugestão preenchida; "Aceitar sugestão" muda para Conciliar. Não existe "Aceitar todas as sugestões" (decisão do Danillo, P-16). O aviso de possível repetição (entrada 1) não bloqueia: ele decide entre conciliar, ignorar ou deixar pendente (ADR-06). As entradas 3 e 4 aparecem resumidas no protótipo; no produto têm os mesmos controles da entrada 1.</p>
       </div>
     </div>
   </section>
@@ -215,8 +218,87 @@
         <table class="partes"><tbody><tr><td>Tiago · Mensalidade 12/2026</td><td class="valor">R$ 0,00</td><td class="valor"><input aria-label="Parte" value="80,00"></td></tr></tbody></table>
         <p class="msg-campo">Esta cobrança não está mais em aberto.</p>
       </article>
-      <p class="nota-proto">Texto do topo é proposta deste passo; os UCs só definem a mensagem de cada entrada.</p>
+      <p class="nota-proto">O foco vai para a mensagem do topo; cada link leva à entrada.</p>
     </div>
+  </section>
+
+  <!-- ===== Rascunho restaurado ===== -->
+  <section class="estado" id="restaurado">
+    <span class="rotulo-estado">Estado: rascunho restaurado depois de sessão expirada (UC-01 E2, ADR-07)</span>
+    <div class="msg info" role="status" aria-live="polite">Recuperamos a conferência que estava em andamento.</div>
+    <div style="max-width:820px">
+      <div class="contador-barra" role="status"><strong>8 novas</strong><span class="etq sucesso">5 a conciliar</span><span class="etq">1 ignorada</span><span class="etq aviso">2 pendentes</span><span class="fraco pequeno">3 já importadas</span></div>
+      <article class="entrada conciliar">
+        <div class="topo"><span class="lido">15/12/2026 · JOSE PEREIRA · R$ 25,00 · PIX RECEBIDO</span><span class="etq sucesso">Conciliar</span></div>
+        <p class="pequeno">Jogador pagador: <strong>José Pereira</strong> · Avulso 10/12/2026 · parte R$ 25,00 · Distribuído R$ 25,00 de R$ 25,00.</p>
+      </article>
+      <article class="entrada ignorada">
+        <div class="topo"><span class="lido">10/12/2026 · JOAO P · R$ 120,00 · PIX RECEBIDO</span><span class="etq">Ignorada</span></div>
+        <p class="pequeno">Motivo: aluguel da churrasqueira</p>
+      </article>
+      <p class="fraco pequeno">… as demais entradas como no estado Conferência, com as escolhas do rascunho.</p>
+      <div class="acoes"><a class="btn" href="t18-resumo-conciliacao.html">Revisar e confirmar</a><a class="btn perigo-sec" href="#descartar">Descartar conferência</a></div>
+    </div>
+    <p class="nota-proto">Também é o destino de quem estava em T-18 quando a sessão expirou: volta aqui e escolhe "Revisar e confirmar" de novo.</p>
+  </section>
+
+  <!-- ===== Ver entradas (só leitura) ===== -->
+  <section class="estado proprio-cabecalho" id="ver-entradas">
+    <span class="rotulo-estado">Estado: Ver entradas, extrato conciliado, só leitura (UC-10 passo 18)</span>
+    <p class="pequeno"><a href="t16-extratos.html">Extratos</a> ›</p>
+    <div class="cabecalho"><div><h1>Entradas · extrato-nov-2026.pdf</h1><p class="sub">Enviado em 04/12/2026 · período lido: 01/11/2026 a 03/12/2026 · <span class="etq sucesso">Conciliado</span></p></div></div>
+    <div class="colunas">
+      <div class="fixa">
+        <details class="grupo-recolhivel">
+          <summary>Arquivo do extrato</summary>
+          <div class="conteudo"><div class="folha" role="img" aria-label="Imagem do extrato bancário enviado"><strong>BANCO · EXTRATO DE CONTA</strong><br>Período 01/11/2026 a 03/12/2026</div></div>
+        </details>
+      </div>
+      <div>
+        <p class="fraco pequeno">Só leitura. Nenhuma decisão pode ser mudada aqui.</p>
+        <div class="tabela-moldura"><table>
+          <caption class="so-leitor">Entradas conciliadas e ignoradas</caption>
+          <thead><tr><th scope="col">Data</th><th scope="col">Pagador (lido)</th><th scope="col" class="valor">Valor</th><th scope="col">Decisão</th><th scope="col">Jogador e cobranças</th></tr></thead>
+          <tbody>
+            <tr><td>01/12/2026</td><td class="mono">NAALDI S</td><td class="valor">R$ 80,00</td><td><span class="etq sucesso">Conciliada</span></td><td>Naaldi · Mensalidade 12/2026 · R$ 80,00</td></tr>
+            <tr><td>02/12/2026</td><td class="mono">BRUNO LIMA</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Conciliada</span></td><td>Bruno Lima · Avulso 26/11/2026 · R$ 25,00</td></tr>
+            <tr><td>03/12/2026</td><td class="mono">JOSE PEREIRA</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Conciliada</span></td><td>José Pereira · Avulso 26/11/2026 · R$ 25,00</td></tr>
+            <tr><td>20/11/2026</td><td class="mono">MARIA SOUZA</td><td class="valor">R$ 50,00</td><td><span class="etq sucesso">Conciliada</span></td><td>Carlos Alberto · Avulso 19/11/2026 · R$ 25,00<br>Vitor · Avulso 19/11/2026 · R$ 25,00</td></tr>
+            <tr><td>12/11/2026</td><td class="mono">JOAO P</td><td class="valor">R$ 120,00</td><td><span class="etq">Ignorada</span></td><td>Motivo: aluguel da churrasqueira</td></tr>
+          </tbody>
+        </table></div>
+        <div class="acoes"><a class="btn sec" href="t16-extratos.html">Voltar a Extratos</a></div>
+      </div>
+    </div>
+    <p class="nota-proto">Sem ações de decisão nem de confirmação. Neste modo o menu sai direto, sem diálogo.</p>
+  </section>
+
+  <!-- ===== Ver entradas, sem crédito ===== -->
+  <section class="estado proprio-cabecalho" id="ver-sem-credito">
+    <span class="rotulo-estado">Estado: Ver entradas, arquivo sem crédito (E3, só leitura)</span>
+    <p class="pequeno"><a href="t16-extratos.html">Extratos</a> ›</p>
+    <div class="cabecalho"><div><h1>Entradas · print-tarifa.png</h1><p class="sub">Enviado em 05/12/2026 · <span class="etq sucesso">Conciliado</span></p></div></div>
+    <div class="vazio"><p>Nenhuma entrada de crédito encontrada neste arquivo.</p><a class="btn sec" href="t16-extratos.html">Voltar a Extratos</a></div>
+  </section>
+
+  <!-- ===== Ver entradas, só já importadas ===== -->
+  <section class="estado proprio-cabecalho" id="ver-nada-novo">
+    <span class="rotulo-estado">Estado: Ver entradas, arquivo só com entradas já importadas (A6, só leitura)</span>
+    <p class="pequeno"><a href="t16-extratos.html">Extratos</a> ›</p>
+    <div class="cabecalho"><div><h1>Entradas · extrato-nov-2026-copia.pdf</h1><p class="sub">Enviado em 05/12/2026 · <span class="etq sucesso">Conciliado</span></p></div></div>
+    <details class="grupo-recolhivel" open><summary>Já importadas (5)</summary>
+      <div class="conteudo">
+        <p class="fraco pequeno">Só leitura. Já estão gravadas pelo extrato de 04/12/2026.</p>
+        <table><tbody>
+          <tr><td>01/12/2026</td><td class="mono">NAALDI S</td><td class="valor">R$ 80,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+          <tr><td>02/12/2026</td><td class="mono">BRUNO LIMA</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+          <tr><td>03/12/2026</td><td class="mono">JOSE PEREIRA</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+          <tr><td>20/11/2026</td><td class="mono">MARIA SOUZA</td><td class="valor">R$ 50,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+          <tr><td>12/11/2026</td><td class="mono">JOAO P</td><td class="valor">R$ 120,00</td><td><span class="etq">Ignorada</span></td></tr>
+        </tbody></table>
+      </div>
+    </details>
+    <a class="btn sec" href="t16-extratos.html">Voltar a Extratos</a>
   </section>
 
   <!-- ===== Só pendentes ===== -->
@@ -251,15 +333,15 @@
     <div class="fundo-dialogo">
       <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dd">
         <header><h2 id="dd">Descartar conferência</h2></header>
-        <div class="corpo"><p>Descartar a conferência? Nada será gravado.</p><p class="fraco pequeno">O arquivo continua em Extratos, com a situação "Não conferido".</p></div>
-        <footer><a class="btn sec" href="#conferencia">Continuar conferindo</a><a class="btn perigo" href="t16-extratos.html">Descartar</a></footer>
+        <div class="corpo"><p>Descartar a conferência? Nada será gravado.</p><p class="fraco pequeno">O arquivo e a leitura ficam guardados em Extratos, com a situação "Não conferido". Dá para conferir de novo sem nova espera.</p></div>
+        <footer><a class="btn sec" href="#conferencia">Continuar conferindo</a><a class="btn perigo" href="t16-extratos.html#descartado">Descartar</a></footer>
       </div>
     </div>
   </section>
 
   <!-- ===== Sair (link interno) ===== -->
   <section class="estado" id="sair">
-    <span class="rotulo-estado">Estado: saída pelo menu com conferência não gravada</span>
+    <span class="rotulo-estado">Estado: saída por link interno (menu, migalhas) com conferência não gravada</span>
     <div class="fundo-dialogo">
       <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="ds">
         <header><h2 id="ds">Sair da conferência</h2></header>
@@ -267,6 +349,7 @@
         <footer><a class="btn sec" href="#conferencia">Ficar</a><a class="btn perigo" href="t16-extratos.html">Sair</a></footer>
       </div>
     </div>
+    <p class="nota-proto">Este diálogo vale só para links internos. Fechar ou recarregar a aba mostra o aviso padrão do navegador, sem texto próprio. Ao sair, as escolhas se perdem; a leitura continua guardada e o arquivo fica "Não conferido".</p>
   </section>
 </main>
 </div>

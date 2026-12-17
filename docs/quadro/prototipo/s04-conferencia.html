@@ -15,51 +15,52 @@
 </div>
 <main>
   <h1>S-04 Relatório de conferência</h1>
-  <p class="fraco">Sai no terminal e é gravado num arquivo de texto (premissa de UX). Nome do comando e números são ilustrativos.</p>
+  <p class="fraco">Comando <code>bin/pdq migracao conferir</code> (CT-CLI-04, ADR-09). Também roda ao fim de <code>bin/pdq migracao carregar</code>. O relatório sai no terminal e é gravado em texto UTF-8 em <code>conferencia-historico-&lt;aaaammdd-hhmmss&gt;.txt</code>. A conferência só lê (RN-72). Números de exemplo.</p>
 
   <section class="estado padrao" id="confere">
-    <span class="rotulo-estado">Estado: sucesso, CONFERE (RN-70 a RN-72, CA-109, CA-111, CA-112)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao conferir --exportacao historico.xlsx</span>
+    <span class="rotulo-estado">Estado: sucesso, CONFERE, código de saída 0 (RN-70 a RN-72, CA-109, CA-111, CA-112)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao conferir --exportacao historico.csv</span>
+CONFERÊNCIA DA MIGRAÇÃO DO HISTÓRICO
+Exportação: historico.csv  SHA-256: 3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e
+Resultado: <span class="ok">CONFERE</span>
 
-  RESULTADO: <span class="ok">CONFERE</span>
+Totais            Aba     Banco
+Jogadores         145     145
+Quintas            68      68
+Presenças        1024    1024
+Faltas             87      87
 
-                  Aba     Banco
-  Jogadores       145       145
-  Quintas          68        68
-  Presenças     1.024     1.024
-  Faltas           87        87
-
-<span class="dim">Colunas de fórmula da aba não entram na comparação.</span>
-<span class="dim">A conferência só lê; nada foi gravado.</span>
-Relatório gravado em ./migracao/conferencia-2026-12-17.txt</pre>
+Relatório gravado em ~/.local/share/pdq/migracao/conferencia-historico-20261217-143410.txt</pre>
+    <p class="nota-proto">A comparação usa só as marcas X e F. Colunas de fórmula e de total da aba não entram (RN-70, RN-71, CA-111).</p>
   </section>
 
   <section class="estado" id="diverge">
-    <span class="rotulo-estado">Estado: DIVERGE com a lista (A1, CA-110)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao conferir --exportacao historico.xlsx</span>
+    <span class="rotulo-estado">Estado: DIVERGE com a lista, código de saída 1 (A1, CA-110)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao conferir --exportacao historico.csv</span>
+CONFERÊNCIA DA MIGRAÇÃO DO HISTÓRICO
+Exportação: historico.csv  SHA-256: 3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e
+Resultado: <span class="err">DIVERGE</span>
 
-  RESULTADO: <span class="err">DIVERGE</span>
+Totais            Aba     Banco
+Jogadores         145     145
+Quintas            68      67
+Presenças        1024    1009
+Faltas             87      86
 
-                  Aba     Banco
-  Jogadores       145       145
-  Quintas          68        67
-  Presenças     1.024     1.009
-  Faltas           87        86
+<span class="av">Divergências</span>
+Quinta 22/10/2026: jogo faltando no banco
+Jogador Naaldi (linha 6), quinta 22/10/2026: presenças aba 1, banco 0
+Jogador Carlos (linha 11), quinta 22/10/2026: presenças aba 1, banco 0
+Jogador Gustavo (linha 30), quinta 22/10/2026: faltas aba 1, banco 0
+<span class="dim">…</span>
 
-<span class="av">Divergências (17):</span>
-  Quinta 22/10/2026: aba 16, banco 0.  Jogo a menos no banco.
-  Naaldi: aba 52, banco 51.
-  Carlos Alberto: aba 40, banco 39.
-  Gustavo (faltas): aba 9, banco 8.
-  <span class="dim">… mais 13 jogadores (lista encurtada no protótipo)</span>
-
-<span class="dim">A conferência só lê; nada foi gravado.</span>
-Relatório gravado em ./migracao/conferencia-2026-12-17.txt</pre>
+Relatório gravado em ~/.local/share/pdq/migracao/conferencia-historico-20261217-143410.txt</pre>
+    <p class="nota-proto">Lista encurtada no protótipo: a quinta que falta tem 15 presenças e 1 falta, então o relatório completo tem 17 linhas de divergência (1 quinta e 16 jogadores). Jogo a mais no banco aparece como "Quinta dd/mm/aaaa: jogo a mais no banco".</p>
   </section>
 
   <section class="estado" id="erro">
-    <span class="rotulo-estado">Estado: erro (E1)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao conferir --exportacao historico.xlsx</span>
+    <span class="rotulo-estado">Estado: erro, código de saída 4 (E1)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao conferir --exportacao historico.csv</span>
 <span class="err">Arquivo exportado não encontrado ou ilegível. Relatório não gerado.</span></pre>
   </section>
 </main>

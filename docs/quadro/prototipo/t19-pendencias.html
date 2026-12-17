@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-19 Pendências</strong> (UC-13, UC-06)
   <span class="estados">Estados:
-    <a href="#sucesso">Sucesso</a><a href="#resolvida">Pendência resolvida</a><a href="#com-resolvidas">Mostrar resolvidas</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+    <a href="#sucesso">Sucesso</a><a href="#ja-dispensada">Cobrança já dispensada pela tela</a><a href="#resolvida">Pendência resolvida</a><a href="#com-resolvidas">Mostrar resolvidas</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
   </span>
 </div>
 <div class="app">
@@ -42,6 +42,20 @@
         <tr><td><a href="t08-jogo.html#conferido">10/12/2026 · Fair Play</a></td><td><a href="t15-cobrancas-jogador.html">Thiago Reis</a></td><td>Avulso · R$ 25,00 · saldo R$ 0,00 <span class="etq sucesso">Paga</span></td><td>11/12/2026 · R$ 25,00 · extrato</td><td>saiu da lista substituída em 17/12/2026</td><td>17/12/2026</td><td><a class="btn sec peq" href="d03-resolver-pendencia.html#mover">Resolver</a></td></tr>
       </tbody>
     </table></div>
+  </section>
+
+  <!-- Cobrança já dispensada pela tela -->
+  <section class="estado" id="ja-dispensada">
+    <span class="rotulo-estado">Estado: cobrança da pendência dispensada pela tela depois que a pendência foi criada (UC-13 A3, INV-37, INV-38, P-32)</span>
+    <form class="barra-filtros"><label class="opcao"><input type="checkbox"> Mostrar resolvidas</label></form>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Jogo</th><th scope="col">Jogador</th><th scope="col">Cobrança</th><th scope="col">Pagamentos</th><th scope="col">Motivo</th><th scope="col">Criada em</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <tbody>
+        <tr><td><a href="t08-jogo.html#conferido">10/12/2026 · Fair Play</a></td><td><a href="t15-cobrancas-jogador.html">Gustavo</a></td><td>Avulso · R$ 25,00 · pago R$ 10,00 <span class="etq">Dispensada</span><br><span class="pequeno fraco">em 17/12/2026 · jogador desistiu</span></td><td>10/12/2026 · R$ 10,00 · dinheiro</td><td>virou falta na lista substituída em 17/12/2026</td><td>17/12/2026</td><td><a class="btn sec peq" href="d03-resolver-pendencia.html#ja-dispensada">Resolver</a></td></tr>
+        <tr><td><a href="t08-jogo.html#conferido">10/12/2026 · Fair Play</a></td><td><a href="t15-cobrancas-jogador.html">Thiago Reis</a></td><td>Avulso · R$ 25,00 · saldo R$ 0,00 <span class="etq sucesso">Paga</span></td><td>11/12/2026 · R$ 25,00 · extrato</td><td>saiu da lista substituída em 17/12/2026</td><td>17/12/2026</td><td><a class="btn sec peq" href="d03-resolver-pendencia.html#mover">Resolver</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">A cobrança de Gustavo foi dispensada em D-02 enquanto a pendência estava aberta. A pendência continua aberta e mostra a situação atual da cobrança. "Resolver" abre D-03 só com "Manter" e "Mover pagamentos".</p>
   </section>
 
   <!-- Resolvida -->

@@ -15,56 +15,60 @@
 </div>
 <main>
   <h1>S-01 Preparação da migração</h1>
-  <p class="fraco">Saída no terminal da estação. Nome do comando, opções e números são ilustrativos; a arquitetura define o comando e o formato.</p>
+  <p class="fraco">Saída no terminal da estação. Comando <code>bin/pdq migracao preparar</code> (CT-CLI-02, ADR-09). A exportação é o CSV da aba Histórico, aberto só para leitura. Números de exemplo.</p>
 
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso (RN-64, RN-65, RN-67, CA-99)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao preparar --exportacao historico.xlsx</span>
-Lendo a aba Histórico de historico.xlsx…
-<span class="dim">Hash do arquivo: 3f9a…c21e</span>
+    <span class="rotulo-estado">Estado: sucesso, código de saída 0 (RN-64, RN-65, RN-67, CA-99, CA-103)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao preparar --exportacao historico.csv</span>
+Lendo a exportação historico.csv…
+<span class="dim">SHA-256 antes:  3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e</span>
 
 Jogadores (linhas)        145
 Colunas com marca          68
-Marcas X                1.024
+Marcas X                 1024
 Marcas F                   87
 
 Conferindo marcas, datas e locais… <span class="ok">ok</span>
 
-<span class="ok">Arquivo de revisão gerado em ./migracao/revisao.csv.</span>
+<span class="ok">Arquivo de revisão gerado em ~/.local/share/pdq/migracao/revisao-historico-20261217-143052.csv.</span>
 <span class="av">3 linhas sinalizadas para revisar.</span>
   linha 12  convidante não encontrado na aba
   linha 47  GK no nome com POSICAO L
   linha 98  convidante não encontrado na aba
 
-Próximo passo: revise o arquivo e rode "pdq-migracao carregar".
+<span class="dim">SHA-256 depois: 3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e</span>
+Próximo passo: revise o arquivo e rode "bin/pdq migracao carregar".
 Nada foi gravado no banco.</pre>
+    <p class="nota-proto">"linha" é o número da linha na exportação. Os jogadores começam na linha 6 (ADR-09). Com <code>--saida &lt;pasta&gt;</code>, o arquivo de revisão vai para a pasta indicada.</p>
     <p>Próximo: <a href="s02-arquivo-revisao.html">S-02 Arquivo de revisão</a>.</p>
   </section>
 
   <section class="estado" id="marca">
-    <span class="rotulo-estado">Estado: erro, marca inválida e coluna com problema (E2, E3, E4, CA-105)</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao preparar --exportacao historico.xlsx</span>
-Lendo a aba Histórico de historico.xlsx…
+    <span class="rotulo-estado">Estado: erro, marca inválida e coluna com problema, código de saída 2 (E2, E3, E4, CA-105)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao preparar --exportacao historico.csv</span>
+Lendo a exportação historico.csv…
+<span class="dim">SHA-256 antes:  3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e</span>
 
 <span class="err">4 problemas encontrados:</span>
   Marca inválida "x?" em Naaldi, quinta 22/10/2026.
   Marca inválida "1" em Carlos Alberto, quinta 29/10/2026.
   Coluna 41: data repetida (05/11/2026 já está na coluna 40).
-  Coluna 52: sem local na linha LOCAL.
+  Coluna 52: sem local na linha 1.
 
+<span class="dim">SHA-256 depois: 3f9a1c0e7b2d4a6f8e5c9b1a0d3e7f2c4b6a8d0e1f3c5a7b9d2e4f6a8c0bc21e</span>
 <span class="err">Nada foi gravado.</span></pre>
   </section>
 
   <section class="estado" id="banco">
-    <span class="rotulo-estado">Estado: erro, banco não vazio</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao preparar --exportacao historico.xlsx</span>
+    <span class="rotulo-estado">Estado: erro, banco não vazio, código de saída 3 (E1)</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao preparar --exportacao historico.csv</span>
 <span class="err">O banco já tem 12 jogadores, 2 jogos, 30 presenças e 2 locais. A migração só roda em banco vazio. Nada foi gravado.</span></pre>
   </section>
 
   <section class="estado" id="arquivo">
-    <span class="rotulo-estado">Estado: erro, arquivo não encontrado</span>
-<pre class="terminal"><span class="cmd">$ pdq-migracao preparar --exportacao historico.xlsx</span>
-<span class="err">Arquivo exportado não encontrado ou ilegível: historico.xlsx. Nada foi gravado.</span></pre>
+    <span class="rotulo-estado">Estado: erro, arquivo não encontrado, código de saída 4</span>
+<pre class="terminal"><span class="cmd">$ bin/pdq migracao preparar --exportacao historico.csv</span>
+<span class="err">Arquivo exportado não encontrado ou ilegível: historico.csv. Nada foi gravado.</span></pre>
   </section>
 </main>
 </body>

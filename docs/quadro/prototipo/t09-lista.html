@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-09 Lista do jogo</strong> (UC-05, UC-06)
   <span class="estados">Estados:
-    <a href="#colar">Colar (vazio)</a><a href="#texto-vazio">Texto vazio</a><a href="#estruturando">Estruturando</a><a href="#falha">Falha da leitura</a><a href="#nenhum-nome">Nenhum nome</a><a href="#conferencia">Conferência</a><a href="#acoes-item">Ações do item</a><a href="#barrada">Revisão barrada</a><a href="#sem-avulso">Sem valor de avulso</a><a href="#estruturar-de-novo">Estruturar de novo</a><a href="#substituicao">Substituição</a><a href="#descartar">Descartar</a><a href="#sair">Sair sem gravar</a>
+    <a href="#colar">Colar (vazio)</a><a href="#texto-vazio">Texto vazio</a><a href="#estruturando">Estruturando</a><a href="#falha">Falha da leitura</a><a href="#nenhum-nome">Nenhum nome</a><a href="#conferencia">Conferência</a><a href="#acoes-item">Ações do item</a><a href="#restaurado">Rascunho restaurado</a><a href="#barrada">Revisão barrada</a><a href="#sem-avulso">Sem valor de avulso</a><a href="#estruturar-de-novo">Estruturar de novo</a><a href="#substituicao">Substituição</a><a href="#descartar">Descartar</a><a href="#sair">Sair sem gravar</a>
   </span>
 </div>
 <div class="app">
@@ -289,9 +289,10 @@ RESERVA
 
   <!-- ===== Ações do item ===== -->
   <section class="estado" id="acoes-item">
-    <span class="rotulo-estado">Estado: ações do item (A1 ligar a jogador existente, A4 editar item, A5 jogou na linha)</span>
+    <span class="rotulo-estado">Estado: ações do item (A1 ligar a jogador existente, A2 cadastrar com outro nome, A3 trocar jogador, A4 editar item, A5 jogou na linha; INV-42)</span>
     <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li aria-current="step">3 Conferência</li><li>4 Resumo</li></ol>
     <div style="max-width:780px">
+      <p class="nota-proto">Regra do apelido novo, para todos os itens: se o nome como escrito, pela comparação de nomes, difere do nome e dos apelidos do jogador escolhido, o item mostra a nota e o apelido entra em T-10. Nada é gravado antes da confirmação (P-23, P-27).</p>
       <h3>A1 · Ligar a jogador existente</h3>
       <div class="item novo">
         <span class="n">10</span>
@@ -301,6 +302,26 @@ RESERVA
           <span class="nota">O texto "Caio" vira apelido de Caio Martins.</span></div>
         <div class="direita"><span class="etq sucesso">Presente</span></div>
       </div>
+
+      <h3 style="margin-top:16px">A2 · Cadastrar jogador com nome diferente do escrito (P-27)</h3>
+      <div class="item novo">
+        <span class="n">10</span>
+        <div><div class="linha"><span class="escrito">Caio</span><span class="anot">amigo do Carlos</span><span class="etq info">Novo</span></div>
+          <div class="linha pequeno"><span>Jogador a cadastrar: <strong>Caio Martins</strong></span><span class="fraco">Avulso · Linha · convidado por Carlos Alberto</span><button class="btn link peq">Alterar dados</button></div>
+          <span class="nota">O texto "Caio" vira apelido de Caio Martins.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+      </div>
+      <p class="pequeno fraco">Depois de "Usar estes dados". Se o nome cadastrado for igual ao escrito, a nota não aparece.</p>
+
+      <h3 style="margin-top:16px">A3 · Trocar o jogador de um item reconhecido</h3>
+      <div class="item reconhecido">
+        <span class="n">5</span>
+        <div><div class="linha"><span class="escrito">Rafa</span><span class="etq sucesso">Reconhecido</span></div>
+          <div class="linha pequeno"><label for="a3j">Jogador</label><select id="a3j"><option>Rafael Souza</option><option selected>Rafael Lima</option><option>Outro jogador…</option></select><span class="fraco">Avulso</span></div>
+          <span class="nota">O texto "Rafa" vira apelido de Rafael Lima.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+      </div>
+      <p class="pequeno fraco">"Rafa" era apelido de Rafael Souza. Trocado para Rafael Lima, que não tem esse apelido, a nota aparece. Voltando para Rafael Souza, a nota some.</p>
 
       <h3 style="margin-top:16px">A4 · Mais ações › Editar item</h3>
       <div class="item reconhecido">
@@ -330,6 +351,33 @@ RESERVA
         <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
       </div>
     </div>
+  </section>
+
+  <!-- ===== Rascunho restaurado ===== -->
+  <section class="estado" id="restaurado">
+    <span class="rotulo-estado">Estado: rascunho restaurado depois de sessão expirada (UC-01 E2, UC-05 passo 21, ADR-07)</span>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li aria-current="step">3 Conferência</li><li>4 Resumo</li></ol>
+    <div class="msg info" role="status" aria-live="polite">Recuperamos a conferência que estava em andamento.</div>
+    <div style="max-width:780px">
+      <div class="contador-barra" role="status"><span class="etq sucesso">13 reconhecidos</span><span class="etq aviso">2 em dúvida</span><span class="etq info">1 novo</span><strong>1 sem resolver</strong></div>
+      <div class="item duvida">
+        <span class="n">9</span>
+        <div><div class="linha"><span class="escrito">Fabinho</span><span class="etq aviso">Dúvida</span></div>
+          <div class="linha pequeno"><label for="rs9">Jogador</label><select id="rs9"><option>Escolha o jogador</option><option selected>Fábio Costa</option><option>Fabiano Reis</option><option>Outro jogador…</option></select><span class="fraco">Avulso</span></div>
+          <span class="nota">O texto "Fabinho" vira apelido de Fábio Costa.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+      </div>
+      <div class="item novo">
+        <span class="n">10</span>
+        <div><div class="linha"><span class="escrito">Caio</span><span class="anot">amigo do Carlos</span><span class="etq info">Novo</span></div>
+          <div class="linha pequeno"><span>Jogador a cadastrar: <strong>Caio Martins</strong></span><span class="fraco">Avulso · Linha</span></div>
+          <span class="nota">O texto "Caio" vira apelido de Caio Martins.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+      </div>
+      <p class="fraco pequeno">… os demais itens como no estado Conferência, com as escolhas do rascunho.</p>
+      <div class="acoes"><a class="btn" href="#barrada">Revisar e confirmar</a><a class="btn perigo-sec" href="#descartar">Descartar conferência</a></div>
+    </div>
+    <p class="nota-proto">Também é o destino de quem estava em T-10 quando a sessão expirou: volta aqui e escolhe "Revisar e confirmar" de novo.</p>
   </section>
 
   <!-- ===== Revisão barrada ===== -->
@@ -436,7 +484,7 @@ GOLEIROS
 
   <!-- ===== Sair sem gravar ===== -->
   <section class="estado" id="sair">
-    <span class="rotulo-estado">Estado: saída pelo menu com conferência não gravada</span>
+    <span class="rotulo-estado">Estado: saída por link interno (menu, migalhas, link do E6) com conferência não gravada</span>
     <div class="fundo-dialogo">
       <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="ds">
         <header><h2 id="ds">Sair da conferência</h2></header>

@@ -63,9 +63,5 @@ Entradas: `docs/quadro/01-problema.md` e `docs/quadro/02-necessidades.md` (valid
 - Os RNF-01 a RNF-16 não são casos de uso. Alguns aparecem como critério de aceite (RNF-02 em CA-04, RNF-07 em CA-30 e CA-75, RNF-08 em CA-35 e CA-77, RNF-09 em CA-59 e CA-60, RNF-10 em CA-69 a CA-71, RNF-15 em CA-96, RNF-16 em CA-103 e CA-106). Os outros ficam para a arquitetura e o plano de testes.
 
 ## Pendências
-- **Pergunta ao Danillo (não bloqueia):** uma entrada do extrato maior que as cobranças que ela quita (ex.: pagou R$ 30,00 por um avulso de R$ 25,00). Premissa (RN-51): a sobra fica registrada na entrada como valor não distribuído. Não vira crédito do jogador.
-- **Pergunta ao Danillo (não bloqueia):** dispensa de cobrança pode ser desfeita? Premissa (RN-58): não. Para cobrar de novo, o organizador precisa de outro caminho, que hoje não existe.
-- **Pergunta ao Danillo (não bloqueia):** a mesma pessoa pode estar em duas linhas do Histórico. Não há necessidade de "unir jogadores". Premissa (RN-67): cada linha da aba vira um jogador, para manter as 145 linhas de S-01. Unir cadastros fica fora do primeiro release.
-- **Para o domínio (passo 4):** a seção das presenças migradas. O Histórico não diz a seção. Premissa (RN-68): fica vazia. O modelo da especificação prevê seção em toda presença.
-- **Para a arquitetura (passo 7):** a identificação de entrada repetida do extrato (RN-48) depende de o LLM ler a mesma entrada do mesmo jeito nas duas vezes. Se a leitura variar (ex.: descrição com outra pontuação), a entrada pode ser duplicada. A arquitetura deve tratar esse risco (ex.: normalizar os campos antes de comparar).
-- **Para a arquitetura (passo 7):** o critério de semelhança que leva um nome a "dúvida" sem igualdade exata (RN-20) não está na especificação. Fica para a arquitetura. Os critérios de aceite só usam igualdade exata.
+- Nenhuma aberta.
+- Premissas aceitas pelo Danillo no V2: RN-51 (sobra da entrada do extrato fica como valor não distribuído, sem crédito), RN-58 (a dispensa não se desfaz) e RN-67 (cada linha do Histórico vira um jogador; unir cadastros fica fora do primeiro release).

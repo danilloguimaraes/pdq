@@ -9,28 +9,54 @@
 <body class="pagina-script">
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>S-02 Arquivo de revisão</strong> (UC-15, aberto num editor de planilha)
-  <span class="estados">Estados: <a href="#conteudo">Conteúdo</a></span>
+  <span class="estados">Estados: <a href="#conteudo">Na planilha</a><a href="#texto">Texto do arquivo</a></span>
 </div>
 <main>
   <h1>S-02 Arquivo de revisão</h1>
-  <p class="fraco">Aberto num editor de planilha. O organizador corrige as colunas nome, convidante e posição, olhando o texto original na mesma linha. O formato do arquivo fica para a arquitetura.</p>
+  <p class="fraco">Arquivo <code>revisao-historico-20261217-143052.csv</code>, gerado por <code>bin/pdq migracao preparar</code> em <code>~/.local/share/pdq/migracao/</code>. CSV com separador <code>;</code>, UTF-8 com BOM (ADR-09). O organizador corrige nome, posição e convidante, olhando o texto original na mesma linha.</p>
 
   <section class="estado padrao" id="conteudo">
-    <span class="rotulo-estado">Estado: linhas com e sem sinalização (RN-67, CA-99)</span>
+    <span class="rotulo-estado">Estado: linhas com e sem sinalização, aberto num editor de planilha (RN-67, CA-99)</span>
     <div class="tabela-moldura"><table class="mono">
-      <thead><tr><th scope="col">linha</th><th scope="col">texto_original</th><th scope="col">nome</th><th scope="col">convidante</th><th scope="col">posicao</th><th scope="col">sinalizacao</th></tr></thead>
+      <thead><tr><th scope="col">linha</th><th scope="col">texto_original</th><th scope="col">nome</th><th scope="col">posicao</th><th scope="col">convidante_linha</th><th scope="col">convidante_nome</th><th scope="col">sinalizacao</th></tr></thead>
       <tbody>
-        <tr><td>2</td><td>Naaldi</td><td>Naaldi</td><td></td><td>L</td><td></td></tr>
-        <tr><td>3</td><td>Juca GK</td><td>Juca</td><td></td><td>G</td><td></td></tr>
-        <tr><td>11</td><td>Carlos (Naaldi)</td><td>Carlos</td><td>Naaldi</td><td>L</td><td></td></tr>
-        <tr class="vencida"><td>12</td><td>Léo (amigo do Beto)</td><td>Léo</td><td>Beto</td><td>L</td><td>convidante não encontrado na aba</td></tr>
-        <tr class="vencida"><td>47</td><td>Marcão GK (Juca)</td><td>Marcão</td><td>Juca</td><td>L</td><td>GK no nome com POSICAO L</td></tr>
-        <tr class="vencida"><td>98</td><td>Rodrigo (Didi)</td><td>Rodrigo</td><td>Didi</td><td>L</td><td>convidante não encontrado na aba</td></tr>
-        <tr><td>99</td><td>Zé</td><td>Zé</td><td></td><td>L</td><td></td></tr>
+        <tr><td>6</td><td>Naaldi</td><td>Naaldi</td><td>L</td><td></td><td></td><td></td></tr>
+        <tr><td>7</td><td>Juca GK</td><td>Juca</td><td>G</td><td></td><td></td><td></td></tr>
+        <tr><td>11</td><td>Carlos (Naaldi)</td><td>Carlos</td><td>L</td><td>6</td><td>Naaldi</td><td></td></tr>
+        <tr class="vencida"><td>12</td><td>Léo (amigo do Beto)</td><td>Léo</td><td>L</td><td></td><td>Beto</td><td>convidante_nao_encontrado</td></tr>
+        <tr class="vencida"><td>47</td><td>Marcão GK (Juca)</td><td>Marcão</td><td>L</td><td>7</td><td>Juca</td><td>gk_com_posicao_l</td></tr>
+        <tr class="vencida"><td>98</td><td>Rodrigo (Didi)</td><td>Rodrigo</td><td>L</td><td></td><td>Didi</td><td>convidante_nao_encontrado</td></tr>
+        <tr><td>99</td><td>Zé</td><td>Zé</td><td>L</td><td></td><td></td><td></td></tr>
       </tbody>
     </table></div>
-    <p class="nota-proto">No protótipo, as linhas sinalizadas aparecem destacadas para leitura. No arquivo real, a coluna de sinalização é que aponta a linha; o destaque depende do editor. Exemplo de linhas; o arquivo tem uma linha por linha da aba.</p>
+    <table class="mono" style="margin-top:16px">
+      <caption>Colunas (ADR-09)</caption>
+      <thead><tr><th scope="col">Coluna</th><th scope="col">Conteúdo</th><th scope="col">Editável</th></tr></thead>
+      <tbody>
+        <tr><td>linha</td><td>número da linha na exportação</td><td>não</td></tr>
+        <tr><td>texto_original</td><td>texto da coluna JOGADORES</td><td>não</td></tr>
+        <tr><td>nome</td><td>nome proposto</td><td>sim</td></tr>
+        <tr><td>posicao</td><td>G, L ou vazio</td><td>sim</td></tr>
+        <tr><td>convidante_linha</td><td>linha do convidante na exportação</td><td>sim</td></tr>
+        <tr><td>convidante_nome</td><td>nome proposto do convidante, para leitura</td><td>sim</td></tr>
+        <tr><td>sinalizacao</td><td>convidante_nao_encontrado, gk_com_posicao_l ou vazio</td><td>não</td></tr>
+      </tbody>
+    </table>
+    <p class="nota-proto">No protótipo, as linhas sinalizadas aparecem destacadas para leitura. No arquivo real, a coluna sinalizacao é que aponta a linha; o destaque depende do editor. Na carga, o convidante é achado por convidante_linha. Se ela estiver vazia e convidante_nome preenchido, o nome precisa bater com exatamente um nome da revisão. Exemplo de linhas; o arquivo tem uma linha por jogador da exportação.</p>
     <p>Depois de revisar: <a href="s03-carga.html">S-03 Carga</a>.</p>
+  </section>
+
+  <section class="estado" id="texto">
+    <span class="rotulo-estado">Estado: o mesmo arquivo como texto</span>
+<pre class="terminal">linha;texto_original;nome;posicao;convidante_linha;convidante_nome;sinalizacao
+6;Naaldi;Naaldi;L;;;
+7;Juca GK;Juca;G;;;
+11;Carlos (Naaldi);Carlos;L;6;Naaldi;
+12;Léo (amigo do Beto);Léo;L;;Beto;convidante_nao_encontrado
+47;Marcão GK (Juca);Marcão;L;7;Juca;gk_com_posicao_l
+98;Rodrigo (Didi);Rodrigo;L;;Didi;convidante_nao_encontrado
+99;Zé;Zé;L;;;</pre>
+    <p class="nota-proto">A primeira linha é o cabeçalho. O BOM do UTF-8 não aparece no texto. Se o editor trocar a codificação, a validação da carga pega isso (ADR-09, S-03).</p>
   </section>
 </main>
 </body>

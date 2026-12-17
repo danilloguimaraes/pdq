@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-15 Cobranças do jogador</strong> (UC-11, UC-09, UC-12)
   <span class="estados">Estados:
-    <a href="#sucesso">Sucesso</a><a href="#excluir">Excluir pagamento</a><a href="#excluido">Pagamento excluído</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+    <a href="#sucesso">Sucesso</a><a href="#excluir-paga">Excluir: paga volta a aberta</a><a href="#excluido-paga">Excluído: paga</a><a href="#excluir-aberta">Excluir: aberta segue aberta</a><a href="#excluido-aberta">Excluído: aberta</a><a href="#excluir-dispensada">Excluir: dispensada segue dispensada</a><a href="#excluido-dispensada">Excluído: dispensada</a><a href="#excluindo">Excluindo</a><a href="#falha-exclusao">Falha na exclusão</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
   </span>
 </div>
 <div class="app">
@@ -40,8 +40,14 @@
     <section class="cartao">
       <h2><span>Mensalidade · 12/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
         <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
-      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 80,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 80,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
-      <p class="fraco pequeno">Nenhum pagamento.</p>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 80,00</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 70,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
+      <table>
+        <caption class="so-leitor">Pagamentos da mensalidade 12/2026</caption>
+        <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+        <tbody>
+          <tr><td>10/12/2026</td><td class="valor">R$ 10,00</td><td>Dinheiro</td><td>—</td><td>adiantou na quadra</td><td class="valor"><a class="btn link peq" href="#excluir-aberta">Excluir</a></td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="cartao">
@@ -51,7 +57,7 @@
         <caption class="so-leitor">Pagamentos da mensalidade 11/2026</caption>
         <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
         <tbody>
-          <tr><td>08/11/2026</td><td class="valor">R$ 40,00</td><td>Dinheiro</td><td>—</td><td>em mãos na quadra</td><td class="valor"><a class="btn link peq" href="#excluir">Excluir</a></td></tr>
+          <tr><td>08/11/2026</td><td class="valor">R$ 40,00</td><td>Dinheiro</td><td>—</td><td>em mãos na quadra</td><td class="valor"><a class="btn link peq" href="#excluir-paga">Excluir</a></td></tr>
           <tr><td>12/11/2026</td><td class="valor">R$ 30,00</td><td>Extrato</td><td>12/11/2026 · TIAGO R SILVA</td><td></td><td></td></tr>
         </tbody>
       </table>
@@ -59,37 +65,126 @@
 
     <section class="cartao">
       <h2><span>Mensalidade · 10/2026 <span class="etq">Dispensada</span></span></h2>
-      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/10/2026</dd><dt>Dispensada em</dt><dd>05/10/2026</dd><dt>Motivo</dt><dd>machucado, combinado com o grupo</dd></dl>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 20,00</dd><dt>Vencimento</dt><dd>10/10/2026</dd><dt>Dispensada em</dt><dd>05/10/2026</dd><dt>Motivo</dt><dd>machucado, combinado com o grupo</dd></dl>
+      <table>
+        <caption class="so-leitor">Pagamentos da mensalidade 10/2026</caption>
+        <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+        <tbody>
+          <tr><td>03/10/2026</td><td class="valor">R$ 20,00</td><td>Dinheiro</td><td>—</td><td>antes de machucar</td><td class="valor"><a class="btn link peq" href="#excluir-dispensada">Excluir</a></td></tr>
+        </tbody>
+      </table>
     </section>
 
-    <p class="nota-proto">Cobrança de avulso mostra a referência com link para o jogo, por exemplo <a href="t08-jogo.html#conferido">Avulso · 10/12/2026 · Fair Play</a>. Pagamento do extrato não tem Excluir (RN-44). Cobrança paga ou dispensada não tem Pagar nem Dispensar.</p>
+    <p class="nota-proto">Cobrança de avulso mostra a referência com link para o jogo, por exemplo <a href="t08-jogo.html#conferido">Avulso · 10/12/2026 · Fair Play</a>. Todo pagamento em dinheiro tem Excluir, em cobrança aberta, paga ou dispensada. Pagamento do extrato não tem Excluir (RN-44, CA-63). Cobrança paga ou dispensada não tem Pagar nem Dispensar. Cada Excluir abre a confirmação do seu caso (UC-09 A2, INV-29).</p>
   </section>
 
-  <!-- Excluir -->
-  <section class="estado" id="excluir">
-    <span class="rotulo-estado">Estado: confirmação de exclusão de pagamento (UC-09 A2)</span>
+  <!-- Excluir: paga volta a aberta -->
+  <section class="estado" id="excluir-paga">
+    <span class="rotulo-estado">Estado: confirmação, cobrança paga que volta a aberta (UC-09 A2, INV-29, INV-26, P-33)</span>
     <div class="fundo-dialogo">
-      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dx">
-        <header><h2 id="dx">Excluir pagamento</h2></header>
-        <div class="corpo"><p>Excluir o pagamento de R$ 40,00 de 08/11/2026? A cobrança volta a ficar em aberto.</p></div>
-        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#excluido">Excluir</a></footer>
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dxp" aria-describedby="dxpt">
+        <header><h2 id="dxp">Excluir pagamento</h2></header>
+        <div class="corpo"><p id="dxpt">Excluir o pagamento de R$ 40,00 de 08/11/2026? A cobrança volta a ficar em aberto, com saldo de R$ 40,00.</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#excluido-paga">Excluir pagamento</a></footer>
       </div>
     </div>
   </section>
 
-  <!-- Excluído -->
-  <section class="estado" id="excluido">
-    <span class="rotulo-estado">Estado: sucesso após excluir</span>
+  <!-- Excluído: paga -->
+  <section class="estado" id="excluido-paga">
+    <span class="rotulo-estado">Estado: sucesso, cobrança paga voltou a aberta (INV-29)</span>
     <div class="msg sucesso" role="status">Pagamento excluído. A cobrança voltou a ficar em aberto.</div>
     <section class="cartao">
       <h2><span>Mensalidade · 11/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
         <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
       <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 30,00</dd><dt>Saldo</dt><dd class="num">R$ 40,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
       <table>
+        <caption class="so-leitor">Pagamentos da mensalidade 11/2026</caption>
         <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th></tr></thead>
         <tbody><tr><td>12/11/2026</td><td class="valor">R$ 30,00</td><td>Extrato</td><td>12/11/2026 · TIAGO R SILVA</td><td></td></tr></tbody>
       </table>
     </section>
+    <p class="nota-proto">A cobrança volta a aparecer em <a href="t13-cobrancas.html">T-13 Cobranças em aberto</a>, com saldo de R$ 40,00. As outras cobranças de Tiago não mudam.</p>
+  </section>
+
+  <!-- Excluir: aberta segue aberta -->
+  <section class="estado" id="excluir-aberta">
+    <span class="rotulo-estado">Estado: confirmação, cobrança aberta que continua aberta (UC-09 A2, INV-29, P-33)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dxa" aria-describedby="dxat">
+        <header><h2 id="dxa">Excluir pagamento</h2></header>
+        <div class="corpo"><p id="dxat">Excluir o pagamento de R$ 10,00 de 10/12/2026? A cobrança continua em aberto e o saldo passa a R$ 80,00.</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#excluido-aberta">Excluir pagamento</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excluído: aberta -->
+  <section class="estado" id="excluido-aberta">
+    <span class="rotulo-estado">Estado: sucesso, cobrança aberta continua aberta (INV-29)</span>
+    <div class="msg sucesso" role="status">Pagamento excluído. Saldo da cobrança: R$ 80,00.</div>
+    <section class="cartao">
+      <h2><span>Mensalidade · 12/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
+        <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 80,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 80,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
+      <p class="fraco pequeno">Nenhum pagamento.</p>
+    </section>
+    <p class="nota-proto">A cobrança segue em T-13 Cobranças em aberto, agora com saldo de R$ 80,00.</p>
+  </section>
+
+  <!-- Excluir: dispensada segue dispensada -->
+  <section class="estado" id="excluir-dispensada">
+    <span class="rotulo-estado">Estado: confirmação, cobrança dispensada que continua dispensada (UC-09 A2, INV-29, INV-30, P-11, P-33)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dxd" aria-describedby="dxdt">
+        <header><h2 id="dxd">Excluir pagamento</h2></header>
+        <div class="corpo"><p id="dxdt">Excluir o pagamento de R$ 20,00 de 03/10/2026? A cobrança continua dispensada e nada passa a ser cobrado.</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#excluido-dispensada">Excluir pagamento</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excluído: dispensada -->
+  <section class="estado" id="excluido-dispensada">
+    <span class="rotulo-estado">Estado: sucesso, cobrança dispensada continua dispensada (INV-29, INV-30)</span>
+    <div class="msg sucesso" role="status">Pagamento excluído. A cobrança continua dispensada.</div>
+    <section class="cartao">
+      <h2><span>Mensalidade · 10/2026 <span class="etq">Dispensada</span></span></h2>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/10/2026</dd><dt>Dispensada em</dt><dd>05/10/2026</dd><dt>Motivo</dt><dd>machucado, combinado com o grupo</dd></dl>
+      <p class="fraco pequeno">Nenhum pagamento.</p>
+    </section>
+    <p class="nota-proto">A cobrança não volta a T-13 Cobranças em aberto. Data e motivo da dispensa não mudam.</p>
+  </section>
+
+  <!-- Excluindo -->
+  <section class="estado" id="excluindo" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, exclusão em andamento</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dxc" aria-describedby="dxct">
+        <header><h2 id="dxc">Excluir pagamento</h2></header>
+        <div class="corpo"><p id="dxct">Excluir o pagamento de R$ 40,00 de 08/11/2026? A cobrança volta a ficar em aberto, com saldo de R$ 40,00.</p></div>
+        <footer><button class="btn sec" disabled>Cancelar</button><button class="btn perigo" disabled><span class="giro" aria-hidden="true"></span> Excluindo…</button></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Falha na exclusão -->
+  <section class="estado" id="falha-exclusao">
+    <span class="rotulo-estado">Estado: erro na exclusão (UC-09 E4)</span>
+    <div class="msg erro" role="alert">Não foi possível excluir o pagamento. Nada mudou.</div>
+    <section class="cartao">
+      <h2><span>Mensalidade · 11/2026 <span class="etq sucesso">Paga</span></span></h2>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 70,00</dd><dt>Saldo</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
+      <table>
+        <caption class="so-leitor">Pagamentos da mensalidade 11/2026</caption>
+        <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+        <tbody>
+          <tr><td>08/11/2026</td><td class="valor">R$ 40,00</td><td>Dinheiro</td><td>—</td><td>em mãos na quadra</td><td class="valor"><a class="btn link peq" href="#excluir-paga">Excluir</a></td></tr>
+          <tr><td>12/11/2026</td><td class="valor">R$ 30,00</td><td>Extrato</td><td>12/11/2026 · TIAGO R SILVA</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p class="nota-proto">O diálogo fecha e o pagamento continua na lista.</p>
   </section>
 
   <!-- Vazio -->

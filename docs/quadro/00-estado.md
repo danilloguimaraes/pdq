@@ -6,7 +6,7 @@
 - **Quadro:** `/home/danillo/workspace/danillo/pdq/docs/quadro` (dentro do repositório)
 - **Branch do produto:** `feature/recomeco-mvp` (definida pelo Danillo)
 - **Aguardando:** nada
-- **Voltas:** desenho 0/3, testes 0/3, gate 0/3
+- **Voltas:** desenho 3/3, testes 0/3, gate 0/3
 
 ## Artefatos
 
@@ -77,3 +77,7 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | 2026-12-17 | 6 | pronto | 29 páginas de protótipo; V3 e V4 aguardando |
 | 2026-12-17 | 8 integração | pronto | 189 CTs n2n, 109 de integração |
 | 2026-12-17 | V3, V4 | validado | volta de alinhamento em 04, 05, 06 e 07 a seguir |
+| 2026-12-17 | volta desenho 1 | em andamento | 03 (P-18, P-27, P-09, P-10, P-11, RN-09), 04 (P-22), 05 (P-23, P-26) |
+| 2026-12-17 | volta desenho 1 | pronto | 03, 04, 05, 06 e 08 alinhados; volta 2 para P-31 a P-34 |
+| 2026-12-17 | volta desenho 3 | em andamento | 07 (P-28, P-31, contrato com cobrança já dispensada, Java 21 e Node 24) e texto de UC-13 E4 em 05 |
+| 2026-12-17 | volta desenho 3 | pronto | 07 com Java 21 e Node 24, códigos e contrato de mover; gate.json atualizado; limite de 3 voltas de desenho atingido |
