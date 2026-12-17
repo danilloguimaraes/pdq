@@ -23,9 +23,10 @@ import java.util.regex.Pattern;
  *   <li>CSV UTF-8 com ou sem BOM, quebra LF ou CRLF, separador vírgula ou ponto e vírgula (achado pelo conteúdo).
  *   <li>Linha 1: local de cada coluna de data. Linhas 2 a 4: ignoradas.
  *   <li>Linha 5: cabeçalho. As colunas {@code JOGADORES} e {@code POSICAO} são achadas pelo nome, em qualquer ordem;
- *       {@code POS}, {@code CLASSE}, {@code ID}, {@code Faltas} e {@code Total} são ignoradas. Toda outra coluna com
+ *       {@code POS}, {@code CLASSE}, {@code ID}, {@code Faltas}, {@code Total} e as colunas de fórmula com título só
+ *       numérico (o total de jogos da aba real) são ignoradas. Toda outra coluna com
  *       conteúdo é coluna de data, com a data na linha 5 ({@code dd/mm/aaaa} ou {@code dd/mm/aa}).
- *   <li>Linha 6 em diante: um jogador por linha. Linha sem nenhum conteúdo é ignorada.
+ *   <li>Linha 6 em diante: um jogador por linha. Linha sem jogador e sem marca X ou F é ignorada.
  * </ul>
  */
 public final class LeitorDaExportacao {
@@ -36,6 +37,9 @@ public final class LeitorDaExportacao {
     static final String JOGADORES = "JOGADORES";
     static final String POSICAO = "POSICAO";
     private static final Set<String> COLUNAS_IGNORADAS = Set.of("POS", "CLASSE", "ID", "FALTAS", "TOTAL");
+    /** Coluna de fórmula da aba cujo título é só um número, como o total de jogos acima da contagem de presenças. */
+    private static final Pattern TITULO_NUMERICO = Pattern.compile("\\d+");
+
     private static final Pattern DATA = Pattern.compile("(\\d{1,2})/(\\d{1,2})/(\\d{2}|\\d{4})");
     private static final String NADA_GRAVADO = " Nada foi gravado.";
 
@@ -80,7 +84,10 @@ public final class LeitorDaExportacao {
         Map<LocalDate, List<Integer>> porData = new HashMap<>();
         for (int c = 0; c < largura; c++) {
             String titulo = campo(cabecalho, c).strip();
-            if (c == colunaJogadores || c == colunaPosicao || COLUNAS_IGNORADAS.contains(titulo(titulo))) {
+            if (c == colunaJogadores
+                    || c == colunaPosicao
+                    || COLUNAS_IGNORADAS.contains(titulo(titulo))
+                    || TITULO_NUMERICO.matcher(titulo).matches()) {
                 continue;
             }
             String local = campo(locais, c).strip();
@@ -121,7 +128,7 @@ public final class LeitorDaExportacao {
             String jogador = campo(registro, colunaJogadores).strip();
             boolean semMarcas = true;
             for (ColunaDeData coluna : colunas) {
-                if (!campo(registro, coluna.indice()).isBlank()) {
+                if (marca(campo(registro, coluna.indice())) != Marca.NENHUMA) {
                     semMarcas = false;
                     break;
                 }
