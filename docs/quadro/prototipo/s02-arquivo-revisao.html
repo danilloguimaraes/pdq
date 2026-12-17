@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-02 Arquivo de revisão · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-script">
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>S-02 Arquivo de revisão</strong> (UC-15, aberto num editor de planilha)
+  <span class="estados">Estados: <a href="#conteudo">Conteúdo</a></span>
+</div>
+<main>
+  <h1>S-02 Arquivo de revisão</h1>
+  <p class="fraco">Aberto num editor de planilha. O organizador corrige as colunas nome, convidante e posição, olhando o texto original na mesma linha. O formato do arquivo fica para a arquitetura.</p>
+
+  <section class="estado padrao" id="conteudo">
+    <span class="rotulo-estado">Estado: linhas com e sem sinalização (RN-67, CA-99)</span>
+    <div class="tabela-moldura"><table class="mono">
+      <thead><tr><th scope="col">linha</th><th scope="col">texto_original</th><th scope="col">nome</th><th scope="col">convidante</th><th scope="col">posicao</th><th scope="col">sinalizacao</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>Naaldi</td><td>Naaldi</td><td></td><td>L</td><td></td></tr>
+        <tr><td>3</td><td>Juca GK</td><td>Juca</td><td></td><td>G</td><td></td></tr>
+        <tr><td>11</td><td>Carlos (Naaldi)</td><td>Carlos</td><td>Naaldi</td><td>L</td><td></td></tr>
+        <tr class="vencida"><td>12</td><td>Léo (amigo do Beto)</td><td>Léo</td><td>Beto</td><td>L</td><td>convidante não encontrado na aba</td></tr>
+        <tr class="vencida"><td>47</td><td>Marcão GK (Juca)</td><td>Marcão</td><td>Juca</td><td>L</td><td>GK no nome com POSICAO L</td></tr>
+        <tr class="vencida"><td>98</td><td>Rodrigo (Didi)</td><td>Rodrigo</td><td>Didi</td><td>L</td><td>convidante não encontrado na aba</td></tr>
+        <tr><td>99</td><td>Zé</td><td>Zé</td><td></td><td>L</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">No protótipo, as linhas sinalizadas aparecem destacadas para leitura. No arquivo real, a coluna de sinalização é que aponta a linha; o destaque depende do editor. Exemplo de linhas; o arquivo tem uma linha por linha da aba.</p>
+    <p>Depois de revisar: <a href="s03-carga.html">S-03 Carga</a>.</p>
+  </section>
+</main>
+</body>
+</html>

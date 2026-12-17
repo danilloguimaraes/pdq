@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-02 Início</strong> (UC-01, UC-04, UC-10, UC-11, UC-13)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro em um bloco</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html" aria-current="page">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho">
+    <div><h1>Início</h1><p class="sub">qui, 17/12/2026</p></div>
+    <a class="btn" href="d04-abrir-jogo.html">Abrir jogo da quinta</a>
+  </div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso</span>
+    <div class="grade-2">
+      <section class="cartao" aria-labelledby="b1">
+        <h2 id="b1">Jogos abertos</h2>
+        <ul class="lista-simples">
+          <li><a href="t08-jogo.html#aberto">qui, 17/12/2026 · Fair Play</a><span class="etq aviso">Aberto</span></li>
+        </ul>
+      </section>
+      <section class="cartao" aria-labelledby="b2">
+        <h2 id="b2">Cobranças em aberto <a class="btn link" href="t13-cobrancas.html">Ver todas</a></h2>
+        <p class="numero-grande">R$ 505,00</p>
+        <p class="fraco">14 cobranças · <span class="etq erro">6 vencidas</span></p>
+      </section>
+      <section class="cartao" aria-labelledby="b3">
+        <h2 id="b3">Pendências <a class="btn link" href="t19-pendencias.html">Ver pendências</a></h2>
+        <p class="numero-grande">2</p>
+        <p class="fraco">abertas, criadas por troca de lista</p>
+      </section>
+      <section class="cartao" aria-labelledby="b4">
+        <h2 id="b4">Extratos com entradas pendentes</h2>
+        <ul class="lista-simples">
+          <li><a href="t17-conciliacao.html#so-pendentes">extrato-dez-2026.pdf · enviado 16/12/2026</a><span>2 pendentes</span></li>
+        </ul>
+      </section>
+    </div>
+    <p class="nota-proto">Premissa de UX: o conteúdo desta tela não está nos UCs (ver Pendências do passo 5). Só usa consultas que já existem.</p>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <div class="grade-2">
+      <section class="cartao"><h2>Jogos abertos</h2><p class="fraco">Nenhum jogo aberto.</p></section>
+      <section class="cartao"><h2>Cobranças em aberto</h2><p class="fraco">Nenhuma cobrança em aberto.</p></section>
+      <section class="cartao"><h2>Pendências</h2><p class="fraco">Nenhuma pendência.</p></section>
+      <section class="cartao"><h2>Extratos com entradas pendentes</h2><p class="fraco">Nenhum extrato com entrada pendente.</p></section>
+    </div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="grade-2">
+      <section class="cartao"><h2>Jogos abertos</h2><span class="esqueleto" style="width:70%"></span></section>
+      <section class="cartao"><h2>Cobranças em aberto</h2><span class="esqueleto" style="width:40%;height:28px"></span><span class="esqueleto" style="width:55%"></span></section>
+      <section class="cartao"><h2>Pendências</h2><span class="esqueleto" style="width:20%;height:28px"></span></section>
+      <section class="cartao"><h2>Extratos com entradas pendentes</h2><span class="esqueleto" style="width:80%"></span></section>
+    </div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro em um bloco (os outros seguem)</span>
+    <div class="grade-2">
+      <section class="cartao">
+        <h2>Jogos abertos</h2>
+        <ul class="lista-simples"><li><a href="t08-jogo.html#aberto">qui, 17/12/2026 · Fair Play</a><span class="etq aviso">Aberto</span></li></ul>
+      </section>
+      <section class="cartao erro">
+        <h2>Cobranças em aberto</h2>
+        <p class="msg-campo" role="alert">Não foi possível carregar.</p>
+        <button class="btn sec peq">Tentar de novo</button>
+      </section>
+      <section class="cartao"><h2>Pendências</h2><p class="numero-grande">2</p><p class="fraco">abertas</p></section>
+      <section class="cartao"><h2>Extratos com entradas pendentes</h2><p class="fraco">Nenhum extrato com entrada pendente.</p></section>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

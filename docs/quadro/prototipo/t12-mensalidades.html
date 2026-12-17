@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerar mensalidades · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-12 Gerar mensalidades</strong> (UC-08)
+  <span class="estados">Estados:
+    <a href="#vazio">Vazio</a><a href="#montando">Montando prévia</a><a href="#previa">Prévia</a><a href="#gerando">Gerando</a><a href="#sucesso">Sucesso</a><a href="#nada">Nada a gerar</a><a href="#sem-vigente">Sem vigente</a><a href="#sem-mensalistas">Sem mensalistas</a><a href="#falha">Falha</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html" aria-current="page">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho"><h1>Gerar mensalidades</h1></div>
+
+  <!-- Vazio -->
+  <section class="estado padrao" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m1">Mês de referência</label><input id="m1" value="12/2026" size="8"><span class="ajuda">mm/aaaa. Mês futuro é aceito.</span></div>
+      <a class="btn" href="#previa">Ver prévia</a>
+    </form>
+  </section>
+
+  <!-- Montando -->
+  <section class="estado" id="montando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m2">Mês de referência</label><input id="m2" value="12/2026" size="8" readonly></div>
+      <button class="btn" disabled><span class="giro" aria-hidden="true"></span> Montando a prévia…</button>
+    </form>
+  </section>
+
+  <!-- Prévia -->
+  <section class="estado" id="previa">
+    <span class="rotulo-estado">Estado: prévia (RN-36 a RN-40, CA-51, CA-52, CA-54)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m3">Mês de referência</label><input id="m3" value="12/2026" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+    <div class="msg aviso" role="status"><strong>Alertas</strong><ul><li>Juca está como mensalista e tem posição padrão goleiro.</li></ul></div>
+    <div class="grade-2">
+      <section class="cartao">
+        <h2>Vão receber (3)</h2>
+        <table>
+          <thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Valor</th><th scope="col">Vencimento</th></tr></thead>
+          <tbody>
+            <tr><td>Juca</td><td class="valor">R$ 80,00</td><td>10/12/2026</td></tr>
+            <tr><td>Naaldi</td><td class="valor">R$ 80,00</td><td>10/12/2026</td></tr>
+            <tr><td>Tiago</td><td class="valor">R$ 80,00</td><td>10/12/2026</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td class="valor">R$ 240,00</td><td></td></tr></tfoot>
+        </table>
+      </section>
+      <section class="cartao">
+        <h2>Já têm mensalidade neste mês (1)</h2>
+        <table>
+          <thead><tr><th scope="col">Jogador</th><th scope="col">Situação</th></tr></thead>
+          <tbody><tr><td>Bruno Lima</td><td><span class="etq sucesso">Paga</span></td></tr></tbody>
+        </table>
+      </section>
+    </div>
+    <div class="acoes"><a class="btn" href="#sucesso">Gerar 3 mensalidades</a></div>
+  </section>
+
+  <!-- Gerando -->
+  <section class="estado" id="gerando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, gravação</span>
+    <p class="fraco">Prévia como no estado anterior.</p>
+    <button class="btn" disabled><span class="giro" aria-hidden="true"></span> Gerando…</button>
+  </section>
+
+  <!-- Sucesso -->
+  <section class="estado" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso (CA-50)</span>
+    <div class="msg sucesso" role="status">3 mensalidades de 12/2026 geradas. <a href="t13-cobrancas.html">Ver cobranças em aberto</a></div>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m4">Mês de referência</label><input id="m4" value="12/2026" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+  </section>
+
+  <!-- Nada a gerar -->
+  <section class="estado" id="nada">
+    <span class="rotulo-estado">Estado: vazio, nada a gerar (A1)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m5">Mês de referência</label><input id="m5" value="12/2026" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+    <div class="msg info" role="status">Nada a gerar. Todos os mensalistas ativos já têm mensalidade em 12/2026.</div>
+    <section class="cartao">
+      <h2>Já têm mensalidade neste mês (4)</h2>
+      <table><thead><tr><th scope="col">Jogador</th><th scope="col">Situação</th></tr></thead>
+        <tbody>
+          <tr><td>Bruno Lima</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>Juca</td><td><span class="etq aviso">Aberta</span></td></tr>
+          <tr><td>Naaldi</td><td><span class="etq aviso">Aberta</span></td></tr>
+          <tr><td>Tiago</td><td><span class="etq">Dispensada</span></td></tr>
+        </tbody></table>
+    </section>
+  </section>
+
+  <!-- Sem vigente -->
+  <section class="estado" id="sem-vigente">
+    <span class="rotulo-estado">Estado: erro, sem mensalidade vigente (E1, CA-53)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m6">Mês de referência</label><input id="m6" value="11/2026" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+    <div class="msg erro" role="alert">Não há mensalidade vigente em 01/11/2026. Cadastre em <a href="t11-valores.html">Configurações › Valores</a>.</div>
+  </section>
+
+  <!-- Sem mensalistas -->
+  <section class="estado" id="sem-mensalistas">
+    <span class="rotulo-estado">Estado: erro, sem mensalistas (E2, CA-55)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m7">Mês de referência</label><input id="m7" value="12/2026" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+    <div class="msg erro" role="alert">Nenhum jogador ativo está marcado como mensalista. Marque os mensalistas em <a href="t03-jogadores.html">Jogadores</a>.</div>
+  </section>
+
+  <!-- Falha -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro na gravação (E3)</span>
+    <div class="msg erro" role="alert">Não foi possível gerar. Nenhuma mensalidade foi criada.</div>
+    <p class="fraco">A prévia continua na tela, como no estado Prévia.</p>
+    <div class="acoes"><a class="btn" href="#sucesso">Gerar 3 mensalidades</a></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

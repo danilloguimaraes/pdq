@@ -17,12 +17,12 @@ Situação: `falta`, `em andamento`, `pronto` ou `validado`. Uma linha muda a ca
 | 1 | 01-problema.md | validado | 2026-12-16 |
 | 2 | 02-necessidades.md | validado | 2026-12-16 |
 | 3 | 03-casos-de-uso/ | validado | 2026-12-16 |
-| 4 | 04-dominio.md | em andamento | 2026-12-17 |
-| 5 | 05-ux.md | em andamento | 2026-12-17 |
-| 6 | 06-ui.md + prototipo/ | falta | |
-| 7 | 07-arquitetura.md + adr/ + gate.json | falta | |
-| 8 | 08-plano-testes.md (parte n2n) | em andamento | 2026-12-17 |
-| 8 | 08-plano-testes.md (parte integração) | falta | |
+| 4 | 04-dominio.md | validado | 2026-12-17 |
+| 5 | 05-ux.md | validado | 2026-12-17 |
+| 6 | 06-ui.md + prototipo/ | validado | 2026-12-17 |
+| 7 | 07-arquitetura.md + adr/ + gate.json | validado | 2026-12-17 |
+| 8 | 08-plano-testes.md (parte n2n) | pronto | 2026-12-17 |
+| 8 | 08-plano-testes.md (parte integração) | pronto | 2026-12-17 |
 | base | fatia base (estrutura do repositório) | falta | |
 | 12 | 12-versionamento.md | falta | |
 | 13 | 13-release.md | falta | |
@@ -55,7 +55,9 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | Ponto | Quando | Resultado | Observação |
 |---|---|---|---|
 | V1 | 2026-12-16 | ok | confirmado pelo Danillo na thread em 2026-12-17; da planilha só o Histórico, Página5 fora (S-02, N-25 ajustados) |
-| V2 | 2026-12-17 | ok | Danillo na thread; premissas RN-51, RN-57, RN-67 mantidas |
+| V2 | 2026-12-17 | ok | Danillo na thread; premissas RN-51, RN-58, RN-67 mantidas |
+| V3 | 2026-12-17 | ok | Danillo: "vou com suas recomendações. ok aprovadas"; sem "aceitar todas", mover parcial, nome escrito vira apelido |
+| V4 | 2026-12-17 | ok | idem; provedor Anthropic mantido; versão de JDK/Node a confirmar |
 
 ## Histórico
 
@@ -68,3 +70,10 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | 2026-12-16 | V1 | validado | ajustes da decisão sobre a Página5 em 01 e 02 |
 | 2026-12-16 | 3 | pronto | 16 UCs; V2 aguardando |
 | 2026-12-17 | V2 | validado | disparados 4, 5 e 8 n2n |
+| 2026-12-17 | 4 | pronto | 13 entidades, 41 invariantes; P-07 tratada |
+| 2026-12-17 | 5 | pronto | jornadas dos 16 UCs; disparados 6 e 7 |
+| 2026-12-17 | 8 n2n | pronto | 147 CTs, 112 CAs cobertos |
+| 2026-12-17 | 7 | pronto | Java 25 + Spring Boot 4.2, React/TS, Postgres 18; 10 ADRs; gate.json montado |
+| 2026-12-17 | 6 | pronto | 29 páginas de protótipo; V3 e V4 aguardando |
+| 2026-12-17 | 8 integração | pronto | 189 CTs n2n, 109 de integração |
+| 2026-12-17 | V3, V4 | validado | volta de alinhamento em 04, 05, 06 e 07 a seguir |

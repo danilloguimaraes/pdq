@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valores · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-11 Valores</strong> (UC-07)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#nova">Nova vigência</a><a href="#salvo">Salvo</a><a href="#erro-campos">Erro de campos</a><a href="#repetida">Vigência repetida</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#excluir">Excluir</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html" aria-current="page">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho"><h1>Valores</h1></div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso (RN-32, RN-34)</span>
+    <div class="grade-2">
+      <section class="cartao">
+        <h2>Mensalidade <a class="btn sec peq" href="#nova">Nova vigência</a></h2>
+        <table>
+          <thead><tr><th scope="col">Vigente desde</th><th scope="col" class="valor">Valor</th><th scope="col" class="valor">Vencimento</th><th scope="col"></th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+          <tbody>
+            <tr><td>01/01/2027</td><td class="valor">R$ 90,00</td><td class="valor">dia 10</td><td></td><td><div class="acoes"><button class="btn link peq">Editar</button><a class="btn link peq" href="#excluir">Excluir</a></div></td></tr>
+            <tr><td>01/12/2026</td><td class="valor">R$ 80,00</td><td class="valor">dia 10</td><td><span class="etq sucesso">Vigente</span> <span class="etq info">Em uso</span></td><td class="pequeno fraco">Já usada em cobranças. Para mudar o valor, crie uma nova vigência.</td></tr>
+            <tr><td>01/08/2026</td><td class="valor">R$ 70,00</td><td class="valor">dia 10</td><td><span class="etq info">Em uso</span></td><td class="pequeno fraco">Já usada em cobranças. Para mudar o valor, crie uma nova vigência.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="cartao">
+        <h2>Avulso <a class="btn sec peq" href="#nova">Nova vigência</a></h2>
+        <table>
+          <thead><tr><th scope="col">Vigente desde</th><th scope="col" class="valor">Valor</th><th scope="col"></th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+          <tbody>
+            <tr><td>01/08/2026</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Vigente</span> <span class="etq info">Em uso</span></td><td class="pequeno fraco">Já usada em cobranças. Para mudar o valor, crie uma nova vigência.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </section>
+
+  <!-- Nova vigência -->
+  <section class="estado" id="nova">
+    <span class="rotulo-estado">Estado: formulário de nova vigência (RN-35, CA-49)</span>
+    <section class="cartao" style="max-width:640px">
+      <h2>Mensalidade · nova vigência</h2>
+      <form>
+        <div class="linha-campos">
+          <div class="campo"><label for="v1">Vigente desde</label><input id="v1" value="01/02/2027" size="10"></div>
+          <div class="campo"><label for="r1">Valor</label><input id="r1" class="valor" value="R$ 90,00" size="10"><span class="ajuda">Aceita vírgula ou ponto.</span></div>
+          <div class="campo"><label for="d1">Dia de vencimento</label><input id="d1" value="31" size="3"></div>
+        </div>
+        <div class="msg info">Em meses sem esse dia, o vencimento fica no último dia do mês.</div>
+        <div class="acoes"><a class="btn" href="#salvo">Salvar</a><a class="btn link" href="#sucesso">Cancelar</a></div>
+      </form>
+    </section>
+  </section>
+
+  <!-- Salvo -->
+  <section class="estado" id="salvo">
+    <span class="rotulo-estado">Estado: sucesso após salvar</span>
+    <div class="msg sucesso" role="status">Vigência salva.</div>
+    <p class="fraco">Quadros como no estado Sucesso, com a nova linha.</p>
+  </section>
+
+  <!-- Erro de campos -->
+  <section class="estado" id="erro-campos">
+    <span class="rotulo-estado">Estado: erro de campos (E1, CA-46)</span>
+    <section class="cartao" style="max-width:640px">
+      <h2>Mensalidade · nova vigência</h2>
+      <form>
+        <div class="linha-campos">
+          <div class="campo erro"><label for="v2">Vigente desde</label><input id="v2" value="" size="10" aria-invalid="true" aria-describedby="v2e"><span class="msg-campo" id="v2e">Informe a data.</span></div>
+          <div class="campo erro"><label for="r2">Valor</label><input id="r2" class="valor" value="80,555" size="10" aria-invalid="true" aria-describedby="r2e"><span class="msg-campo" id="r2e">Informe um valor maior que zero, com no máximo dois centavos.</span></div>
+          <div class="campo erro"><label for="d2">Dia de vencimento</label><input id="d2" value="32" size="3" aria-invalid="true" aria-describedby="d2e"><span class="msg-campo" id="d2e">Informe um dia entre 1 e 31.</span></div>
+        </div>
+        <div class="acoes"><button class="btn">Salvar</button></div>
+      </form>
+    </section>
+  </section>
+
+  <!-- Repetida -->
+  <section class="estado" id="repetida">
+    <span class="rotulo-estado">Estado: erro, vigência repetida (E2, RN-33, CA-47)</span>
+    <section class="cartao" style="max-width:640px">
+      <h2>Mensalidade · nova vigência</h2>
+      <div class="msg erro" role="alert">Já existe mensalidade vigente desde 01/12/2026.</div>
+      <div class="linha-campos">
+        <div class="campo erro"><label for="v3">Vigente desde</label><input id="v3" value="01/12/2026" size="10" aria-invalid="true"></div>
+        <div class="campo"><label for="r3">Valor</label><input id="r3" class="valor" value="R$ 85,00" size="10"></div>
+        <div class="campo"><label for="d3">Dia de vencimento</label><input id="d3" value="10" size="3"></div>
+      </div>
+      <button class="btn">Salvar</button>
+    </section>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <div class="grade-2">
+      <section class="cartao"><h2>Mensalidade <a class="btn sec peq" href="#nova">Nova vigência</a></h2><p class="fraco">Nenhuma mensalidade cadastrada.</p></section>
+      <section class="cartao"><h2>Avulso <a class="btn sec peq" href="#nova">Nova vigência</a></h2><p class="fraco">Nenhum valor de avulso cadastrado.</p></section>
+    </div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="grade-2">
+      <section class="cartao"><h2>Mensalidade</h2><span class="esqueleto" style="width:90%"></span><span class="esqueleto" style="width:80%"></span></section>
+      <section class="cartao"><h2>Avulso</h2><span class="esqueleto" style="width:85%"></span></section>
+    </div>
+  </section>
+
+  <!-- Excluir -->
+  <section class="estado" id="excluir">
+    <span class="rotulo-estado">Estado: confirmação de exclusão (A1)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dx">
+        <header><h2 id="dx">Excluir vigência</h2></header>
+        <div class="corpo"><p>Excluir a mensalidade de R$ 90,00 vigente desde 01/01/2027?</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#sucesso">Excluir</a></footer>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

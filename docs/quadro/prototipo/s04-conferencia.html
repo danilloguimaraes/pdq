@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-04 Relatório de conferência · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-script">
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>S-04 Relatório de conferência</strong> (UC-16, terminal e arquivo)
+  <span class="estados">Estados:
+    <a href="#confere">CONFERE</a><a href="#diverge">DIVERGE</a><a href="#erro">Arquivo ilegível</a>
+  </span>
+</div>
+<main>
+  <h1>S-04 Relatório de conferência</h1>
+  <p class="fraco">Sai no terminal e é gravado num arquivo de texto (premissa de UX). Nome do comando e números são ilustrativos.</p>
+
+  <section class="estado padrao" id="confere">
+    <span class="rotulo-estado">Estado: sucesso, CONFERE (RN-70 a RN-72, CA-109, CA-111, CA-112)</span>
+<pre class="terminal"><span class="cmd">$ pdq-migracao conferir --exportacao historico.xlsx</span>
+
+  RESULTADO: <span class="ok">CONFERE</span>
+
+                  Aba     Banco
+  Jogadores       145       145
+  Quintas          68        68
+  Presenças     1.024     1.024
+  Faltas           87        87
+
+<span class="dim">Colunas de fórmula da aba não entram na comparação.</span>
+<span class="dim">A conferência só lê; nada foi gravado.</span>
+Relatório gravado em ./migracao/conferencia-2026-12-17.txt</pre>
+  </section>
+
+  <section class="estado" id="diverge">
+    <span class="rotulo-estado">Estado: DIVERGE com a lista (A1, CA-110)</span>
+<pre class="terminal"><span class="cmd">$ pdq-migracao conferir --exportacao historico.xlsx</span>
+
+  RESULTADO: <span class="err">DIVERGE</span>
+
+                  Aba     Banco
+  Jogadores       145       145
+  Quintas          68        67
+  Presenças     1.024     1.009
+  Faltas           87        86
+
+<span class="av">Divergências (17):</span>
+  Quinta 22/10/2026: aba 16, banco 0.  Jogo a menos no banco.
+  Naaldi: aba 52, banco 51.
+  Carlos Alberto: aba 40, banco 39.
+  Gustavo (faltas): aba 9, banco 8.
+  <span class="dim">… mais 13 jogadores (lista encurtada no protótipo)</span>
+
+<span class="dim">A conferência só lê; nada foi gravado.</span>
+Relatório gravado em ./migracao/conferencia-2026-12-17.txt</pre>
+  </section>
+
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro (E1)</span>
+<pre class="terminal"><span class="cmd">$ pdq-migracao conferir --exportacao historico.xlsx</span>
+<span class="err">Arquivo exportado não encontrado ou ilegível. Relatório não gerado.</span></pre>
+  </section>
+</main>
+</body>
+</html>

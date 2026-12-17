@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumo da conciliação · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-18 Resumo da conciliação</strong> (UC-10)
+  <span class="estados">Estados:
+    <a href="#resumo">Resumo</a><a href="#gravando">Gravando</a><a href="#erro">Erro</a><a href="#descartar">Descartar</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t17-conciliacao.html#sair">Início</a>
+  <a href="t17-conciliacao.html#sair">Jogos</a>
+  <a href="t17-conciliacao.html#sair">Jogadores</a>
+  <a href="t17-conciliacao.html#sair">Presenças</a>
+  <a href="t17-conciliacao.html#sair">Cobranças</a>
+  <a href="t17-conciliacao.html#sair">Mensalidades</a>
+  <a href="t17-conciliacao.html#sair" aria-current="page">Extratos</a>
+  <a href="t17-conciliacao.html#sair">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t17-conciliacao.html#sair">Valores</a><a href="t17-conciliacao.html#sair">Locais</a></div>
+  <a class="sair" href="t17-conciliacao.html#sair">Sair</a>
+</nav>
+<main>
+  <!-- Resumo -->
+  <section class="estado padrao" id="resumo">
+    <span class="rotulo-estado">Estado: sucesso, resumo (RN-51, RN-53, RN-55)</span>
+    <div class="cabecalho"><div><h1>Revise antes de gravar</h1><p class="sub">Conciliação · extrato-dez-2026.pdf</p></div></div>
+
+    <div class="grade-3">
+      <div class="cartao"><span class="fraco">Conciliadas</span><div class="numero-grande">5</div></div>
+      <div class="cartao"><span class="fraco">Ignoradas</span><div class="numero-grande">1</div></div>
+      <div class="cartao"><span class="fraco">Pendentes</span><div class="numero-grande">2</div></div>
+    </div>
+
+    <section class="cartao">
+      <h2>Pagamentos a gravar (6)</h2>
+      <table>
+        <thead><tr><th scope="col">Entrada</th><th scope="col">Jogador</th><th scope="col">Cobrança</th><th scope="col" class="valor">Valor</th><th scope="col">Situação depois</th></tr></thead>
+        <tbody>
+          <tr><td>15/12/2026 · JOSE PEREIRA</td><td>José Pereira</td><td>Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>14/12/2026 · MARIA SOUZA</td><td>Carlos Alberto</td><td>Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>14/12/2026 · MARIA SOUZA</td><td>Vitor</td><td>Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>13/12/2026 · TIAGO R SILVA</td><td>Tiago</td><td>Mensalidade · 12/2026</td><td class="valor">R$ 80,00</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>12/12/2026 · NAALDI S</td><td>Naaldi</td><td>Mensalidade · 12/2026</td><td class="valor">R$ 80,00</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>11/12/2026 · BRUNO LIMA <span class="fraco pequeno">(valor corrigido; lido R$ 8,00)</span></td><td>Bruno Lima</td><td>Mensalidade · 12/2026</td><td class="valor">R$ 80,00</td><td><span class="etq sucesso">Paga</span></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Total</td><td class="valor">R$ 315,00</td><td></td></tr></tfoot>
+      </table>
+    </section>
+
+    <div class="grade-2">
+      <section class="cartao"><h2>Cobranças que ficam com saldo</h2><p class="fraco">Nenhuma.</p></section>
+      <section class="cartao"><h2>Apelidos novos (1)</h2><ul class="lista-simples"><li><span class="mono">Maria Souza</span><span>Carlos Alberto · extrato</span></li></ul></section>
+      <section class="cartao"><h2>Valores não distribuídos (1)</h2><ul class="lista-simples"><li><span>12/12/2026 · NAALDI S</span><span class="num">R$ 10,00</span></li></ul><p class="pequeno fraco">Ficam registrados na entrada. Não viram crédito do jogador (P-04).</p></section>
+      <section class="cartao"><h2>Ignoradas (1)</h2><ul class="lista-simples"><li><span>10/12/2026 · JOAO P · R$ 120,00</span><span class="fraco">aluguel da churrasqueira</span></li></ul></section>
+    </div>
+    <section class="cartao"><h2>Pendentes (2)</h2><ul class="lista-simples"><li><span>09/12/2026 · JUCA GOLEIRO</span><span class="num">R$ 160,00</span></li><li><span>08/12/2026 · (sem pagador) · TED 0001</span><span class="num">R$ 25,00</span></li></ul></section>
+
+    <div class="acoes">
+      <a class="btn" href="t16-extratos.html#conciliado">Confirmar e gravar</a>
+      <a class="btn sec" href="t17-conciliacao.html#conferencia">Voltar à conferência</a>
+      <a class="btn perigo-sec" href="#descartar">Descartar conferência</a>
+    </div>
+  </section>
+
+  <!-- Gravando -->
+  <section class="estado" id="gravando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cabecalho"><div><h1>Revise antes de gravar</h1><p class="sub">Conciliação · extrato-dez-2026.pdf</p></div></div>
+    <p class="fraco">Resumo como no estado anterior.</p>
+    <div class="acoes" role="status"><button class="btn" disabled><span class="giro" aria-hidden="true"></span> Gravando…</button><button class="btn sec" disabled>Voltar à conferência</button><button class="btn perigo-sec" disabled>Descartar conferência</button></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro na gravação (E6, RNF-08, CA-77)</span>
+    <div class="msg erro" role="alert">Não foi possível gravar. Nada foi salvo. Tente de novo.</div>
+    <div class="cabecalho"><div><h1>Revise antes de gravar</h1><p class="sub">Conciliação · extrato-dez-2026.pdf</p></div></div>
+    <p class="fraco">Resumo e conferência continuam intactos.</p>
+    <div class="acoes"><a class="btn" href="t16-extratos.html#conciliado">Confirmar e gravar</a><a class="btn sec" href="t17-conciliacao.html#conferencia">Voltar à conferência</a></div>
+  </section>
+
+  <!-- Descartar -->
+  <section class="estado" id="descartar">
+    <span class="rotulo-estado">Estado: confirmação de descarte (A7)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dd">
+        <header><h2 id="dd">Descartar conferência</h2></header>
+        <div class="corpo"><p>Descartar a conferência? Nada será gravado.</p></div>
+        <footer><a class="btn sec" href="#resumo">Continuar</a><a class="btn perigo" href="t16-extratos.html">Descartar</a></footer>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

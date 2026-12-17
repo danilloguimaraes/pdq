@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conciliação do extrato · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-17 Conciliação do extrato</strong> (UC-10)
+  <span class="estados">Estados:
+    <a href="#lendo">Lendo</a><a href="#falha">Falha da leitura</a><a href="#sem-credito">Sem crédito</a><a href="#nada-novo">Nada novo</a><a href="#conferencia">Conferência</a><a href="#barrada">Revisão barrada</a><a href="#so-pendentes">Só pendentes</a><a href="#descartar">Descartar</a><a href="#sair">Sair sem gravar</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="#sair">Início</a>
+  <a href="#sair">Jogos</a>
+  <a href="#sair">Jogadores</a>
+  <a href="#sair">Presenças</a>
+  <a href="#sair">Cobranças</a>
+  <a href="#sair">Mensalidades</a>
+  <a href="#sair" aria-current="page">Extratos</a>
+  <a href="#sair">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="#sair">Valores</a><a href="#sair">Locais</a></div>
+  <a class="sair" href="#sair">Sair</a>
+</nav>
+<main>
+  <p class="pequeno"><a href="#sair">Extratos</a> ›</p>
+  <div class="cabecalho"><div><h1>Conciliação · extrato-dez-2026.pdf</h1><p class="sub">Enviado em 16/12/2026 · período lido: 01/12/2026 a 15/12/2026</p></div></div>
+
+  <!-- ===== Lendo ===== -->
+  <section class="estado" id="lendo" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, leitura automática (RNF-12)</span>
+    <div class="progresso" role="status" aria-live="polite">
+      <div class="topo"><span>Lendo o extrato. Pode levar até 2 minutos.</span><span class="tempo" aria-label="tempo decorrido">0:47</span></div>
+      <div class="barra"></div>
+      <p style="margin-top:16px" class="fraco pequeno">O arquivo já está guardado. Você pode sair desta tela; a leitura feita até aqui não é aproveitada (premissa de UX, P-13).</p>
+    </div>
+  </section>
+
+  <!-- ===== Falha ===== -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro, falha da leitura (E2, RNF-07, CA-75)</span>
+    <div class="msg erro" role="alert"><p>Não foi possível ler o extrato agora. O arquivo está guardado e nada foi gravado. Tente ler de novo.</p><a class="btn sec peq" href="#lendo">Ler de novo</a></div>
+  </section>
+
+  <!-- ===== Sem crédito ===== -->
+  <section class="estado" id="sem-credito">
+    <span class="rotulo-estado">Estado: vazio, sem crédito (E3)</span>
+    <div class="vazio"><p>Nenhuma entrada de crédito encontrada neste arquivo.</p><a class="btn sec" href="t16-extratos.html">Voltar a Extratos</a></div>
+  </section>
+
+  <!-- ===== Nada novo ===== -->
+  <section class="estado" id="nada-novo">
+    <span class="rotulo-estado">Estado: vazio, nada novo (A6, RN-48, CA-69)</span>
+    <div class="vazio"><p>Nenhuma entrada nova. Todas já foram importadas.</p></div>
+    <details class="grupo-recolhivel" style="margin-top:16px"><summary>Já importadas (11)</summary><div class="conteudo"><p class="fraco pequeno">Só leitura.</p></div></details>
+    <a class="btn sec" href="t16-extratos.html">Voltar a Extratos</a>
+    <p class="nota-proto">Sem botão de confirmar.</p>
+  </section>
+
+  <!-- ===== Conferência ===== -->
+  <section class="estado padrao" id="conferencia">
+    <span class="rotulo-estado">Estado: sucesso, conferência (RN-49 a RN-54, CA-64 a CA-68, CA-72, CA-80)</span>
+    <div class="colunas">
+      <div class="fixa">
+        <details class="grupo-recolhivel" open>
+          <summary>Arquivo do extrato</summary>
+          <div class="conteudo">
+            <div class="folha" role="img" aria-label="Imagem do extrato bancário enviado">
+              <strong>BANCO · EXTRATO DE CONTA</strong><br>Período 01/12/2026 a 15/12/2026<br><br>
+              <table>
+                <tr><td>01/12</td><td>PIX RECEBIDO NAALDI S</td><td class="valor">80,00 C</td></tr>
+                <tr><td>02/12</td><td>PIX RECEBIDO BRUNO LIMA</td><td class="valor">25,00 C</td></tr>
+                <tr><td>03/12</td><td>PIX RECEBIDO JOSE PEREIRA</td><td class="valor">25,00 C</td></tr>
+                <tr><td>05/12</td><td>PAGTO CONTA LUZ</td><td class="valor">132,40 D</td></tr>
+                <tr><td>08/12</td><td>TED 0001</td><td class="valor">25,00 C</td></tr>
+                <tr><td>09/12</td><td>PIX RECEBIDO JUCA GOLEIRO</td><td class="valor">160,00 C</td></tr>
+                <tr><td>10/12</td><td>PIX RECEBIDO JOAO P</td><td class="valor">120,00 C</td></tr>
+                <tr><td>11/12</td><td>PIX RECEBIDO BRUNO LIMA</td><td class="valor">80,00 C</td></tr>
+                <tr><td>12/12</td><td>PIX RECEBIDO NAALDI S</td><td class="valor">90,00 C</td></tr>
+                <tr><td>13/12</td><td>PIX RECEBIDO TIAGO R SILVA</td><td class="valor">80,00 C</td></tr>
+                <tr><td>14/12</td><td>PIX RECEBIDO MARIA SOUZA</td><td class="valor">50,00 C</td></tr>
+                <tr><td>15/12</td><td>PIX RECEBIDO JOSE PEREIRA</td><td class="valor">25,00 C</td></tr>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div>
+        <div class="contador-barra" role="status" aria-live="polite">
+          <strong>8 novas</strong><span class="etq sucesso">5 a conciliar</span><span class="etq">1 ignorada</span><span class="etq aviso">2 pendentes</span><span class="fraco pequeno">3 já importadas</span>
+        </div>
+
+        <!-- 1: aceita -->
+        <article class="entrada conciliar" aria-labelledby="e1">
+          <div class="topo"><span class="lido" id="e1">15/12/2026 · JOSE PEREIRA · R$ 25,00 · PIX RECEBIDO</span><span class="etq sucesso">Conciliar</span></div>
+          <div class="linha-campos"><div class="campo"><label for="p1">Jogador pagador</label><select id="p1"><option selected>José Pereira</option><option>Outro jogador…</option></select></div></div>
+          <table class="partes"><thead><tr><th scope="col">Cobrança</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
+            <tbody><tr><td>José Pereira · Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa1">Parte</label><input id="pa1" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr></tbody></table>
+          <p class="pequeno">Distribuído R$ 25,00 de R$ 25,00.</p>
+          <div class="acoes"><button class="btn sec peq">Adicionar cobrança</button><button class="btn link peq">Ignorar</button><button class="btn link peq">Deixar pendente</button><button class="btn link peq">Corrigir dados</button></div>
+        </article>
+
+        <!-- 2: pagador diferente, duas cobranças, outro jogador -->
+        <article class="entrada conciliar" aria-labelledby="e2">
+          <div class="topo"><span class="lido" id="e2">14/12/2026 · MARIA SOUZA · R$ 50,00 · PIX RECEBIDO</span><span class="etq sucesso">Conciliar</span></div>
+          <div class="linha-campos"><div class="campo"><label for="p2">Jogador pagador</label><input id="p2" type="search" value="Carlos Alberto"></div></div>
+          <span class="nota">"Maria Souza" vira apelido de Carlos Alberto.</span>
+          <table class="partes"><thead><tr><th scope="col">Cobrança</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
+            <tbody>
+              <tr><td>Carlos Alberto · Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa2a">Parte</label><input id="pa2a" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr>
+              <tr><td>Vitor · Avulso · 10/12/2026 · Fair Play <span class="etq">outro jogador</span></td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa2b">Parte</label><input id="pa2b" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr>
+            </tbody></table>
+          <p class="pequeno">Distribuído R$ 50,00 de R$ 50,00.</p>
+          <div class="linha-campos" style="align-items:flex-end">
+            <div class="campo" style="margin-bottom:0"><label for="ac2">Adicionar cobrança</label><select id="ac2"><option>Carlos Alberto · Avulso · 17/12/2026 · saldo R$ 25,00</option><option>De outro jogador…</option></select></div>
+            <button class="btn sec peq">Adicionar</button>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="entrada conciliar" aria-labelledby="e3">
+          <div class="topo"><span class="lido" id="e3">13/12/2026 · TIAGO R SILVA · R$ 80,00 · PIX RECEBIDO</span><span class="etq sucesso">Conciliar</span></div>
+          <p class="pequeno">Jogador pagador: <strong>Tiago</strong> · Mensalidade 12/2026 · parte R$ 80,00 · Distribuído R$ 80,00 de R$ 80,00.</p>
+        </article>
+
+        <!-- 4: sobra -->
+        <article class="entrada conciliar" aria-labelledby="e4">
+          <div class="topo"><span class="lido" id="e4">12/12/2026 · NAALDI S · R$ 90,00 · PIX RECEBIDO</span><span class="etq sucesso">Conciliar</span></div>
+          <p class="pequeno">Jogador pagador: <strong>Naaldi</strong> · Mensalidade 12/2026 · parte R$ 80,00 · Distribuído R$ 80,00 de R$ 90,00.</p>
+          <p class="msg-campo aviso">Não distribuído: R$ 10,00. Fica registrado na entrada.</p>
+        </article>
+
+        <!-- 5: corrigir dados -->
+        <article class="entrada conciliar" aria-labelledby="e5">
+          <div class="topo"><span class="lido" id="e5">11/12/2026 · BRUNO LIMA · R$ 8,00 · PIX RECEBIDO</span><span class="etq sucesso">Conciliar</span></div>
+          <div class="linha-campos">
+            <div class="campo"><label for="c5d">Data</label><input id="c5d" value="11/12/2026" size="10"><span class="ajuda">lido: 11/12/2026</span></div>
+            <div class="campo"><label for="c5v">Valor</label><input id="c5v" class="valor" value="R$ 80,00" size="10"><span class="ajuda">lido: R$ 8,00</span></div>
+            <div class="campo"><label for="c5p">Pagador</label><input id="c5p" value="BRUNO LIMA"><span class="ajuda">lido: BRUNO LIMA</span></div>
+          </div>
+          <p class="pequeno">Jogador pagador: <strong>Bruno Lima</strong> · Mensalidade 12/2026 · parte R$ 80,00 · Distribuído R$ 80,00 de R$ 80,00.</p>
+        </article>
+
+        <!-- 6: ignorada -->
+        <article class="entrada ignorada" aria-labelledby="e6">
+          <div class="topo"><span class="lido" id="e6">10/12/2026 · JOAO P · R$ 120,00 · PIX RECEBIDO</span><span class="etq">Ignorada</span></div>
+          <div class="campo"><label for="m6">Motivo (opcional)</label><input id="m6" value="aluguel da churrasqueira"></div>
+          <div class="acoes"><button class="btn link peq">Deixar pendente</button></div>
+        </article>
+
+        <!-- 7: pendente com sugestão -->
+        <article class="entrada pendente" aria-labelledby="e7">
+          <div class="topo"><span class="lido" id="e7">09/12/2026 · JUCA GOLEIRO · R$ 160,00 · PIX RECEBIDO</span><span class="etq aviso">Pendente</span></div>
+          <p class="pequeno">Sugestão: <strong>Juca</strong> · Mensalidade 12/2026 · parte R$ 80,00 · sobraria R$ 80,00.</p>
+          <p class="pequeno fraco">Sem cobrança aberta que sirva? Deixe pendente, gere a mensalidade em Mensalidades e volte em Conciliar pendentes.</p>
+          <div class="acoes"><button class="btn sec peq">Aceitar sugestão</button><button class="btn link peq">Ignorar</button><button class="btn link peq">Corrigir dados</button></div>
+        </article>
+
+        <!-- 8: sem sugestão -->
+        <article class="entrada pendente" aria-labelledby="e8">
+          <div class="topo"><span class="lido" id="e8">08/12/2026 · (sem pagador) · R$ 25,00 · TED 0001</span><span class="etq aviso">Pendente</span></div>
+          <div class="linha-campos"><div class="campo"><label for="p8">Jogador pagador</label><input id="p8" type="search" placeholder="Buscar jogador"><span class="ajuda">Sem sugestão.</span></div></div>
+          <div class="acoes"><button class="btn link peq">Ignorar</button><button class="btn link peq">Corrigir dados</button></div>
+        </article>
+
+        <details class="grupo-recolhivel"><summary>Já importadas (3)</summary>
+          <div class="conteudo">
+            <p class="fraco pequeno">Só leitura. Já estão gravadas pelo extrato de 04/12/2026.</p>
+            <table><tbody>
+              <tr><td>01/12/2026</td><td class="mono">NAALDI S</td><td class="valor">R$ 80,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+              <tr><td>02/12/2026</td><td class="mono">BRUNO LIMA</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+              <tr><td>03/12/2026</td><td class="mono">JOSE PEREIRA</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+            </tbody></table>
+          </div>
+        </details>
+
+        <div class="acoes"><a class="btn" href="t18-resumo-conciliacao.html">Revisar e confirmar</a><a class="btn perigo-sec" href="#descartar">Descartar conferência</a></div>
+        <p class="nota-proto">Cada entrada nova começa como Pendente, com a sugestão preenchida; "Aceitar sugestão" muda para Conciliar (premissa de UX; P-16 pergunta sobre "Aceitar todas"). As entradas 3 e 4 aparecem resumidas no protótipo; no produto têm os mesmos controles da entrada 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Revisão barrada ===== -->
+  <section class="estado" id="barrada">
+    <span class="rotulo-estado">Estado: erro, revisão barrada (E4, E5, CA-76)</span>
+    <div class="msg erro" role="alert" tabindex="-1">
+      <p><strong>Corrija 3 entradas antes de confirmar.</strong></p>
+      <ul><li><a href="#b1">15/12/2026 · JOSE PEREIRA · R$ 25,00</a></li><li><a href="#b2">14/12/2026 · MARIA SOUZA · R$ 50,00</a></li><li><a href="#b3">13/12/2026 · TIAGO R SILVA · R$ 80,00</a></li></ul>
+    </div>
+    <div style="max-width:820px">
+      <article class="entrada com-erro" id="b1">
+        <div class="topo"><span class="lido">15/12/2026 · JOSE PEREIRA · R$ 25,00</span><span class="etq sucesso">Conciliar</span></div>
+        <table class="partes"><tbody>
+          <tr><td>José Pereira · Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td class="valor"><input aria-label="Parte" value="25,00"></td></tr>
+          <tr><td>José Pereira · Avulso · 17/12/2026</td><td class="valor">R$ 25,00</td><td class="valor"><input aria-label="Parte" value="25,00"></td></tr>
+        </tbody></table>
+        <p class="msg-campo">A soma das partes (R$ 50,00) passa do valor da entrada (R$ 25,00).</p>
+      </article>
+      <article class="entrada com-erro" id="b2">
+        <div class="topo"><span class="lido">14/12/2026 · MARIA SOUZA · R$ 50,00</span><span class="etq sucesso">Conciliar</span></div>
+        <table class="partes"><tbody>
+          <tr><td>Gustavo · Avulso · 10/12/2026</td><td class="valor">R$ 15,00</td><td class="valor"><input aria-label="Parte" value="25,00" aria-invalid="true" aria-describedby="b2e"></td></tr>
+        </tbody></table>
+        <p class="msg-campo" id="b2e">A parte passa do saldo da cobrança (R$ 15,00).</p>
+      </article>
+      <article class="entrada com-erro" id="b3">
+        <div class="topo"><span class="lido">13/12/2026 · TIAGO R SILVA · R$ 80,00</span><span class="etq sucesso">Conciliar</span></div>
+        <table class="partes"><tbody><tr><td>Tiago · Mensalidade 12/2026</td><td class="valor">R$ 0,00</td><td class="valor"><input aria-label="Parte" value="80,00"></td></tr></tbody></table>
+        <p class="msg-campo">Esta cobrança não está mais em aberto.</p>
+      </article>
+      <p class="nota-proto">Texto do topo é proposta deste passo; os UCs só definem a mensagem de cada entrada.</p>
+    </div>
+  </section>
+
+  <!-- ===== Só pendentes ===== -->
+  <section class="estado" id="so-pendentes">
+    <span class="rotulo-estado">Estado: conciliar pendentes (A3, CA-79)</span>
+    <div class="contador-barra" role="status"><strong>2 pendentes</strong><span class="etq sucesso">0 a conciliar</span><span class="etq">0 ignoradas</span></div>
+    <div style="max-width:820px">
+      <article class="entrada pendente">
+        <div class="topo"><span class="lido">09/12/2026 · JUCA GOLEIRO · R$ 160,00 · PIX RECEBIDO</span><span class="etq aviso">Pendente</span></div>
+        <p class="pequeno">Sugestão: <strong>Juca</strong> · Mensalidade 12/2026 (R$ 80,00) e Mensalidade 01/2027 (R$ 80,00).</p>
+        <div class="acoes"><button class="btn sec peq">Aceitar sugestão</button><button class="btn link peq">Ignorar</button><button class="btn link peq">Corrigir dados</button></div>
+      </article>
+      <article class="entrada pendente">
+        <div class="topo"><span class="lido">08/12/2026 · (sem pagador) · R$ 25,00 · TED 0001</span><span class="etq aviso">Pendente</span></div>
+        <div class="campo"><label for="p9">Jogador pagador</label><input id="p9" type="search" placeholder="Buscar jogador"></div>
+      </article>
+      <details class="grupo-recolhivel"><summary>Conciliadas e ignoradas deste extrato (6)</summary>
+        <div class="conteudo"><p class="fraco pequeno">Só leitura.</p>
+          <table><tbody>
+            <tr><td>15/12/2026</td><td class="mono">JOSE PEREIRA</td><td class="valor">R$ 25,00</td><td><span class="etq sucesso">Conciliada</span></td></tr>
+            <tr><td>10/12/2026</td><td class="mono">JOAO P</td><td class="valor">R$ 120,00</td><td><span class="etq">Ignorada</span></td></tr>
+            <tr><td colspan="4" class="fraco pequeno">… mais 4 conciliadas</td></tr>
+          </tbody></table></div>
+      </details>
+      <div class="acoes"><a class="btn" href="t18-resumo-conciliacao.html">Revisar e confirmar</a><a class="btn perigo-sec" href="#descartar">Descartar conferência</a></div>
+    </div>
+  </section>
+
+  <!-- ===== Descartar ===== -->
+  <section class="estado" id="descartar">
+    <span class="rotulo-estado">Estado: confirmação de descarte (A7)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dd">
+        <header><h2 id="dd">Descartar conferência</h2></header>
+        <div class="corpo"><p>Descartar a conferência? Nada será gravado.</p><p class="fraco pequeno">O arquivo continua em Extratos, com a situação "Não conferido".</p></div>
+        <footer><a class="btn sec" href="#conferencia">Continuar conferindo</a><a class="btn perigo" href="t16-extratos.html">Descartar</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sair (link interno) ===== -->
+  <section class="estado" id="sair">
+    <span class="rotulo-estado">Estado: saída pelo menu com conferência não gravada</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="ds">
+        <header><h2 id="ds">Sair da conferência</h2></header>
+        <div class="corpo"><p>Você tem uma conferência não gravada. Sair e perder as escolhas?</p></div>
+        <footer><a class="btn sec" href="#conferencia">Ficar</a><a class="btn perigo" href="t16-extratos.html">Sair</a></footer>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

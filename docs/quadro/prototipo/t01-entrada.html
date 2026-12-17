@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar no PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-entrada">
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-01 Entrada</strong> (UC-01)
+  <span class="estados">Estados:
+    <a href="#vazio">Vazio</a><a href="#entrando">Entrando</a><a href="#invalido">Usuário ou senha inválidos</a><a href="#expirou">Sessão expirada</a><a href="#falha">Falha do servidor</a>
+  </span>
+</div>
+<main>
+  <!-- Vazio -->
+  <section class="estado padrao caixa-entrada" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <div class="marca">PDQ</div>
+    <form class="cartao" action="t02-inicio.html">
+      <h1 style="font-size:22px;margin-bottom:16px">Entrar no PDQ</h1>
+      <div class="campo"><label for="u1">Usuário</label><input id="u1" name="usuario" autocomplete="username" autofocus></div>
+      <div class="campo"><label for="s1">Senha</label><input id="s1" name="senha" type="password" autocomplete="current-password"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <p class="nota-proto">Sem sessão, qualquer endereço do sistema mostra esta tela (RN-01, CA-04). Com sucesso, vai para <a href="t02-inicio.html">T-02 Início</a> ou para o endereço pedido antes (A2).</p>
+  </section>
+
+  <!-- Entrando -->
+  <section class="estado caixa-entrada" id="entrando">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="marca">PDQ</div>
+    <form class="cartao">
+      <h1 style="font-size:22px;margin-bottom:16px">Entrar no PDQ</h1>
+      <div class="campo"><label for="u2">Usuário</label><input id="u2" value="organizador" readonly></div>
+      <div class="campo"><label for="s2">Senha</label><input id="s2" type="password" value="••••••••" readonly></div>
+      <button class="btn" type="button" disabled><span class="giro" aria-hidden="true"></span> Entrando…</button>
+    </form>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado caixa-entrada" id="invalido">
+    <span class="rotulo-estado">Estado: erro (RN-02, CA-02, CA-03)</span>
+    <div class="marca">PDQ</div>
+    <form class="cartao">
+      <h1 style="font-size:22px;margin-bottom:16px">Entrar no PDQ</h1>
+      <div class="msg erro" role="alert">Usuário ou senha inválidos.</div>
+      <div class="campo"><label for="u3">Usuário</label><input id="u3" value="organizador"></div>
+      <div class="campo"><label for="s3">Senha</label><input id="s3" type="password" value="" autofocus></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <p class="nota-proto">A senha é apagada e o usuário continua preenchido. A mensagem é a mesma para usuário inexistente, senha errada ou usuário inativo.</p>
+  </section>
+
+  <!-- Sessão expirada -->
+  <section class="estado caixa-entrada" id="expirou">
+    <span class="rotulo-estado">Estado: sessão expirada (UC-01 E2)</span>
+    <div class="marca">PDQ</div>
+    <form class="cartao">
+      <h1 style="font-size:22px;margin-bottom:16px">Entrar no PDQ</h1>
+      <div class="msg aviso" role="status">Sua sessão expirou. Entre de novo.</div>
+      <div class="campo"><label for="u4">Usuário</label><input id="u4"></div>
+      <div class="campo"><label for="s4">Senha</label><input id="s4" type="password"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Falha -->
+  <section class="estado caixa-entrada" id="falha">
+    <span class="rotulo-estado">Estado: erro do servidor</span>
+    <div class="marca">PDQ</div>
+    <form class="cartao">
+      <h1 style="font-size:22px;margin-bottom:16px">Entrar no PDQ</h1>
+      <div class="msg erro" role="alert">Não foi possível entrar agora. Tente de novo.</div>
+      <div class="campo"><label for="u5">Usuário</label><input id="u5" value="organizador"></div>
+      <div class="campo"><label for="s5">Senha</label><input id="s5" type="password"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

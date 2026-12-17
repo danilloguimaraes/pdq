@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogos · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-06 Jogos</strong> (UC-04, UC-14)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#excluido">Jogo excluído</a><a href="#vazio">Vazio</a><a href="#sem-periodo">Período sem jogos</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html" aria-current="page">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho"><h1>Jogos</h1><a class="btn" href="d04-abrir-jogo.html">Abrir jogo</a></div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="d1">De</label><input id="d1" value="01/09/2026" size="10"></div>
+      <div class="campo"><label for="a1">Até</label><input id="a1" value="17/12/2026" size="10"></div>
+      <div class="campo"><label for="o1">Origem</label><select id="o1"><option>Todos</option><option>Sistema</option><option>Migração</option></select></div>
+      <button class="btn sec">Filtrar</button>
+    </form>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Origem</th><th scope="col">Situação</th><th scope="col" class="valor">Presentes</th><th scope="col" class="valor">Faltas</th></tr></thead>
+      <tbody>
+        <tr><td><a href="t08-jogo.html#aberto">qui, 17/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq aviso">Aberto</span></td><td class="valor">—</td><td class="valor">—</td></tr>
+        <tr><td><a href="t08-jogo.html#conferido">qui, 10/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">14</td><td class="valor">1</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 03/12/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">16</td><td class="valor">2</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 26/11/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">15</td><td class="valor">0</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 19/11/2026</a></td><td>Fair Play</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">17</td><td class="valor">1</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">Da data mais recente para a mais antiga. Presentes e faltas são calculados das presenças (RN-62).</p>
+  </section>
+
+  <!-- Excluído -->
+  <section class="estado" id="excluido">
+    <span class="rotulo-estado">Estado: sucesso após excluir (UC-04 A3, CA-21)</span>
+    <div class="msg sucesso" role="status">Jogo de 17/12/2026 excluído.</div>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Origem</th><th scope="col">Situação</th><th scope="col" class="valor">Presentes</th><th scope="col" class="valor">Faltas</th></tr></thead>
+      <tbody>
+        <tr><td><a href="t08-jogo.html#conferido">qui, 10/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">14</td><td class="valor">1</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 03/12/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">16</td><td class="valor">2</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <div class="vazio"><p>Nenhum jogo registrado.</p><a class="btn" href="d04-abrir-jogo.html">Abrir jogo</a></div>
+  </section>
+
+  <!-- Sem jogos no período -->
+  <section class="estado" id="sem-periodo">
+    <span class="rotulo-estado">Estado: vazio no período</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="d2">De</label><input id="d2" value="01/01/2027" size="10"></div>
+      <div class="campo"><label for="a2">Até</label><input id="a2" value="31/01/2027" size="10"></div>
+      <div class="campo"><label for="o2">Origem</label><select id="o2"><option>Todos</option></select></div>
+      <button class="btn sec">Filtrar</button>
+    </form>
+    <div class="vazio" role="status"><p>Nenhum jogo neste período.</p></div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cartao"><span class="esqueleto" style="width:90%"></span><span class="esqueleto" style="width:90%"></span><span class="esqueleto" style="width:90%"></span></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro</span>
+    <div class="msg erro" role="alert"><p>Não foi possível carregar os jogos. Tente de novo.</p><button class="btn sec peq">Tentar de novo</button></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

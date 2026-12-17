@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extratos · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-16 Extratos</strong> (UC-10)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#enviando">Enviando</a><a href="#tipo">Tipo não aceito</a><a href="#conciliado">Extrato conciliado</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html" aria-current="page">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho">
+    <div><h1>Extratos</h1><p class="sub">Envie o extrato em PDF ou imagem. O arquivo fica guardado antes da leitura.</p></div>
+    <a class="btn" href="#enviando">Enviar extrato</a>
+  </div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso</span>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th><th scope="col" class="valor">Conciliadas</th><th scope="col" class="valor">Ignoradas</th><th scope="col" class="valor">Pendentes</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <tbody>
+        <tr><td>17/12/2026</td><td><a href="#sucesso">print-pix-17-12.jpg</a></td><td>—</td><td><span class="etq erro">Leitura falhou</span></td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#lendo">Ler de novo</a></div></td></tr>
+        <tr><td>17/12/2026</td><td><a href="#sucesso">extrato-parcial.pdf</a></td><td>—</td><td><span class="etq">Não conferido</span></td><td class="valor">—</td><td class="valor">—</td><td class="valor">—</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#lendo">Ler de novo</a></div></td></tr>
+        <tr><td>16/12/2026</td><td><a href="#sucesso">extrato-dez-2026.pdf</a></td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td><td class="valor">5</td><td class="valor">1</td><td class="valor">2</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#so-pendentes">Conciliar pendentes</a></div></td></tr>
+        <tr><td>04/12/2026</td><td><a href="#sucesso">extrato-nov-2026.pdf</a></td><td>01/11/2026 a 03/12/2026</td><td><span class="etq sucesso">Conciliado</span></td><td class="valor">4</td><td class="valor">0</td><td class="valor">0</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">O nome do arquivo abre o arquivo guardado. As situações do arquivo são proposta da UX; o domínio não tem esse atributo e a arquitetura decide como calcular (P-15).</p>
+  </section>
+
+  <!-- Enviando -->
+  <section class="estado" id="enviando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, envio e início da leitura</span>
+    <div class="progresso" role="status" style="margin-bottom:16px">
+      <div class="topo"><span>Enviando extrato-dez-2026-b.pdf</span><span class="tempo">68%</span></div>
+      <div class="barra"></div>
+    </div>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th></tr></thead>
+      <tbody>
+        <tr><td>17/12/2026</td><td>extrato-dez-2026-b.pdf</td><td>—</td><td><span class="etq info">Lendo…</span></td></tr>
+        <tr><td>16/12/2026</td><td>extrato-dez-2026.pdf</td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">Terminado o envio, a tela vai para <a href="t17-conciliacao.html#lendo">T-17 em estado Lendo</a>.</p>
+  </section>
+
+  <!-- Tipo não aceito -->
+  <section class="estado" id="tipo">
+    <span class="rotulo-estado">Estado: erro, tipo não aceito (E1, CA-78)</span>
+    <div class="msg erro" role="alert">Tipo de arquivo não aceito. Envie PDF ou imagem.</div>
+    <p class="fraco">O arquivo não entra na lista. Lista como no estado Sucesso.</p>
+  </section>
+
+  <!-- Conciliado -->
+  <section class="estado" id="conciliado">
+    <span class="rotulo-estado">Estado: sucesso, vindo de T-18</span>
+    <div class="msg sucesso" role="status">Extrato conciliado. 6 pagamentos registrados, 2 entradas pendentes.</div>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Enviado em</th><th scope="col">Arquivo</th><th scope="col">Período</th><th scope="col">Situação</th><th scope="col" class="valor">Conciliadas</th><th scope="col" class="valor">Ignoradas</th><th scope="col" class="valor">Pendentes</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <tbody>
+        <tr><td>16/12/2026</td><td>extrato-dez-2026.pdf</td><td>01/12/2026 a 15/12/2026</td><td><span class="etq aviso">Com pendentes</span></td><td class="valor">5</td><td class="valor">1</td><td class="valor">2</td><td><div class="acoes"><a class="btn sec peq" href="t17-conciliacao.html#so-pendentes">Conciliar pendentes</a></div></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <div class="vazio"><p>Nenhum extrato enviado.</p><a class="btn" href="#enviando">Enviar extrato</a></div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando a lista</span>
+    <div class="cartao"><span class="esqueleto" style="width:95%"></span><span class="esqueleto" style="width:95%"></span></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro ao carregar a lista</span>
+    <div class="msg erro" role="alert"><p>Não foi possível carregar. Tente de novo.</p><button class="btn sec peq">Tentar de novo</button></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

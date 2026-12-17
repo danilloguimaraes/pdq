@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens e componentes · Protótipo PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="indice">
+<div class="proto"><a href="index.html">Índice</a> · <strong>Tokens e componentes</strong></div>
+<main>
+  <h1>Tokens e componentes</h1>
+  <p class="fraco">Referência visual. As telas usam só o que está aqui.</p>
+
+  <h2>Cores</h2>
+  <div class="tabela-moldura"><table>
+    <thead><tr><th scope="col">Amostra</th><th scope="col">Token</th><th scope="col">Valor</th><th scope="col">Uso</th></tr></thead>
+    <tbody>
+      <tr><td><span class="amostra" style="background:#1e293b"></span></td><td class="mono">--cor-texto</td><td class="mono">#1e293b</td><td>Texto principal</td></tr>
+      <tr><td><span class="amostra" style="background:#475569"></span></td><td class="mono">--cor-texto-2</td><td class="mono">#475569</td><td>Texto secundário, cabeçalho de tabela</td></tr>
+      <tr><td><span class="amostra" style="background:#64748b"></span></td><td class="mono">--cor-borda-campo</td><td class="mono">#64748b</td><td>Contorno de campo e controle</td></tr>
+      <tr><td><span class="amostra" style="background:#f1f5f9"></span></td><td class="mono">--cor-fundo</td><td class="mono">#f1f5f9</td><td>Fundo da página</td></tr>
+      <tr><td><span class="amostra" style="background:#ffffff"></span></td><td class="mono">--cor-superficie</td><td class="mono">#ffffff</td><td>Cartões, tabelas, campos</td></tr>
+      <tr><td><span class="amostra" style="background:#cbd5e1"></span></td><td class="mono">--cor-borda</td><td class="mono">#cbd5e1</td><td>Divisórias decorativas</td></tr>
+      <tr><td><span class="amostra" style="background:#1d4ed8"></span></td><td class="mono">--cor-primaria</td><td class="mono">#1d4ed8</td><td>Botão principal, links, foco</td></tr>
+      <tr><td><span class="amostra" style="background:#1e40af"></span></td><td class="mono">--cor-primaria-escura</td><td class="mono">#1e40af</td><td>Hover do botão, mensagem de informação</td></tr>
+      <tr><td><span class="amostra" style="background:#166534"></span></td><td class="mono">--cor-sucesso</td><td class="mono">#166534</td><td>Sucesso, Reconhecido, Paga</td></tr>
+      <tr><td><span class="amostra" style="background:#92400e"></span></td><td class="mono">--cor-aviso</td><td class="mono">#92400e</td><td>Aviso, Dúvida, Pendente</td></tr>
+      <tr><td><span class="amostra" style="background:#b91c1c"></span></td><td class="mono">--cor-erro</td><td class="mono">#b91c1c</td><td>Erro, Vencida, Falta, ação de apagar</td></tr>
+      <tr><td><span class="amostra" style="background:#0f172a"></span></td><td class="mono">--cor-menu</td><td class="mono">#0f172a</td><td>Menu lateral, terminal</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Tipografia</h2>
+  <div class="cartao">
+    <p style="font-size:28px;font-weight:700;margin:0">Título da tela · 28 px, 700</p>
+    <p style="font-size:18px;font-weight:600;margin:0">Título de bloco · 18 px, 600</p>
+    <p style="margin:0">Texto base · 15 px, 400, altura de linha 1,5</p>
+    <p class="pequeno fraco" style="margin:0">Texto auxiliar · 13 px</p>
+    <p class="mono" style="margin:0">Texto como lido (lista, extrato, terminal) · monoespaçada 14 px</p>
+    <p class="valor" style="text-align:left;margin:0">Valores: R$ 1.234,56 · números tabulares, alinhados à direita nas tabelas</p>
+  </div>
+
+  <h2>Botões</h2>
+  <div class="cartao acoes">
+    <button class="btn">Principal</button>
+    <button class="btn sec">Secundário</button>
+    <button class="btn perigo">Excluir</button>
+    <button class="btn perigo-sec">Dispensar</button>
+    <button class="btn link">Link</button>
+    <button class="btn peq">Pequeno</button>
+    <button class="btn" disabled>Desabilitado</button>
+    <button class="btn" disabled><span class="giro" aria-hidden="true"></span> Gravando…</button>
+  </div>
+
+  <h2>Campos</h2>
+  <div class="cartao">
+    <div class="linha-campos">
+      <div class="campo"><label for="c1">Normal</label><input id="c1" value="Carlos Alberto"></div>
+      <div class="campo erro"><label for="c2">Com erro</label><input id="c2" value="" aria-invalid="true" aria-describedby="c2e"><span class="msg-campo" id="c2e">Informe o nome.</span></div>
+      <div class="campo"><label for="c3">Só leitura</label><input id="c3" value="17/12/2026" readonly></div>
+      <div class="campo"><label for="c4">Desabilitado</label><input id="c4" value="R$ 25,00" disabled></div>
+      <div class="campo"><label for="c5">Seleção</label><select id="c5"><option>Avulso</option><option>Mensalista</option></select></div>
+      <div class="campo"><label for="c6">Valor</label><input id="c6" class="valor" value="R$ 25,00"><span class="ajuda">Aceita vírgula ou ponto.</span></div>
+    </div>
+  </div>
+
+  <h2>Mensagens</h2>
+  <div class="msg sucesso" role="status">Pagamento registrado. Cobrança paga.</div>
+  <div class="msg erro" role="alert">Não foi possível gravar. Nada foi salvo. Tente de novo.</div>
+  <div class="msg aviso">Esta nova versão vai substituir a lista atual depois que você confirmar.</div>
+  <div class="msg info">O texto "Alemão" vira apelido de Carlos Alberto.</div>
+
+  <h2>Etiquetas</h2>
+  <div class="cartao acoes">
+    <span class="etq sucesso">Reconhecido</span><span class="etq aviso">Dúvida</span><span class="etq info">Novo</span><span class="etq">Inativo</span>
+    <span class="etq erro">Vencida</span><span class="etq erro">Falta</span><span class="etq sucesso">Presente</span><span class="etq">Reserva</span>
+    <span class="etq sucesso">Vigente</span><span class="etq info">Em uso</span><span class="etq sucesso">Paga</span><span class="etq">Dispensada</span><span class="etq aviso">Aberta</span>
+  </div>
+
+  <h2>Carregando e progresso</h2>
+  <div class="grade-2">
+    <div class="cartao"><span class="esqueleto" style="width:60%"></span><span class="esqueleto" style="width:85%"></span><span class="esqueleto" style="width:40%"></span></div>
+    <div class="progresso" role="status">
+      <div class="topo"><span>Estruturando a lista. Pode levar até 30 segundos.</span><span class="tempo">0:12</span></div>
+      <div class="barra"></div>
+    </div>
+  </div>
+
+  <h2>Vazio</h2>
+  <div class="vazio"><p>Nenhuma cobrança em aberto.</p></div>
+
+  <h2>Item da lista e entrada do extrato</h2>
+  <div class="item reconhecido"><span class="n">2</span><div><div class="linha"><span class="escrito">Alemão</span><span class="etq sucesso">Reconhecido</span></div><span class="nota">O texto "Alemão" vira apelido de Carlos Alberto.</span></div><div class="direita"><span class="etq sucesso">Presente</span></div></div>
+  <div class="item duvida"><span class="n">9</span><div><div class="linha"><span class="escrito">Fabinho</span><span class="etq aviso">Dúvida</span></div></div><div class="direita"><span class="etq sucesso">Presente</span></div></div>
+  <div class="item novo com-erro"><span class="n">10</span><div><div class="linha"><span class="escrito">Caio</span><span class="etq info">Novo</span></div><span class="msg-campo">Escolha o jogador.</span></div><div class="direita"><span class="etq sucesso">Presente</span></div></div>
+  <div class="entrada conciliar"><div class="topo"><span class="lido">15/12/2026 · JOSE PEREIRA · R$ 25,00</span><span class="etq sucesso">Conciliar</span></div></div>
+  <div class="entrada pendente"><div class="topo"><span class="lido">16/12/2026 · MARIA SOUZA · R$ 50,00</span><span class="etq aviso">Pendente</span></div></div>
+  <div class="entrada ignorada"><div class="topo"><span class="lido">14/12/2026 · PIX RECEBIDO · R$ 120,00</span><span class="etq">Ignorada</span></div></div>
+
+  <h2>Terminal</h2>
+  <pre class="terminal"><span class="cmd">$ pdq-migracao conferir historico.xlsx</span>
+<span class="ok">CONFERE</span>   <span class="err">DIVERGE</span>   <span class="av">3 linhas sinalizadas</span>   <span class="dim">relatório em ./conferencia.txt</span></pre>
+</main>
+</body>
+</html>

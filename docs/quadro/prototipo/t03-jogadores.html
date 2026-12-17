@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogadores · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-03 Jogadores</strong> (UC-02, UC-14)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#cadastrado">Jogador cadastrado</a><a href="#vazio">Sem jogadores</a><a href="#sem-resultado">Busca sem resultado</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html" aria-current="page">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho">
+    <div><h1>Jogadores</h1></div>
+    <a class="btn" href="t04-jogador.html#cadastro">Novo jogador</a>
+  </div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso</span>
+    <form class="barra-filtros" role="search">
+      <div class="campo"><label for="b1">Buscar por nome ou apelido</label><input id="b1" type="search" size="32"></div>
+      <div class="campo"><label for="f1">Situação</label><select id="f1"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+    </form>
+    <p class="fraco pequeno" role="status">142 jogadores ativos</p>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Posição padrão</th><th scope="col">Convidado por</th><th scope="col">Apelidos</th><th scope="col">Situação</th></tr></thead>
+      <tbody>
+        <tr><td><a href="t04-jogador.html">Carlos Alberto</a></td><td>Avulso</td><td>Linha</td><td>Naaldi</td><td>Alemão, Carlão</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">Fábio Costa</a></td><td>Avulso</td><td>Linha</td><td>—</td><td>Fabinho</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">José Pereira</a></td><td>Avulso</td><td>Linha</td><td>—</td><td>Zé, Maria Souza</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">Juca</a></td><td>Mensalista</td><td>Goleiro</td><td>—</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">Marcão</a></td><td>Avulso</td><td>Goleiro</td><td>Juca</td><td>Marcão GK</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">Naaldi</a></td><td>Mensalista</td><td>Linha</td><td>—</td><td>Nal, Naldi, Naaldinho <span class="fraco">+2</span></td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">Paulo Henrique</a></td><td>Avulso</td><td>Não informada</td><td>Bruno Lima</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">Rafael Souza</a></td><td>Avulso</td><td>Linha</td><td>—</td><td>Rafa</td><td><span class="etq sucesso">Ativo</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">Lista ordenada por nome. Clicar no nome abre T-04 em modo edição (A1).</p>
+  </section>
+
+  <!-- Cadastrado -->
+  <section class="estado" id="cadastrado">
+    <span class="rotulo-estado">Estado: sucesso após cadastro (CA-06)</span>
+    <div class="msg sucesso" role="status">Jogador cadastrado.</div>
+    <form class="barra-filtros" role="search">
+      <div class="campo"><label for="b2">Buscar por nome ou apelido</label><input id="b2" type="search" size="32"></div>
+      <div class="campo"><label for="f2">Situação</label><select id="f2"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+    </form>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Posição padrão</th><th scope="col">Convidado por</th><th scope="col">Apelidos</th><th scope="col">Situação</th></tr></thead>
+      <tbody>
+        <tr><td><a href="t04-jogador.html">Caio Martins</a></td><td>Avulso</td><td>Linha</td><td>Carlos Alberto</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><a href="t04-jogador.html">Carlos Alberto</a></td><td>Avulso</td><td>Linha</td><td>Naaldi</td><td>Alemão, Carlão</td><td><span class="etq sucesso">Ativo</span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio, sem jogadores</span>
+    <div class="vazio">
+      <p>Nenhum jogador cadastrado. Cadastre o primeiro ou rode a migração do Histórico.</p>
+      <a class="btn" href="t04-jogador.html#cadastro">Novo jogador</a>
+    </div>
+  </section>
+
+  <!-- Sem resultado -->
+  <section class="estado" id="sem-resultado">
+    <span class="rotulo-estado">Estado: vazio, busca sem resultado</span>
+    <form class="barra-filtros" role="search">
+      <div class="campo"><label for="b3">Buscar por nome ou apelido</label><input id="b3" type="search" size="32" value="xx"></div>
+      <div class="campo"><label for="f3">Situação</label><select id="f3"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+    </form>
+    <div class="vazio" role="status"><p>Nenhum jogador encontrado para 'xx'.</p></div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cartao"><span class="esqueleto" style="width:90%"></span><span class="esqueleto" style="width:85%"></span><span class="esqueleto" style="width:88%"></span><span class="esqueleto" style="width:80%"></span></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro</span>
+    <div class="msg erro" role="alert"><p>Não foi possível carregar os jogadores. Tente de novo.</p><button class="btn sec peq">Tentar de novo</button></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

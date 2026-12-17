@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locais · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-05 Locais</strong> (UC-03)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#adicionado">Adicionado</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Nome repetido</a><a href="#renomear">Renomear</a><a href="#excluir">Excluir</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html" aria-current="page">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho"><h1>Locais</h1></div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="n1">Novo local</label><input id="n1" size="30"></div>
+      <a class="btn" href="#adicionado">Adicionar</a>
+    </form>
+    <div class="tabela-moldura" style="max-width:720px"><table>
+      <thead><tr><th scope="col">Local</th><th scope="col" class="valor">Jogos</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <tbody>
+        <tr><td>Bora Bola</td><td class="valor">31</td><td><div class="acoes"><a class="btn link peq" href="#renomear">Renomear</a><button class="btn link peq" disabled aria-describedby="x1">Excluir</button><span class="pequeno fraco" id="x1">Local com jogos não pode ser excluído.</span></div></td></tr>
+        <tr><td>Fair Play</td><td class="valor">45</td><td><div class="acoes"><a class="btn link peq" href="#renomear">Renomear</a><button class="btn link peq" disabled aria-describedby="x2">Excluir</button><span class="pequeno fraco" id="x2">Local com jogos não pode ser excluído.</span></div></td></tr>
+        <tr><td>Society do Parque</td><td class="valor">0</td><td><div class="acoes"><a class="btn link peq" href="#renomear">Renomear</a><a class="btn link peq" href="#excluir">Excluir</a></div></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- Adicionado -->
+  <section class="estado" id="adicionado">
+    <span class="rotulo-estado">Estado: sucesso após adicionar (CA-15)</span>
+    <div class="msg sucesso" role="status">Local adicionado.</div>
+    <p class="fraco pequeno">Outras mensagens: "Local renomeado." · "Local excluído."</p>
+    <div class="tabela-moldura" style="max-width:720px"><table>
+      <thead><tr><th scope="col">Local</th><th scope="col" class="valor">Jogos</th></tr></thead>
+      <tbody><tr><td>Arena Norte</td><td class="valor">0</td></tr><tr><td>Bora Bola</td><td class="valor">31</td></tr><tr><td>Fair Play</td><td class="valor">45</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="n2">Novo local</label><input id="n2" size="30"></div>
+      <button class="btn">Adicionar</button>
+    </form>
+    <div class="vazio"><p>Nenhum local cadastrado. Cadastre o local antes de abrir um jogo.</p></div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cartao" style="max-width:720px"><span class="esqueleto" style="width:70%"></span><span class="esqueleto" style="width:60%"></span></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro (E1, RN-09, CA-13)</span>
+    <form class="barra-filtros">
+      <div class="campo erro"><label for="n3">Novo local</label><input id="n3" size="30" value="bora  bola" aria-invalid="true" aria-describedby="n3e"><span class="msg-campo" id="n3e">Já existe o local Bora Bola.</span></div>
+      <button class="btn">Adicionar</button>
+    </form>
+    <p class="fraco pequeno">Nome vazio: "Informe o nome do local."</p>
+  </section>
+
+  <!-- Renomear -->
+  <section class="estado" id="renomear">
+    <span class="rotulo-estado">Estado: renomear na linha (A1)</span>
+    <div class="tabela-moldura" style="max-width:720px"><table>
+      <thead><tr><th scope="col">Local</th><th scope="col" class="valor">Jogos</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <tbody>
+        <tr><td>Bora Bola</td><td class="valor">31</td><td></td></tr>
+        <tr><td><label class="so-leitor" for="r1">Nome do local</label><input id="r1" value="Fair Play Society" autofocus></td><td class="valor">45</td><td><div class="acoes"><a class="btn peq" href="#adicionado">Salvar</a><a class="btn link peq" href="#sucesso">Cancelar</a></div></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- Excluir -->
+  <section class="estado" id="excluir">
+    <span class="rotulo-estado">Estado: confirmação de exclusão (A2)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dx">
+        <header><h2 id="dx">Excluir local</h2></header>
+        <div class="corpo"><p>Excluir o local Society do Parque?</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#adicionado">Excluir</a></footer>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

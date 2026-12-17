@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revise antes de gravar · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-10 Resumo da lista</strong> (UC-05, UC-06)
+  <span class="estados">Estados:
+    <a href="#resumo">Resumo</a><a href="#gravando">Gravando</a><a href="#erro">Erro</a><a href="#substituicao">Substituição</a><a href="#descartar">Descartar</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t09-lista.html#sair">Início</a>
+  <a href="t09-lista.html#sair" aria-current="page">Jogos</a>
+  <a href="t09-lista.html#sair">Jogadores</a>
+  <a href="t09-lista.html#sair">Presenças</a>
+  <a href="t09-lista.html#sair">Cobranças</a>
+  <a href="t09-lista.html#sair">Mensalidades</a>
+  <a href="t09-lista.html#sair">Extratos</a>
+  <a href="t09-lista.html#sair">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t09-lista.html#sair">Valores</a><a href="t09-lista.html#sair">Locais</a></div>
+  <a class="sair" href="t09-lista.html#sair">Sair</a>
+</nav>
+<main>
+  <!-- ===== Resumo UC-05 ===== -->
+  <section class="estado padrao" id="resumo">
+    <span class="rotulo-estado">Estado: sucesso, resumo (RN-25, CA-27, CA-28, CA-29)</span>
+    <div class="cabecalho"><div><h1>Revise antes de gravar</h1><p class="sub">Lista do jogo · qui, 17/12/2026 · Fair Play</p></div></div>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li class="feita">3 Conferência</li><li aria-current="step">4 Resumo</li></ol>
+
+    <div class="grade-3">
+      <div class="cartao"><span class="fraco">Presentes</span><div class="numero-grande">13</div><p class="pequeno fraco">Goleiro fixo: Juca, Marcão. Linha: Naaldi, Carlos Alberto, Bruno Lima, José Pereira, Rafael Souza, Tiago, Léo Andrade, Fábio Costa, Caio Martins, Paulo Henrique, Diego.</p></div>
+      <div class="cartao"><span class="fraco">Faltas</span><div class="numero-grande">1</div><p class="pequeno fraco">Gustavo</p></div>
+      <div class="cartao"><span class="fraco">Reservas</span><div class="numero-grande">2</div><p class="pequeno fraco">André, Vitor</p></div>
+    </div>
+
+    <section class="cartao">
+      <h2>Jogadores novos (1)</h2>
+      <table><thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Posição</th><th scope="col">Convidado por</th><th scope="col">Como escrito</th></tr></thead>
+        <tbody><tr><td>Caio Martins</td><td>Avulso</td><td>Linha</td><td>Carlos Alberto</td><td class="mono">Caio</td></tr></tbody></table>
+    </section>
+
+    <section class="cartao">
+      <h2>Apelidos novos (2)</h2>
+      <table><thead><tr><th scope="col">Texto</th><th scope="col">Jogador</th><th scope="col">Origem</th></tr></thead>
+        <tbody><tr><td class="mono">Fabinho</td><td>Fábio Costa</td><td>lista</td></tr><tr><td class="mono">PH</td><td>Paulo Henrique</td><td>lista</td></tr></tbody></table>
+    </section>
+
+    <section class="cartao">
+      <h2>Cobranças de avulso a gerar (8)</h2>
+      <table>
+        <thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Valor</th><th scope="col">Vencimento</th></tr></thead>
+        <tbody>
+          <tr><td>Caio Martins <span class="etq info">Novo</span></td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+          <tr><td>Carlos Alberto</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+          <tr><td>Diego <span class="etq">Inativo</span></td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+          <tr><td>Fábio Costa</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+          <tr><td>José Pereira</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+          <tr><td>Léo Andrade</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+          <tr><td>Paulo Henrique</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+          <tr><td>Rafael Souza</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="valor">R$ 200,00</td><td></td></tr></tfoot>
+      </table>
+      <p class="pequeno fraco" style="margin-top:8px">Sem cobrança por jogo: mensalistas, goleiro fixo, falta e reserva. Quando não houver avulso presente na linha: "Nenhuma cobrança de avulso a gerar."</p>
+    </section>
+
+    <div class="acoes">
+      <a class="btn" href="t08-jogo.html#gravada">Confirmar e gravar</a>
+      <a class="btn sec" href="t09-lista.html#conferencia">Voltar à conferência</a>
+      <a class="btn perigo-sec" href="#descartar">Descartar conferência</a>
+    </div>
+  </section>
+
+  <!-- ===== Gravando ===== -->
+  <section class="estado" id="gravando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cabecalho"><div><h1>Revise antes de gravar</h1><p class="sub">Lista do jogo · qui, 17/12/2026 · Fair Play</p></div></div>
+    <p class="fraco">Resumo como no estado anterior.</p>
+    <div class="acoes" role="status">
+      <button class="btn" disabled><span class="giro" aria-hidden="true"></span> Gravando…</button>
+      <button class="btn sec" disabled>Voltar à conferência</button>
+      <button class="btn perigo-sec" disabled>Descartar conferência</button>
+    </div>
+  </section>
+
+  <!-- ===== Erro ===== -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro na gravação (E7, RNF-08, CA-35)</span>
+    <div class="msg erro" role="alert">Não foi possível gravar. Nada foi salvo. Tente de novo.</div>
+    <div class="cabecalho"><div><h1>Revise antes de gravar</h1><p class="sub">Lista do jogo · qui, 17/12/2026 · Fair Play</p></div></div>
+    <p class="fraco">Resumo e conferência continuam intactos.</p>
+    <div class="acoes">
+      <a class="btn" href="t08-jogo.html#gravada">Confirmar e gravar</a>
+      <a class="btn sec" href="t09-lista.html#conferencia">Voltar à conferência</a>
+      <a class="btn perigo-sec" href="#descartar">Descartar conferência</a>
+    </div>
+  </section>
+
+  <!-- ===== Substituição UC-06 ===== -->
+  <section class="estado" id="substituicao">
+    <span class="rotulo-estado">Estado: sucesso, resumo em substituição (RN-29, RN-30, CA-39 a CA-43)</span>
+    <div class="msg aviso faixa-fixa" role="note">Esta nova versão vai substituir a lista atual depois que você confirmar. Pagamentos já registrados não se perdem.</div>
+    <div class="cabecalho"><div><h1>Revise antes de gravar</h1><p class="sub">Nova versão da lista · qui, 10/12/2026 · Fair Play</p></div></div>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li class="feita">3 Conferência</li><li aria-current="step">4 Resumo</li></ol>
+
+    <div class="grade-3">
+      <section class="cartao"><h2>Entram (1)</h2><ul class="lista-simples"><li><span>Vitor</span><span class="fraco">Linha · Presente</span></li></ul></section>
+      <section class="cartao"><h2>Saem (2)</h2><ul class="lista-simples"><li><span>Rafael Souza</span><span class="fraco">era Linha · Presente</span></li><li><span>Thiago Reis</span><span class="fraco">era Linha · Presente</span></li></ul></section>
+      <section class="cartao"><h2>Mudam de situação (1)</h2><ul class="lista-simples"><li><span>Gustavo</span><span>Presente → <span class="etq erro">Falta</span></span></li></ul></section>
+    </div>
+
+    <section class="cartao">
+      <h2>Cobranças a criar (1)</h2>
+      <table><thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Valor</th><th scope="col">Vencimento</th></tr></thead>
+        <tbody><tr><td>Vitor</td><td class="valor">R$ 25,00</td><td>10/12/2026</td></tr></tbody></table>
+    </section>
+    <section class="cartao">
+      <h2>Cobranças a dispensar (1)</h2>
+      <table><thead><tr><th scope="col">Jogador</th><th scope="col">Cobrança</th><th scope="col" class="valor">Valor</th><th scope="col">Motivo</th></tr></thead>
+        <tbody><tr><td>Rafael Souza</td><td>Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td>lista substituída em 17/12/2026</td></tr></tbody></table>
+    </section>
+    <section class="cartao">
+      <h2>Pendências a criar (2)</h2>
+      <table><thead><tr><th scope="col">Jogador</th><th scope="col">Cobrança</th><th scope="col" class="valor">Valor</th><th scope="col" class="valor">Já pago</th><th scope="col">Por quê</th></tr></thead>
+        <tbody>
+          <tr><td>Gustavo</td><td>Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 10,00</td><td>virou falta</td></tr>
+          <tr><td>Thiago Reis</td><td>Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 25,00</td><td>saiu da lista</td></tr>
+        </tbody></table>
+      <p class="pequeno fraco" style="margin-top:8px">As cobranças e os pagamentos não mudam. Você decide o que fazer em Pendências.</p>
+    </section>
+    <p class="pequeno fraco">Cobranças de quem continua presente na linha ficam como estão, mesmo que o valor configurado tenha mudado (RN-29 a, CA-43).</p>
+
+    <div class="acoes">
+      <a class="btn" href="t08-jogo.html#substituida">Substituir a lista</a>
+      <a class="btn sec" href="t09-lista.html#conferencia">Voltar à conferência</a>
+      <a class="btn perigo-sec" href="#descartar">Descartar conferência</a>
+    </div>
+  </section>
+
+  <!-- ===== Descartar ===== -->
+  <section class="estado" id="descartar">
+    <span class="rotulo-estado">Estado: confirmação de descarte (UC-05 A6, UC-06 A1, CA-31, CA-44)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dd">
+        <header><h2 id="dd">Descartar conferência</h2></header>
+        <div class="corpo"><p>Descartar a conferência? Nada será gravado.</p></div>
+        <footer><a class="btn sec" href="#resumo">Continuar</a><a class="btn perigo" href="t08-jogo.html#aberto">Descartar</a></footer>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

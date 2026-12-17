@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jogador · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-04 Jogador</strong> (UC-02, UC-11, UC-14)
+  <span class="estados">Estados:
+    <a href="#edicao">Edição</a><a href="#cadastro">Cadastro (vazio)</a><a href="#salvando">Salvando</a><a href="#erro-campos">Erro de campos</a><a href="#nome-repetido">Nome repetido</a><a href="#apelido-outro">Apelido de outro</a><a href="#tipo-mudou">Tipo alterado</a><a href="#salvo">Salvo</a><a href="#excluir">Excluir</a><a href="#excluir-bloqueado">Excluir bloqueado</a><a href="#falha">Falha</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html" aria-current="page">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <p class="pequeno"><a href="t03-jogadores.html">Jogadores</a> ›</p>
+
+  <!-- Edição (sucesso) -->
+  <section class="estado padrao" id="edicao">
+    <span class="rotulo-estado">Estado: sucesso, modo edição (A1)</span>
+    <div class="cabecalho">
+      <div><h1>Carlos Alberto</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p></div>
+      <div class="acoes">
+        <a class="btn sec" href="t20-presencas.html">Presenças e faltas</a>
+        <a class="btn sec" href="t15-cobrancas-jogador.html">Cobranças</a>
+      </div>
+    </div>
+    <div class="grade-2">
+      <form class="cartao">
+        <h2>Dados</h2>
+        <div class="campo"><label for="n1">Nome</label><input id="n1" value="Carlos Alberto"></div>
+        <fieldset><legend>Tipo</legend>
+          <label class="opcao"><input type="radio" name="t1" checked> Avulso</label>
+          <label class="opcao"><input type="radio" name="t1"> Mensalista</label>
+        </fieldset>
+        <div class="campo"><label for="p1">Posição padrão</label><select id="p1"><option>Não informada</option><option selected>Linha</option><option>Goleiro</option></select><span class="ajuda">Só sugestão. Quem decide a cobrança é a seção da lista.</span></div>
+        <div class="campo"><label for="c1">Convidado por</label><input id="c1" type="search" value="Naaldi"><span class="ajuda">Opcional. Busque entre os jogadores.</span></div>
+        <div class="acoes"><button class="btn" type="submit">Salvar</button><a class="btn link" href="t03-jogadores.html">Cancelar</a></div>
+      </form>
+      <section class="cartao">
+        <h2>Apelidos</h2>
+        <table>
+          <thead><tr><th scope="col">Apelido</th><th scope="col">Origem</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+          <tbody>
+            <tr><td>Alemão</td><td>lista</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
+            <tr><td>Carlão</td><td>migração</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
+          </tbody>
+        </table>
+        <div class="linha-campos" style="margin-top:12px;align-items:flex-end">
+          <div class="campo" style="margin-bottom:0"><label for="a1">Novo apelido</label><input id="a1"></div>
+          <button class="btn sec">Adicionar</button>
+        </div>
+      </section>
+    </div>
+    <section class="cartao">
+      <h2>Situação</h2>
+      <p>Jogador ativo. Inativo não recebe mensalidade, mas continua sendo reconhecido nas listas e nos extratos.</p>
+      <div class="acoes"><button class="btn sec">Inativar</button><a class="btn perigo-sec" href="#excluir">Excluir jogador</a></div>
+    </section>
+  </section>
+
+  <!-- Cadastro (vazio) -->
+  <section class="estado" id="cadastro">
+    <span class="rotulo-estado">Estado: vazio, modo cadastro (RN-05)</span>
+    <div class="cabecalho"><h1>Novo jogador</h1></div>
+    <div class="grade-2">
+      <form class="cartao">
+        <h2>Dados</h2>
+        <div class="campo"><label for="n2">Nome</label><input id="n2" autofocus></div>
+        <fieldset><legend>Tipo</legend>
+          <label class="opcao"><input type="radio" name="t2" checked> Avulso</label>
+          <label class="opcao"><input type="radio" name="t2"> Mensalista</label>
+        </fieldset>
+        <div class="campo"><label for="p2">Posição padrão</label><select id="p2"><option selected>Não informada</option><option>Linha</option><option>Goleiro</option></select></div>
+        <div class="campo"><label for="c2">Convidado por</label><input id="c2" type="search" placeholder="Buscar jogador"><span class="ajuda">Opcional.</span></div>
+        <div class="acoes"><a class="btn" href="t03-jogadores.html#cadastrado">Salvar</a><a class="btn link" href="t03-jogadores.html">Cancelar</a></div>
+      </form>
+      <section class="cartao">
+        <h2>Apelidos</h2>
+        <p class="fraco">Nenhum apelido.</p>
+        <div class="linha-campos" style="align-items:flex-end">
+          <div class="campo" style="margin-bottom:0"><label for="a2">Novo apelido</label><input id="a2"></div>
+          <button class="btn sec">Adicionar</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Salvando -->
+  <section class="estado" id="salvando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <form class="cartao" style="max-width:560px">
+      <div class="campo"><label for="n3">Nome</label><input id="n3" value="Carlos Alberto" readonly></div>
+      <button class="btn" disabled><span class="giro" aria-hidden="true"></span> Salvando…</button>
+    </form>
+  </section>
+
+  <!-- Erro de campos -->
+  <section class="estado" id="erro-campos">
+    <span class="rotulo-estado">Estado: erro de campos (CA-07, CA-08, CA-11)</span>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <div class="grade-2">
+      <form class="cartao">
+        <h2>Dados</h2>
+        <div class="campo erro"><label for="n4">Nome</label><input id="n4" value="" aria-invalid="true" aria-describedby="n4e"><span class="msg-campo" id="n4e">Informe o nome.</span></div>
+        <fieldset><legend>Tipo</legend>
+          <label class="opcao"><input type="radio" name="t4" checked> Avulso</label>
+          <label class="opcao"><input type="radio" name="t4"> Mensalista</label>
+        </fieldset>
+        <div class="campo erro"><label for="c4">Convidado por</label><input id="c4" value="Carlos Alberto" aria-invalid="true" aria-describedby="c4e"><span class="msg-campo" id="c4e">O jogador não pode ser convidante de si mesmo.</span></div>
+        <div class="acoes"><button class="btn">Salvar</button></div>
+      </form>
+      <section class="cartao">
+        <h2>Apelidos</h2>
+        <table><tbody>
+          <tr><td>Alemão</td><td>lista</td></tr>
+          <tr><td>Carlão</td><td>migração</td></tr>
+        </tbody></table>
+        <div class="campo erro" style="margin-top:12px"><label for="a4">Novo apelido</label><input id="a4" value="alemao" aria-invalid="true" aria-describedby="a4e"><span class="msg-campo" id="a4e">Esse apelido já existe para este jogador.</span></div>
+        <button class="btn sec">Adicionar</button>
+      </section>
+    </div>
+    <p class="nota-proto">Nada é gravado enquanto houver campo marcado. A comparação do apelido ignora maiúsculas, acentos e espaços (RN-09).</p>
+  </section>
+
+  <!-- Nome repetido -->
+  <section class="estado" id="nome-repetido">
+    <span class="rotulo-estado">Estado: aviso que não bloqueia, nome repetido (A5, RN-04)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dn">
+        <header><h2 id="dn">Nome repetido</h2></header>
+        <div class="corpo"><p>Já existe um jogador chamado Naaldi. Cadastrar mesmo assim?</p></div>
+        <footer><button class="btn sec">Voltar</button><a class="btn" href="t03-jogadores.html#cadastrado">Cadastrar</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apelido de outro -->
+  <section class="estado" id="apelido-outro">
+    <span class="rotulo-estado">Estado: aviso que não bloqueia, apelido de outro jogador (RN-08, CA-09)</span>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <section class="cartao" style="max-width:640px">
+      <h2>Apelidos</h2>
+      <table><tbody>
+        <tr><td>Alemão</td><td>lista</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
+        <tr><td>Carlão</td><td>migração</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
+        <tr><td>Zé</td><td>cadastro</td><td class="valor"><button class="btn link peq">Remover</button></td></tr>
+      </tbody></table>
+      <div class="msg aviso" role="status" style="margin-top:12px">"Zé" também é nome ou apelido de José Pereira. Na conferência da lista, esse texto vai aparecer como dúvida.</div>
+      <div class="acoes"><button class="btn">Salvar</button></div>
+    </section>
+  </section>
+
+  <!-- Tipo mudou -->
+  <section class="estado" id="tipo-mudou">
+    <span class="rotulo-estado">Estado: tipo alterado antes de salvar (RN-05, CA-12)</span>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <form class="cartao" style="max-width:560px">
+      <fieldset><legend>Tipo</legend>
+        <label class="opcao"><input type="radio" name="t6"> Avulso</label>
+        <label class="opcao"><input type="radio" name="t6" checked> Mensalista</label>
+      </fieldset>
+      <div class="msg info" role="status">A mudança vale para as cobranças geradas daqui em diante. As já geradas não mudam.</div>
+      <div class="acoes"><a class="btn" href="#salvo">Salvar</a></div>
+    </form>
+  </section>
+
+  <!-- Salvo -->
+  <section class="estado" id="salvo">
+    <span class="rotulo-estado">Estado: sucesso</span>
+    <div class="msg sucesso" role="status">Alterações salvas.</div>
+    <p class="fraco">Outras mensagens de sucesso desta tela: "Jogador inativado." · "Jogador reativado."</p>
+    <div class="cabecalho"><div><h1>Carlos Alberto</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Mensalista · Linha</p></div></div>
+  </section>
+
+  <!-- Excluir -->
+  <section class="estado" id="excluir">
+    <span class="rotulo-estado">Estado: confirmação de exclusão (A4)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="de">
+        <header><h2 id="de">Excluir jogador</h2></header>
+        <div class="corpo"><p>Excluir Caio Martins? Esta ação não pode ser desfeita.</p></div>
+        <footer><button class="btn sec">Cancelar</button><a class="btn perigo" href="t03-jogadores.html">Excluir</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excluir bloqueado -->
+  <section class="estado" id="excluir-bloqueado">
+    <span class="rotulo-estado">Estado: exclusão bloqueada (E4, RN-10, CA-10)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="db">
+        <header><h2 id="db">Não é possível excluir</h2></header>
+        <div class="corpo"><p>Carlos Alberto tem presenças, cobranças ou convidados ligados e não pode ser excluído. Você pode inativá-lo.</p></div>
+        <footer><button class="btn sec">Cancelar</button><a class="btn" href="#salvo">Inativar</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Falha -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro do servidor</span>
+    <div class="msg erro" role="alert">Não foi possível salvar. Tente de novo.</div>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <form class="cartao" style="max-width:560px">
+      <div class="campo"><label for="n9">Nome</label><input id="n9" value="Carlos Alberto"></div>
+      <button class="btn">Salvar</button>
+    </form>
+  </section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobranças do jogador · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-15 Cobranças do jogador</strong> (UC-11, UC-09, UC-12)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#excluir">Excluir pagamento</a><a href="#excluido">Pagamento excluído</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html" aria-current="page">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <p class="pequeno"><a href="t13-cobrancas.html">Cobranças</a> › <a href="t04-jogador.html">Tiago</a> ›</p>
+  <div class="cabecalho"><div><h1>Cobranças de Tiago</h1><p class="sub">Mensalista · <span class="etq sucesso">Ativo</span></p></div></div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso (RN-43, RN-44, CA-62, CA-63, CA-86)</span>
+    <form class="barra-filtros"><div class="campo"><label for="fs">Situação</label><select id="fs"><option>Todas</option><option>Aberta</option><option>Paga</option><option>Dispensada</option></select></div></form>
+
+    <section class="cartao">
+      <h2><span>Mensalidade · 12/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
+        <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 80,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 80,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
+      <p class="fraco pequeno">Nenhum pagamento.</p>
+    </section>
+
+    <section class="cartao">
+      <h2><span>Mensalidade · 11/2026 <span class="etq sucesso">Paga</span></span></h2>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 70,00</dd><dt>Saldo</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
+      <table>
+        <caption class="so-leitor">Pagamentos da mensalidade 11/2026</caption>
+        <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+        <tbody>
+          <tr><td>08/11/2026</td><td class="valor">R$ 40,00</td><td>Dinheiro</td><td>—</td><td>em mãos na quadra</td><td class="valor"><a class="btn link peq" href="#excluir">Excluir</a></td></tr>
+          <tr><td>12/11/2026</td><td class="valor">R$ 30,00</td><td>Extrato</td><td>12/11/2026 · TIAGO R SILVA</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cartao">
+      <h2><span>Mensalidade · 10/2026 <span class="etq">Dispensada</span></span></h2>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/10/2026</dd><dt>Dispensada em</dt><dd>05/10/2026</dd><dt>Motivo</dt><dd>machucado, combinado com o grupo</dd></dl>
+    </section>
+
+    <p class="nota-proto">Cobrança de avulso mostra a referência com link para o jogo, por exemplo <a href="t08-jogo.html#conferido">Avulso · 10/12/2026 · Fair Play</a>. Pagamento do extrato não tem Excluir (RN-44). Cobrança paga ou dispensada não tem Pagar nem Dispensar.</p>
+  </section>
+
+  <!-- Excluir -->
+  <section class="estado" id="excluir">
+    <span class="rotulo-estado">Estado: confirmação de exclusão de pagamento (UC-09 A2)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dx">
+        <header><h2 id="dx">Excluir pagamento</h2></header>
+        <div class="corpo"><p>Excluir o pagamento de R$ 40,00 de 08/11/2026? A cobrança volta a ficar em aberto.</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#excluido">Excluir</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Excluído -->
+  <section class="estado" id="excluido">
+    <span class="rotulo-estado">Estado: sucesso após excluir</span>
+    <div class="msg sucesso" role="status">Pagamento excluído. A cobrança voltou a ficar em aberto.</div>
+    <section class="cartao">
+      <h2><span>Mensalidade · 11/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
+        <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 30,00</dd><dt>Saldo</dt><dd class="num">R$ 40,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th></tr></thead>
+        <tbody><tr><td>12/11/2026</td><td class="valor">R$ 30,00</td><td>Extrato</td><td>12/11/2026 · TIAGO R SILVA</td><td></td></tr></tbody>
+      </table>
+    </section>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio</span>
+    <div class="vazio"><p>Este jogador não tem cobranças.</p></div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cartao"><span class="esqueleto" style="width:40%"></span><span class="esqueleto" style="width:70%"></span></div>
+    <div class="cartao"><span class="esqueleto" style="width:40%"></span><span class="esqueleto" style="width:70%"></span></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro</span>
+    <div class="msg erro" role="alert"><p>Não foi possível carregar. Tente de novo.</p><button class="btn sec peq">Tentar de novo</button></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

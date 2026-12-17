@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolver pendência · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>D-03 Resolver pendência</strong> (UC-13) · abre sobre <a href="t19-pendencias.html">T-19</a>
+  <span class="estados">Estados:
+    <a href="#vazio">Nada escolhido</a><a href="#manter">Manter</a><a href="#dispensar">Dispensar</a><a href="#sem-motivo">Dispensar sem motivo</a><a href="#mover">Mover pagamentos</a><a href="#parte-acima">Parte acima do saldo</a><a href="#aplicando">Aplicando</a><a href="#falha">Falha</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html" aria-current="page">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <!-- Nada escolhido -->
+  <section class="estado padrao" id="vazio">
+    <span class="rotulo-estado">Estado: vazio, nenhuma opção escolhida</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h1">
+        <header><h2 id="h1">Resolver pendência</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogo</dt><dd>10/12/2026 · Fair Play</dd><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · R$ 25,00 · pago R$ 10,00 · saldo R$ 15,00 · Aberta</dd><dt>Pagamentos</dt><dd>10/12/2026 · R$ 10,00 · dinheiro</dd><dt>Motivo</dt><dd>virou falta na lista substituída em 17/12/2026</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <label class="opcao-bloco opcao"><input type="radio" name="o1"> Manter como está</label>
+            <label class="opcao-bloco opcao"><input type="radio" name="o1"> Dispensar a cobrança</label>
+            <label class="opcao-bloco opcao"><input type="radio" name="o1"> Mover os pagamentos para outra cobrança</label>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html">Cancelar</a><button class="btn" disabled>Aplicar</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Manter -->
+  <section class="estado" id="manter">
+    <span class="rotulo-estado">Estado: Manter escolhido (CA-94)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h2">
+        <header><h2 id="h2">Resolver pendência</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · R$ 25,00 · saldo R$ 15,00</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o2" checked> Manter como está</label><p class="pequeno fraco" style="margin:0">A cobrança e os pagamentos não mudam. A pendência é fechada.</p></div>
+            <label class="opcao-bloco opcao"><input type="radio" name="o2"> Dispensar a cobrança</label>
+            <label class="opcao-bloco opcao"><input type="radio" name="o2"> Mover os pagamentos para outra cobrança</label>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html">Cancelar</a><a class="btn" href="t19-pendencias.html#resolvida">Aplicar</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dispensar -->
+  <section class="estado" id="dispensar">
+    <span class="rotulo-estado">Estado: Dispensar escolhido (CA-91)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h3">
+        <header><h2 id="h3">Resolver pendência</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · R$ 25,00 · saldo R$ 15,00</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <label class="opcao-bloco opcao"><input type="radio" name="o3"> Manter como está</label>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o3" checked> Dispensar a cobrança</label>
+              <div class="campo"><label for="m3">Motivo</label><input id="m3" value="combinado: R$ 10,00 ficam pela falta"></div>
+              <p class="pequeno fraco" style="margin:0">O pagamento de R$ 10,00 continua ligado à cobrança dispensada. A dispensa não pode ser desfeita.</p></div>
+            <label class="opcao-bloco opcao"><input type="radio" name="o3"> Mover os pagamentos para outra cobrança</label>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html">Cancelar</a><a class="btn" href="t19-pendencias.html#resolvida">Aplicar</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Sem motivo -->
+  <section class="estado" id="sem-motivo">
+    <span class="rotulo-estado">Estado: erro, dispensar sem motivo (E2)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h4">
+        <header><h2 id="h4">Resolver pendência</h2></header>
+        <div class="corpo">
+          <fieldset><legend>O que fazer</legend>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o4" checked> Dispensar a cobrança</label>
+              <div class="campo erro"><label for="m4">Motivo</label><input id="m4" aria-invalid="true" aria-describedby="m4e"><span class="msg-campo" id="m4e">Informe o motivo.</span></div></div>
+          </fieldset>
+        </div>
+        <footer><button class="btn sec">Cancelar</button><button class="btn">Aplicar</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Mover -->
+  <section class="estado" id="mover">
+    <span class="rotulo-estado">Estado: Mover pagamentos (RN-60, CA-92; premissa: pode mover parte, P-09)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h5">
+        <header><h2 id="h5">Resolver pendência</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogo</dt><dd>10/12/2026 · Fair Play</dd><dt>Jogador</dt><dd>Thiago Reis</dd><dt>Cobrança</dt><dd>Avulso · R$ 25,00 · pago R$ 25,00 · Paga</dd><dt>Pagamentos</dt><dd>11/12/2026 · R$ 25,00 · extrato (11/12/2026 · THIAGO REIS)</dd></dl>
+          <fieldset><legend>O que fazer</legend>
+            <label class="opcao-bloco opcao"><input type="radio" name="o5"> Manter como está</label>
+            <label class="opcao-bloco opcao"><input type="radio" name="o5"> Dispensar a cobrança</label>
+            <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" name="o5" checked> Mover os pagamentos para outra cobrança</label>
+              <p class="pequeno fraco">Cobranças abertas de Thiago Reis: nenhuma. De outros jogadores:</p>
+              <table class="partes">
+                <thead><tr><th scope="col">Destino</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
+                <tbody><tr><td>Vitor · Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pm1">Parte</label><input id="pm1" value="25,00"></td><td><button class="btn link peq" type="button">Remover</button></td></tr></tbody>
+              </table>
+              <div class="linha-campos" style="align-items:flex-end">
+                <div class="campo" style="margin-bottom:0"><label for="ad5">Adicionar cobrança de destino</label><input id="ad5" type="search" placeholder="Buscar jogador ou cobrança"></div>
+              </div>
+              <p class="pequeno" style="margin-top:8px">Total pago: R$ 25,00 · Distribuído: R$ 25,00</p>
+              <div class="campo"><label for="m5">Motivo da dispensa da cobrança de origem</label><input id="m5" value="pagamentos movidos em 17/12/2026"></div>
+              <p class="pequeno fraco" style="margin:0">O pagamento movido mantém data, forma e entrada do extrato. O que não for movido fica na cobrança de origem, que passa a dispensada.</p>
+            </div>
+          </fieldset>
+        </div>
+        <footer><a class="btn sec" href="t19-pendencias.html">Cancelar</a><a class="btn" href="t19-pendencias.html#resolvida">Aplicar</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Parte acima -->
+  <section class="estado" id="parte-acima">
+    <span class="rotulo-estado">Estado: erro, parte acima do saldo (E1, CA-93)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h6">
+        <header><h2 id="h6">Resolver pendência</h2></header>
+        <div class="corpo">
+          <div class="opcao-bloco marcada"><label class="opcao"><input type="radio" checked> Mover os pagamentos para outra cobrança</label>
+            <table class="partes">
+              <thead><tr><th scope="col">Destino</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th></tr></thead>
+              <tbody>
+                <tr><td>Gustavo · Avulso · 10/12/2026</td><td class="valor">R$ 15,00</td><td class="valor"><label class="so-leitor" for="pm2">Parte</label><input id="pm2" value="25,00" aria-invalid="true" aria-describedby="pm2e"></td></tr>
+                <tr><td colspan="3"><span class="msg-campo" id="pm2e">A parte passa do saldo da cobrança (R$ 15,00).</span></td></tr>
+              </tbody>
+            </table>
+            <p class="pequeno fraco">Destino pago ou dispensado: "Esta cobrança não está mais em aberto."</p>
+          </div>
+        </div>
+        <footer><button class="btn sec">Cancelar</button><button class="btn">Aplicar</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Aplicando -->
+  <section class="estado" id="aplicando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h7">
+        <header><h2 id="h7">Resolver pendência</h2></header>
+        <div class="corpo"><p class="fraco">Escolha feita: Mover os pagamentos para outra cobrança.</p></div>
+        <footer><button class="btn sec" disabled>Cancelar</button><button class="btn" disabled><span class="giro" aria-hidden="true"></span> Aplicando…</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Falha -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro na gravação (E3, RN-61)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo largo" role="dialog" aria-modal="true" aria-labelledby="h8">
+        <header><h2 id="h8">Resolver pendência</h2></header>
+        <div class="corpo"><div class="msg erro" role="alert">Não foi possível aplicar. Nada mudou.</div><p class="fraco">O diálogo continua aberto com as escolhas feitas.</p></div>
+        <footer><button class="btn sec">Cancelar</button><button class="btn">Aplicar</button></footer>
+      </form>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

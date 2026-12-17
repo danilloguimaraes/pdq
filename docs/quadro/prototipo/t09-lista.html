@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista do jogo · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-09 Lista do jogo</strong> (UC-05, UC-06)
+  <span class="estados">Estados:
+    <a href="#colar">Colar (vazio)</a><a href="#texto-vazio">Texto vazio</a><a href="#estruturando">Estruturando</a><a href="#falha">Falha da leitura</a><a href="#nenhum-nome">Nenhum nome</a><a href="#conferencia">Conferência</a><a href="#acoes-item">Ações do item</a><a href="#barrada">Revisão barrada</a><a href="#sem-avulso">Sem valor de avulso</a><a href="#estruturar-de-novo">Estruturar de novo</a><a href="#substituicao">Substituição</a><a href="#descartar">Descartar</a><a href="#sair">Sair sem gravar</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="#sair">Início</a>
+  <a href="#sair" aria-current="page">Jogos</a>
+  <a href="#sair">Jogadores</a>
+  <a href="#sair">Presenças</a>
+  <a href="#sair">Cobranças</a>
+  <a href="#sair">Mensalidades</a>
+  <a href="#sair">Extratos</a>
+  <a href="#sair">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="#sair">Valores</a><a href="#sair">Locais</a></div>
+  <a class="sair" href="#sair">Sair</a>
+</nav>
+<main>
+  <p class="pequeno"><a href="#sair">Jogos</a> › <a href="#sair">qui, 17/12/2026</a> ›</p>
+  <div class="cabecalho">
+    <div><h1>Lista do jogo · qui, 17/12/2026 · Fair Play</h1><p class="sub">A data que vale é a do jogo. A data do cabeçalho da lista não é usada (RN-18).</p></div>
+  </div>
+
+  <!-- ===== Colar (vazio) ===== -->
+  <section class="estado padrao" id="colar">
+    <span class="rotulo-estado">Estado: vazio, etapa Colar</span>
+    <ol class="etapas" aria-label="Etapas"><li aria-current="step">1 Colar</li><li>2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
+    <form class="cartao">
+      <div class="campo">
+        <label for="tx1">Texto da lista</label>
+        <textarea id="tx1" placeholder="Cole aqui a lista final do WhatsApp, do jeito que está." aria-describedby="tx1a"></textarea>
+        <span class="ajuda" id="tx1a">Cole aqui a lista final do WhatsApp, do jeito que está. A data do cabeçalho não é usada; vale a data do jogo.</span>
+      </div>
+      <div class="acoes"><a class="btn" href="#estruturando">Estruturar</a><a class="btn link" href="t08-jogo.html#aberto">Voltar ao jogo</a></div>
+    </form>
+  </section>
+
+  <!-- ===== Texto vazio ===== -->
+  <section class="estado" id="texto-vazio">
+    <span class="rotulo-estado">Estado: erro, texto vazio (E1)</span>
+    <ol class="etapas" aria-label="Etapas"><li aria-current="step">1 Colar</li><li>2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
+    <form class="cartao">
+      <div class="campo erro">
+        <label for="tx2">Texto da lista</label>
+        <textarea id="tx2" aria-invalid="true" aria-describedby="tx2e"></textarea>
+        <span class="msg-campo" id="tx2e" role="alert">Cole o texto da lista antes de estruturar.</span>
+      </div>
+      <div class="acoes"><button class="btn">Estruturar</button></div>
+    </form>
+  </section>
+
+  <!-- ===== Estruturando ===== -->
+  <section class="estado" id="estruturando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, etapa Estruturando (RNF-11)</span>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li aria-current="step">2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
+    <div class="colunas">
+      <div class="fixa">
+        <label class="rotulo" for="tx3">Texto da lista</label>
+        <textarea id="tx3" readonly>PELADA DE QUINTA 16/12
+Fair Play 20h
+
+GOLEIROS
+1- Juca
+2- Marcão
+
+LINHA
+1- Naaldi
+2- Alemão
+3- Bruno
+…</textarea>
+      </div>
+      <div class="progresso" role="status" aria-live="polite">
+        <div class="topo"><span>Estruturando a lista. Pode levar até 30 segundos.</span><span class="tempo" aria-label="tempo decorrido">0:12</span></div>
+        <div class="barra"></div>
+        <p style="margin-top:16px"><a class="btn sec" href="#colar">Cancelar</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Falha ===== -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro, falha da leitura automática (E2, RNF-07, CA-30)</span>
+    <ol class="etapas" aria-label="Etapas"><li aria-current="step">1 Colar</li><li>2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
+    <div class="msg erro" role="alert"><p>Não foi possível estruturar a lista agora. Nada foi gravado e o texto continua aqui. Tente de novo.</p></div>
+    <form class="cartao">
+      <div class="campo"><label for="tx4">Texto da lista</label><textarea id="tx4">PELADA DE QUINTA 16/12
+Fair Play 20h
+
+GOLEIROS
+1- Juca
+…</textarea></div>
+      <div class="acoes"><a class="btn" href="#estruturando">Tentar de novo</a></div>
+    </form>
+  </section>
+
+  <!-- ===== Nenhum nome ===== -->
+  <section class="estado" id="nenhum-nome">
+    <span class="rotulo-estado">Estado: erro, nenhum nome encontrado (E3)</span>
+    <ol class="etapas" aria-label="Etapas"><li aria-current="step">1 Colar</li><li>2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
+    <div class="msg erro" role="alert">Nenhum nome de jogador encontrado no texto. Confira se colou a lista inteira.</div>
+    <form class="cartao">
+      <div class="campo"><label for="tx5">Texto da lista</label><textarea id="tx5">PELADA DE QUINTA 16/12
+Fair Play 20h</textarea></div>
+      <div class="acoes"><a class="btn" href="#estruturando">Estruturar</a></div>
+    </form>
+  </section>
+
+  <!-- ===== Conferência ===== -->
+  <section class="estado" id="conferencia">
+    <span class="rotulo-estado">Estado: sucesso, etapa Conferência (RN-20 a RN-24, CA-23 a CA-26, CA-36, CA-37)</span>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li aria-current="step">3 Conferência</li><li>4 Resumo</li></ol>
+    <div class="colunas">
+      <!-- Esquerda: texto -->
+      <div class="fixa">
+        <label class="rotulo" for="tx6">Texto colado</label>
+        <textarea id="tx6" readonly style="min-height:520px">PELADA DE QUINTA 16/12
+Fair Play 20h
+
+GOLEIROS
+1- Juca
+2- Marcão
+
+LINHA
+1- Naaldi
+2- Alemão
+3- Bruno
+4- Zé
+5- Rafa
+6- Tiago
+7- Léo (convidado do Naaldi)
+8- Gustavo zagueiro
+9- Fabinho
+10- Caio amigo do Carlos
+11- PH
+12- Diego
+
+RESERVA
+- André
+- Vitor</textarea>
+        <p style="margin-top:8px"><a class="btn sec peq" href="#estruturar-de-novo">Editar texto</a></p>
+      </div>
+
+      <!-- Direita: itens -->
+      <div>
+        <div class="contador-barra" role="status" aria-live="polite">
+          <span class="etq sucesso">13 reconhecidos</span><span class="etq aviso">2 em dúvida</span><span class="etq info">1 novo</span><strong>2 sem resolver</strong>
+        </div>
+
+        <section class="secao-lista" aria-labelledby="sg">
+          <h3 id="sg">Goleiro fixo <span class="fraco pequeno">2 itens</span></h3>
+          <div class="item reconhecido">
+            <span class="n">1</span>
+            <div><div class="linha"><span class="escrito">Juca</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="j1">Jogador</label><select id="j1"><option selected>Juca</option><option>Outro jogador…</option></select><span class="fraco">Mensalista</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">2</span>
+            <div><div class="linha"><span class="escrito">Marcão</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="j2">Jogador</label><select id="j2"><option selected>Marcão</option><option>Outro jogador…</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <button class="btn link peq">Adicionar item</button>
+        </section>
+
+        <section class="secao-lista" aria-labelledby="sl">
+          <h3 id="sl">Linha <span class="fraco pequeno">12 itens</span></h3>
+          <div class="item reconhecido">
+            <span class="n">1</span>
+            <div><div class="linha"><span class="escrito">Naaldi</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l1">Jogador</label><select id="l1"><option selected>Naaldi</option><option>Outro jogador…</option></select><span class="fraco">Mensalista</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">2</span>
+            <div><div class="linha"><span class="escrito">Alemão</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l2">Jogador</label><select id="l2"><option selected>Carlos Alberto</option><option>Outro jogador…</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">3</span>
+            <div><div class="linha"><span class="escrito">Bruno</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l3">Jogador</label><select id="l3"><option selected>Bruno Lima</option></select><span class="fraco">Mensalista</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">4</span>
+            <div><div class="linha"><span class="escrito">Zé</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l4">Jogador</label><select id="l4"><option selected>José Pereira</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">5</span>
+            <div><div class="linha"><span class="escrito">Rafa</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l5">Jogador</label><select id="l5"><option selected>Rafael Souza</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">6</span>
+            <div><div class="linha"><span class="escrito">Tiago</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l6">Jogador</label><select id="l6"><option selected>Tiago</option></select><span class="fraco">Mensalista</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">7</span>
+            <div><div class="linha"><span class="escrito">Léo</span><span class="anot">convidado do Naaldi</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l7">Jogador</label><select id="l7"><option selected>Léo Andrade</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">8</span>
+            <div><div class="linha"><span class="escrito">Gustavo</span><span class="anot">zagueiro</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="l8">Jogador</label><select id="l8"><option selected>Gustavo</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq erro">Falta</span><label class="opcao pequeno"><input type="checkbox" checked> Faltou</label></div>
+          </div>
+          <div class="item duvida">
+            <span class="n">9</span>
+            <div><div class="linha"><span class="escrito">Fabinho</span><span class="etq aviso">Dúvida</span></div>
+              <div class="linha pequeno"><label for="l9">Jogador</label><select id="l9"><option>Escolha o jogador</option><option selected>Fábio Costa</option><option>Fabiano Reis</option><option>Outro jogador…</option></select><span class="fraco">Avulso</span></div>
+              <span class="nota">O texto "Fabinho" vira apelido de Fábio Costa.</span></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item novo">
+            <span class="n">10</span>
+            <div><div class="linha"><span class="escrito">Caio</span><span class="anot">amigo do Carlos</span><span class="etq info">Novo</span></div>
+              <div class="linha"><button class="btn sec peq">Ligar a jogador existente</button><button class="btn sec peq" aria-expanded="true">Cadastrar jogador</button></div>
+              <form class="subform" aria-label="Cadastrar jogador a partir do item 10">
+                <div class="linha-campos">
+                  <div class="campo"><label for="cn">Nome</label><input id="cn" value="Caio Martins"></div>
+                  <div class="campo"><label for="ct">Tipo</label><select id="ct"><option selected>Avulso</option><option>Mensalista</option></select></div>
+                  <div class="campo"><label for="cp">Posição</label><select id="cp"><option>Não informada</option><option selected>Linha</option><option>Goleiro</option></select></div>
+                  <div class="campo"><label for="cc">Convidado por</label><input id="cc" value="Carlos Alberto"></div>
+                </div>
+                <p class="pequeno fraco">Dados sugeridos a partir do item (RN-24). O jogador só é gravado na confirmação final.</p>
+                <button class="btn peq" type="button">Usar estes dados</button>
+              </form></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item duvida">
+            <span class="n">11</span>
+            <div><div class="linha"><span class="escrito">PH</span><span class="etq aviso">Dúvida</span></div>
+              <div class="linha pequeno"><label for="l11">Jogador</label><select id="l11"><option selected>Escolha o jogador</option><option>Paulo Henrique</option><option>Pedro Henrique</option><option>Outro jogador…</option></select></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">12</span>
+            <div><div class="linha"><span class="escrito">Diego</span><span class="etq sucesso">Reconhecido</span><span class="etq">Inativo</span></div>
+              <div class="linha pequeno"><label for="l12">Jogador</label><select id="l12"><option selected>Diego</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+          </div>
+          <button class="btn link peq">Adicionar item</button>
+        </section>
+
+        <section class="secao-lista" aria-labelledby="sr">
+          <h3 id="sr">Reserva <span class="fraco pequeno">2 itens</span></h3>
+          <div class="item reconhecido">
+            <span class="n">—</span>
+            <div><div class="linha"><span class="escrito">André</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="r1">Jogador</label><select id="r1"><option selected>André</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq">Reserva</span><button class="btn link peq">Jogou na linha</button></div>
+          </div>
+          <div class="item reconhecido">
+            <span class="n">—</span>
+            <div><div class="linha"><span class="escrito">Vitor</span><span class="etq sucesso">Reconhecido</span></div>
+              <div class="linha pequeno"><label for="r2">Jogador</label><select id="r2"><option selected>Vitor</option></select><span class="fraco">Avulso</span></div></div>
+            <div class="direita"><span class="etq">Reserva</span><button class="btn link peq">Jogou na linha</button></div>
+          </div>
+          <button class="btn link peq">Adicionar item</button>
+        </section>
+
+        <p class="nota-proto">Cada item tem também o menu "Mais ações" com Editar item e Remover item (ver estado Ações do item). Itens de Reserva não têm "Faltou" (RN-22).</p>
+        <div class="acoes"><a class="btn" href="#barrada">Revisar e confirmar</a><a class="btn perigo-sec" href="#descartar">Descartar conferência</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Ações do item ===== -->
+  <section class="estado" id="acoes-item">
+    <span class="rotulo-estado">Estado: ações do item (A1 ligar a jogador existente, A4 editar item, A5 jogou na linha)</span>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li aria-current="step">3 Conferência</li><li>4 Resumo</li></ol>
+    <div style="max-width:780px">
+      <h3>A1 · Ligar a jogador existente</h3>
+      <div class="item novo">
+        <span class="n">10</span>
+        <div><div class="linha"><span class="escrito">Caio</span><span class="anot">amigo do Carlos</span><span class="etq info">Novo</span></div>
+          <div class="campo" style="margin:8px 0"><label for="bx">Buscar jogador</label><input id="bx" type="search" value="cai"></div>
+          <ul class="lista-simples pequeno"><li><span>Caio Martins · Avulso · Linha</span><button class="btn link peq">Escolher</button></li><li><span>Caíque Lopes · Avulso · Não informada</span><button class="btn link peq">Escolher</button></li></ul>
+          <span class="nota">O texto "Caio" vira apelido de Caio Martins.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span></div>
+      </div>
+
+      <h3 style="margin-top:16px">A4 · Mais ações › Editar item</h3>
+      <div class="item reconhecido">
+        <span class="n">7</span>
+        <div>
+          <div class="linha-campos">
+            <div class="campo"><label for="es">Seção</label><select id="es"><option>Goleiro fixo</option><option selected>Linha</option><option>Reserva</option></select></div>
+            <div class="campo"><label for="en">Número</label><input id="en" value="7" size="3"></div>
+            <div class="campo"><label for="em">Nome</label><input id="em" value="Léo"></div>
+            <div class="campo"><label for="ea">Anotação</label><input id="ea" value="convidado do Naaldi"></div>
+          </div>
+          <div class="acoes"><button class="btn peq">Aplicar</button><button class="btn link peq">Cancelar</button></div>
+        </div>
+        <div class="direita">
+          <details><summary class="btn link peq">Mais ações</summary>
+            <div class="cartao" style="padding:8px;margin:4px 0 0"><button class="btn link peq">Editar item</button><br><button class="btn link peq">Remover item</button></div>
+          </details>
+        </div>
+      </div>
+
+      <h3 style="margin-top:16px">A5 · Reserva que jogou na linha (CA-37)</h3>
+      <div class="item reconhecido">
+        <span class="n">13</span>
+        <div><div class="linha"><span class="escrito">André</span><span class="etq sucesso">Reconhecido</span></div>
+          <div class="linha pequeno"><span>Jogador: André</span><span class="fraco">Avulso</span></div>
+          <span class="nota">Movido da Reserva para a Linha.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span><label class="opcao pequeno"><input type="checkbox"> Faltou</label></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Revisão barrada ===== -->
+  <section class="estado" id="barrada">
+    <span class="rotulo-estado">Estado: erro, revisão barrada (E4, E5, RN-23, CA-32, CA-33)</span>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li aria-current="step">3 Conferência</li><li>4 Resumo</li></ol>
+    <div class="msg erro" role="alert" tabindex="-1">
+      <p><strong>Resolva 2 itens antes de confirmar.</strong></p>
+      <ul><li><a href="#b-l10">Linha 10 · Caio</a></li><li><a href="#b-l11">Linha 11 · PH</a></li></ul>
+      <p style="margin-top:8px"><strong>Naaldi aparece em dois itens. Deixe só um.</strong></p>
+      <ul><li><a href="#b-l1">Linha 1 · Naaldi</a></li><li><a href="#b-r3">Reserva · Nal</a></li></ul>
+    </div>
+    <div style="max-width:780px">
+      <div class="item reconhecido com-erro" id="b-l1">
+        <span class="n">1</span>
+        <div><div class="linha"><span class="escrito">Naaldi</span><span class="etq sucesso">Reconhecido</span></div>
+          <div class="linha pequeno"><label for="bl1">Jogador</label><select id="bl1" aria-describedby="bl1e"><option selected>Naaldi</option></select></div>
+          <span class="msg-campo" id="bl1e">Naaldi aparece em dois itens. Deixe só um.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span></div>
+      </div>
+      <div class="item novo com-erro" id="b-l10">
+        <span class="n">10</span>
+        <div><div class="linha"><span class="escrito">Caio</span><span class="etq info">Novo</span></div>
+          <div class="linha"><button class="btn sec peq">Ligar a jogador existente</button><button class="btn sec peq">Cadastrar jogador</button></div>
+          <span class="msg-campo">Escolha o jogador.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span></div>
+      </div>
+      <div class="item duvida com-erro" id="b-l11">
+        <span class="n">11</span>
+        <div><div class="linha"><span class="escrito">PH</span><span class="etq aviso">Dúvida</span></div>
+          <div class="linha pequeno"><label for="bl11">Jogador</label><select id="bl11" aria-invalid="true" aria-describedby="bl11e"><option selected>Escolha o jogador</option><option>Paulo Henrique</option><option>Pedro Henrique</option></select></div>
+          <span class="msg-campo" id="bl11e">Escolha o jogador.</span></div>
+        <div class="direita"><span class="etq sucesso">Presente</span></div>
+      </div>
+      <div class="item reconhecido com-erro" id="b-r3">
+        <span class="n">—</span>
+        <div><div class="linha"><span class="escrito">Nal</span><span class="etq sucesso">Reconhecido</span></div>
+          <div class="linha pequeno"><label for="br3">Jogador</label><select id="br3" aria-describedby="br3e"><option selected>Naaldi</option></select></div>
+          <span class="msg-campo" id="br3e">Naaldi aparece em dois itens. Deixe só um.</span></div>
+        <div class="direita"><span class="etq">Reserva</span></div>
+      </div>
+      <p class="nota-proto">Os demais itens continuam como no estado Conferência. O foco vai para a mensagem do topo; os links levam a cada item. Com tudo resolvido, "Revisar e confirmar" leva a <a href="t10-resumo-lista.html">T-10 Resumo da lista</a>.</p>
+      <div class="acoes"><a class="btn" href="t10-resumo-lista.html">Revisar e confirmar</a><a class="btn perigo-sec" href="#descartar">Descartar conferência</a></div>
+    </div>
+  </section>
+
+  <!-- ===== Sem valor de avulso ===== -->
+  <section class="estado" id="sem-avulso">
+    <span class="rotulo-estado">Estado: erro, sem valor de avulso vigente (E6, CA-34)</span>
+    <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li aria-current="step">3 Conferência</li><li>4 Resumo</li></ol>
+    <div class="msg erro" role="alert">Não há valor de avulso vigente em 17/12/2026. Cadastre em <a href="#sair">Configurações › Valores</a>.</div>
+    <p class="nota-proto">O link sai da conferência; antes, aparece o aviso de saída sem gravar.</p>
+  </section>
+
+  <!-- ===== Estruturar de novo ===== -->
+  <section class="estado" id="estruturar-de-novo">
+    <span class="rotulo-estado">Estado: Editar texto liberado e confirmação de estruturar de novo (A7)</span>
+    <div class="colunas">
+      <div>
+        <label class="rotulo" for="tx7">Texto colado</label>
+        <textarea id="tx7">PELADA DE QUINTA 16/12
+Fair Play 20h
+
+GOLEIROS
+1- Juca
+2- Marcão
+…</textarea>
+        <p style="margin-top:8px"><button class="btn sec peq">Estruturar de novo</button></p>
+      </div>
+      <div class="fundo-dialogo" style="min-height:320px">
+        <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dr">
+          <header><h2 id="dr">Estruturar de novo?</h2></header>
+          <div class="corpo"><p>Estruturar de novo? As escolhas desta conferência serão perdidas.</p></div>
+          <footer><a class="btn sec" href="#conferencia">Cancelar</a><a class="btn" href="#estruturando">Estruturar de novo</a></footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Substituição (UC-06) ===== -->
+  <section class="estado" id="substituicao">
+    <span class="rotulo-estado">Estado: vazio em substituição, jogo conferido (UC-06, RN-28)</span>
+    <div class="msg aviso faixa-fixa" role="note">Esta nova versão vai substituir a lista atual depois que você confirmar. Pagamentos já registrados não se perdem.</div>
+    <h2>Lista do jogo · qui, 10/12/2026 · Fair Play</h2>
+    <ol class="etapas" aria-label="Etapas"><li aria-current="step">1 Colar</li><li>2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
+    <form class="cartao">
+      <div class="campo"><label for="tx8">Texto da lista</label><textarea id="tx8" placeholder="Cole aqui a lista final do WhatsApp, do jeito que está."></textarea></div>
+      <div class="acoes"><a class="btn" href="t10-resumo-lista.html#substituicao">Estruturar</a><a class="btn link" href="t08-jogo.html#conferido">Voltar ao jogo</a></div>
+    </form>
+    <p class="nota-proto">A faixa fica fixa no topo em todas as etapas da substituição. Os passos seguem como em UC-05; no protótipo, "Estruturar" pula direto para o resumo em modo substituição.</p>
+  </section>
+
+  <!-- ===== Descartar ===== -->
+  <section class="estado" id="descartar">
+    <span class="rotulo-estado">Estado: confirmação de descarte (A6, CA-31)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dd">
+        <header><h2 id="dd">Descartar conferência</h2></header>
+        <div class="corpo"><p>Descartar a conferência? Nada será gravado.</p></div>
+        <footer><a class="btn sec" href="#conferencia">Continuar conferindo</a><a class="btn perigo" href="t08-jogo.html#aberto">Descartar</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sair sem gravar ===== -->
+  <section class="estado" id="sair">
+    <span class="rotulo-estado">Estado: saída pelo menu com conferência não gravada</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="ds">
+        <header><h2 id="ds">Sair da conferência</h2></header>
+        <div class="corpo"><p>Você tem uma conferência não gravada. Sair e perder as escolhas?</p></div>
+        <footer><a class="btn sec" href="#conferencia">Ficar</a><a class="btn perigo" href="t11-valores.html">Sair</a></footer>
+      </div>
+    </div>
+    <p class="nota-proto">Este diálogo vale para os links internos (menu, migalhas, link do erro E6). Ao fechar a aba ou recarregar, o navegador mostra o aviso padrão dele, sem este texto.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

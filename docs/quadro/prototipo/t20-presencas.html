@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenças do jogador · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-20 Presenças do jogador</strong> (UC-14)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#sem-jogador">Sem jogador</a><a href="#sem-jogos">Sem jogos</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html" aria-current="page">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho"><h1>Presenças e faltas</h1></div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso (RN-62, RN-63, CA-95, CA-97)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="j1">Jogador</label><input id="j1" type="search" value="Gustavo"></div>
+      <div class="campo"><label for="d1">De</label><input id="d1" value="01/11/2026" size="10"></div>
+      <div class="campo"><label for="a1">Até</label><input id="a1" value="17/12/2026" size="10"></div>
+      <button class="btn sec">Filtrar</button>
+    </form>
+    <div class="grade-3" style="margin-bottom:16px">
+      <div class="cartao"><span class="fraco">Presenças</span><div class="numero-grande">4</div></div>
+      <div class="cartao"><span class="fraco">Faltas</span><div class="numero-grande">3</div></div>
+      <div class="cartao"><span class="fraco">Reservas</span><div class="numero-grande">0</div></div>
+    </div>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Origem</th><th scope="col">Situação</th></tr></thead>
+      <tbody>
+        <tr><td><a href="t08-jogo.html#gravada">qui, 17/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq erro">Falta</span></td></tr>
+        <tr><td><a href="t08-jogo.html#conferido">qui, 10/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq erro">Falta</span></td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 03/12/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq erro">Falta</span></td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 26/11/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Presente</span></td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 19/11/2026</a></td><td>Fair Play</td><td>Migração</td><td><span class="etq sucesso">Presente</span></td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 12/11/2026</a></td><td>Fair Play</td><td>Migração</td><td><span class="etq sucesso">Presente</span></td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 05/11/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Presente</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">Os totais são recalculados pelo período. Clicar na data abre T-08.</p>
+  </section>
+
+  <!-- Sem jogador -->
+  <section class="estado" id="sem-jogador">
+    <span class="rotulo-estado">Estado: vazio, sem jogador escolhido</span>
+    <form class="barra-filtros"><div class="campo"><label for="j2">Jogador</label><input id="j2" type="search" placeholder="Buscar por nome ou apelido" autofocus></div></form>
+    <div class="vazio"><p>Escolha um jogador para ver presenças e faltas.</p></div>
+  </section>
+
+  <!-- Sem jogos -->
+  <section class="estado" id="sem-jogos">
+    <span class="rotulo-estado">Estado: vazio, sem jogos</span>
+    <form class="barra-filtros"><div class="campo"><label for="j3">Jogador</label><input id="j3" type="search" value="Caíque Lopes"></div></form>
+    <div class="vazio"><p>Este jogador não aparece em nenhuma lista.</p></div>
+    <p class="fraco pequeno">Com período: "Este jogador não aparece em nenhuma lista neste período."</p>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="cartao"><span class="esqueleto" style="width:95%"></span><span class="esqueleto" style="width:95%"></span><span class="esqueleto" style="width:95%"></span></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro, sem dados parciais (E1)</span>
+    <div class="msg erro" role="alert"><p>Não foi possível carregar. Tente de novo.</p><button class="btn sec peq">Tentar de novo</button></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

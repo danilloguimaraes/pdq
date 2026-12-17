@@ -1,0 +1,13 @@
+{
+  "comandos": {
+    "lint": "npm ci --no-audit --no-fund && npm run lint && ./mvnw -B -q spotless:check",
+    "tipos": "npm run tipos && ./mvnw -B -q -DskipTests test-compile",
+    "build": "npm run build -w frontend && ./mvnw -B package -DskipITs",
+    "integracao": "./mvnw -B verify -DskipUTs",
+    "aceitacao": "./mvnw -B -q package -DskipTests && npx -w e2e playwright install chromium && npm run aceitacao -w e2e"
+  },
+  "pastas_teste": [
+    "backend/src/test",
+    "e2e/testes"
+  ]
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cobranças em aberto · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>T-13 Cobranças em aberto</strong> (UC-11, UC-09, UC-12)
+  <span class="estados">Estados:
+    <a href="#sucesso">Sucesso</a><a href="#pago">Pagamento registrado</a><a href="#parcial">Saldo restante</a><a href="#dispensada">Dispensada</a><a href="#vazio">Vazio</a><a href="#filtro-vazio">Filtro sem resultado</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html" aria-current="page">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <div class="cabecalho"><h1>Cobranças em aberto</h1></div>
+
+  <!-- Sucesso -->
+  <section class="estado padrao" id="sucesso">
+    <span class="rotulo-estado">Estado: sucesso (RN-56, RN-57, CA-81 a CA-83)</span>
+    <form class="barra-filtros" role="search">
+      <div class="campo"><label for="ft">Tipo</label><select id="ft"><option>Todos</option><option>Mensalidade</option><option>Avulso</option></select></div>
+      <div class="campo"><label for="fj">Jogador</label><input id="fj" type="search" placeholder="Buscar jogador"></div>
+    </form>
+    <div class="grade-3" style="margin-bottom:16px">
+      <div class="cartao"><span class="fraco">Total em aberto</span><div class="numero-grande">R$ 505,00</div></div>
+      <div class="cartao"><span class="fraco">Cobranças</span><div class="numero-grande">14</div></div>
+      <div class="cartao"><span class="fraco">Vencidas</span><div class="numero-grande">6</div></div>
+    </div>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Tipo</th><th scope="col">Referência</th><th scope="col" class="valor">Valor</th><th scope="col" class="valor">Pago</th><th scope="col" class="valor">Saldo</th><th scope="col">Vencimento</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+      <tbody>
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Carlos Alberto</a></th><th class="valor">R$ 50,00</th><th colspan="2"></th></tr>
+        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr><td>Avulso</td><td>17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Gustavo</a></th><th class="valor">R$ 15,00</th><th colspan="2"></th></tr>
+        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 10,00</td><td class="valor">R$ 15,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html#parcial">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html#parcial">Dispensar</a></div></td></tr>
+
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Juca</a></th><th class="valor">R$ 80,00</th><th colspan="2"></th></tr>
+        <tr class="vencida"><td>Mensalidade</td><td>12/2026</td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Naaldi</a></th><th class="valor">R$ 80,00</th><th colspan="2"></th></tr>
+        <tr class="vencida"><td>Mensalidade</td><td>12/2026</td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Paulo Henrique</a></th><th class="valor">R$ 25,00</th><th colspan="2"></th></tr>
+        <tr><td>Avulso</td><td>17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Tiago</a></th><th class="valor">R$ 80,00</th><th colspan="2"></th></tr>
+        <tr class="vencida"><td>Mensalidade</td><td>12/2026</td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Vitor</a></th><th class="valor">R$ 25,00</th><th colspan="2"></th></tr>
+        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+
+        <tr><td colspan="7" class="fraco pequeno">… mais 6 jogadores com avulso de 17/12/2026 (Caio Martins, Diego, Fábio Costa, José Pereira, Léo Andrade, Rafael Souza), R$ 25,00 cada. Lista encurtada no protótipo.</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Total geral (saldo)</td><td class="valor">R$ 505,00</td><td colspan="2"></td></tr></tfoot>
+    </table></div>
+    <p class="nota-proto">Agrupado por jogador, em ordem de nome. Totais somam o saldo, não o valor (CA-82). Linha vencida tem a etiqueta "Vencida" e a faixa vermelha à esquerda; a cor só reforça.</p>
+  </section>
+
+  <!-- Pago -->
+  <section class="estado" id="pago">
+    <span class="rotulo-estado">Estado: sucesso após D-01, saldo zero (CA-58)</span>
+    <div class="msg sucesso" role="status">Pagamento registrado. Cobrança paga.</div>
+    <p class="fraco">A cobrança paga sai da lista; os totais são recalculados.</p>
+  </section>
+
+  <!-- Parcial -->
+  <section class="estado" id="parcial">
+    <span class="rotulo-estado">Estado: sucesso após D-01, pagamento parcial (A1, CA-59)</span>
+    <div class="msg sucesso" role="status">Pagamento registrado. Saldo restante: R$ 15,00.</div>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Tipo</th><th scope="col">Referência</th><th scope="col" class="valor">Valor</th><th scope="col" class="valor">Pago</th><th scope="col" class="valor">Saldo</th><th scope="col">Vencimento</th></tr></thead>
+      <tbody>
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Carlos Alberto</a></th><th class="valor">R$ 40,00</th><th></th></tr>
+        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 10,00</td><td class="valor">R$ 15,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td></tr>
+        <tr><td>Avulso</td><td>17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- Dispensada -->
+  <section class="estado" id="dispensada">
+    <span class="rotulo-estado">Estado: sucesso após D-02 (CA-86)</span>
+    <div class="msg sucesso" role="status">Cobrança dispensada.</div>
+    <p class="fraco">A cobrança sai da lista e aparece em Cobranças do jogador como "Dispensada".</p>
+  </section>
+
+  <!-- Vazio -->
+  <section class="estado" id="vazio">
+    <span class="rotulo-estado">Estado: vazio (A3, CA-84)</span>
+    <div class="vazio"><p>Nenhuma cobrança em aberto.</p></div>
+  </section>
+
+  <!-- Filtro vazio -->
+  <section class="estado" id="filtro-vazio">
+    <span class="rotulo-estado">Estado: vazio com filtros</span>
+    <form class="barra-filtros" role="search">
+      <div class="campo"><label for="ft2">Tipo</label><select id="ft2"><option>Mensalidade</option></select></div>
+      <div class="campo"><label for="fj2">Jogador</label><input id="fj2" type="search" value="Vitor"></div>
+    </form>
+    <div class="vazio" role="status"><p>Nenhuma cobrança em aberto com estes filtros.</p></div>
+  </section>
+
+  <!-- Carregando -->
+  <section class="estado" id="carregando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando (meta de 2 s, RNF-13)</span>
+    <div class="cartao"><span class="esqueleto" style="width:30%;height:28px"></span><span class="esqueleto" style="width:95%"></span><span class="esqueleto" style="width:95%"></span><span class="esqueleto" style="width:95%"></span></div>
+  </section>
+
+  <!-- Erro -->
+  <section class="estado" id="erro">
+    <span class="rotulo-estado">Estado: erro, sem dados parciais (E1)</span>
+    <div class="msg erro" role="alert"><p>Não foi possível carregar as cobranças. Tente de novo.</p><button class="btn sec peq">Tentar de novo</button></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

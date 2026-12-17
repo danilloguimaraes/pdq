@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abrir jogo · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>D-04 Abrir jogo</strong> (UC-04) · abre sobre <a href="t02-inicio.html">T-02</a> ou <a href="t06-jogos.html">T-06</a>; em edição, sobre <a href="t08-jogo.html">T-08</a>
+  <span class="estados">Estados:
+    <a href="#sugerido">Sugerido</a><a href="#abrindo">Abrindo</a><a href="#faltando">Campos faltando</a><a href="#fora-quinta">Fora de quinta</a><a href="#repetida">Data repetida</a><a href="#sem-local">Sem local</a><a href="#edicao">Edição</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html" aria-current="page">Jogos</a>
+  <a href="t03-jogadores.html">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <!-- Sugerido (vazio) -->
+  <section class="estado padrao" id="sugerido">
+    <span class="rotulo-estado">Estado: vazio, valores sugeridos (premissa de UX)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t1">
+        <header><h2 id="t1">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="campo"><label for="d1">Data</label><input id="d1" value="17/12/2026" autofocus><span class="ajuda">Sugestão: a quinta-feira mais recente até hoje.</span></div>
+          <div class="campo"><label for="l1">Local</label><select id="l1"><option>Bora Bola</option><option selected>Fair Play</option><option>Society do Parque</option></select><span class="ajuda">Sugestão: o local do último jogo aberto.</span></div>
+        </div>
+        <footer><a class="btn sec" href="t06-jogos.html">Cancelar</a><a class="btn" href="t08-jogo.html#aberto">Abrir jogo</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Abrindo -->
+  <section class="estado" id="abrindo" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t2">
+        <header><h2 id="t2">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="campo"><label for="d2">Data</label><input id="d2" value="17/12/2026" readonly></div>
+          <div class="campo"><label for="l2">Local</label><select id="l2" disabled><option>Fair Play</option></select></div>
+        </div>
+        <footer><button class="btn sec" disabled>Cancelar</button><button class="btn" disabled><span class="giro" aria-hidden="true"></span> Abrindo…</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Faltando -->
+  <section class="estado" id="faltando">
+    <span class="rotulo-estado">Estado: erro, campos faltando (E2, CA-20)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t3">
+        <header><h2 id="t3">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="campo erro"><label for="d3">Data</label><input id="d3" value="" aria-invalid="true" aria-describedby="d3e"><span class="msg-campo" id="d3e">Informe a data.</span></div>
+          <div class="campo erro"><label for="l3">Local</label><select id="l3" aria-invalid="true" aria-describedby="l3e"><option selected>Escolha o local</option><option>Fair Play</option></select><span class="msg-campo" id="l3e">Escolha o local.</span></div>
+        </div>
+        <footer><button class="btn sec">Cancelar</button><button class="btn">Abrir jogo</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Fora de quinta -->
+  <section class="estado" id="fora-quinta">
+    <span class="rotulo-estado">Estado: aviso que não bloqueia (A1, RN-14, CA-18)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t4">
+        <header><h2 id="t4">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="campo"><label for="d4">Data</label><input id="d4" value="09/12/2026"></div>
+          <div class="campo"><label for="l4">Local</label><select id="l4"><option>Fair Play</option></select></div>
+          <div class="msg aviso" role="alert">09/12/2026 é uma quarta-feira. Abrir o jogo mesmo assim?</div>
+        </div>
+        <footer><button class="btn sec">Corrigir a data</button><a class="btn" href="t08-jogo.html#aberto">Abrir mesmo assim</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Data repetida -->
+  <section class="estado" id="repetida">
+    <span class="rotulo-estado">Estado: erro, data repetida (E1, RN-13, CA-17)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t5">
+        <header><h2 id="t5">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="campo erro"><label for="d5">Data</label><input id="d5" value="10/12/2026" aria-invalid="true" aria-describedby="d5e"><span class="msg-campo" id="d5e">Já existe um jogo em 10/12/2026 (Fair Play, conferido). <a href="t08-jogo.html#conferido">Ver esse jogo</a></span></div>
+          <div class="campo"><label for="l5">Local</label><select id="l5"><option>Fair Play</option></select></div>
+        </div>
+        <footer><button class="btn sec">Cancelar</button><button class="btn">Abrir jogo</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Sem local -->
+  <section class="estado" id="sem-local">
+    <span class="rotulo-estado">Estado: vazio, nenhum local cadastrado</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t6">
+        <header><h2 id="t6">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="msg aviso">Cadastre um local antes de abrir o jogo. <a href="t05-locais.html">Ir para Locais</a></div>
+          <div class="campo"><label for="d6">Data</label><input id="d6" value="17/12/2026"></div>
+          <div class="campo"><label for="l6">Local</label><select id="l6" disabled><option>Nenhum local</option></select></div>
+        </div>
+        <footer><button class="btn sec">Cancelar</button><button class="btn" disabled>Abrir jogo</button></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Edição -->
+  <section class="estado" id="edicao">
+    <span class="rotulo-estado">Estado: edição de jogo aberto (A2)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t7">
+        <header><h2 id="t7">Editar data ou local</h2></header>
+        <div class="corpo">
+          <div class="campo"><label for="d7">Data</label><input id="d7" value="17/12/2026"></div>
+          <div class="campo"><label for="l7">Local</label><select id="l7"><option>Bora Bola</option><option selected>Fair Play</option></select></div>
+          <p class="fraco pequeno">As mesmas validações da abertura valem aqui.</p>
+        </div>
+        <footer><a class="btn sec" href="t08-jogo.html#aberto">Cancelar</a><a class="btn" href="t08-jogo.html#aberto">Salvar</a></footer>
+      </form>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>
