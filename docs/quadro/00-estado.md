@@ -23,7 +23,7 @@ Situação: `falta`, `em andamento`, `pronto` ou `validado`. Uma linha muda a ca
 | 7 | 07-arquitetura.md + adr/ + gate.json | validado | 2026-12-17 |
 | 8 | 08-plano-testes.md (parte n2n) | pronto | 2026-12-17 |
 | 8 | 08-plano-testes.md (parte integração) | pronto | 2026-12-17 |
-| base | fatia base (estrutura do repositório) | falta | |
+| base | fatia base (estrutura do repositório) | pronto | 2026-12-17 |
 | 12 | 12-versionamento.md | falta | |
 | 13 | 13-release.md | falta | |
 
@@ -34,23 +34,23 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | UC | Cópia de trabalho | Integração (9) | Aceitação (10) | Implementação (11) | Integrada |
 |---|---|---|---|---|---|
 | base | /home/danillo/workspace/danillo/pdq | n/a | n/a | pronto | sim |
-| UC-01 | /home/danillo/workspace/danillo/pdq.fatias/uc-01 | em andamento | em andamento | falta | não |
-| UC-02 | /home/danillo/workspace/danillo/pdq.fatias/uc-02 | em andamento | em andamento | falta | não |
-| UC-03 | /home/danillo/workspace/danillo/pdq.fatias/uc-03 | em andamento | em andamento | falta | não |
-| UC-04 | /home/danillo/workspace/danillo/pdq.fatias/uc-04 | em andamento | em andamento | falta | não |
-| UC-05 | /home/danillo/workspace/danillo/pdq.fatias/uc-05 | em andamento | em andamento | falta | não |
-| UC-06 | /home/danillo/workspace/danillo/pdq.fatias/uc-06 | em andamento | em andamento | falta | não |
-| UC-07 | /home/danillo/workspace/danillo/pdq.fatias/uc-07 | em andamento | em andamento | falta | não |
-| UC-08 | /home/danillo/workspace/danillo/pdq.fatias/uc-08 | em andamento | em andamento | falta | não |
-| UC-09 | /home/danillo/workspace/danillo/pdq.fatias/uc-09 | em andamento | em andamento | falta | não |
-| UC-10 | /home/danillo/workspace/danillo/pdq.fatias/uc-10 | em andamento | em andamento | falta | não |
-| UC-11 | /home/danillo/workspace/danillo/pdq.fatias/uc-11 | em andamento | em andamento | falta | não |
-| UC-12 | /home/danillo/workspace/danillo/pdq.fatias/uc-12 | em andamento | em andamento | falta | não |
-| UC-13 | /home/danillo/workspace/danillo/pdq.fatias/uc-13 | em andamento | em andamento | falta | não |
-| UC-14 | /home/danillo/workspace/danillo/pdq.fatias/uc-14 | em andamento | em andamento | falta | não |
-| UC-15 | /home/danillo/workspace/danillo/pdq.fatias/uc-15 | em andamento | em andamento | falta | não |
-| UC-16 | /home/danillo/workspace/danillo/pdq.fatias/uc-16 | em andamento | em andamento | falta | não |
-| UC-17 | /home/danillo/workspace/danillo/pdq.fatias/uc-17 | em andamento | em andamento | falta | não |
+| UC-01 | (removida após integrar) | pronto | pronto | pronto | sim |
+| UC-02 | /home/danillo/workspace/danillo/pdq.fatias/uc-02 | pronto | pronto | falta | não |
+| UC-03 | /home/danillo/workspace/danillo/pdq.fatias/uc-03 | pronto | pronto | falta | não |
+| UC-04 | /home/danillo/workspace/danillo/pdq.fatias/uc-04 | pronto | pronto | falta | não |
+| UC-05 | /home/danillo/workspace/danillo/pdq.fatias/uc-05 | pronto | pronto | falta | não |
+| UC-06 | /home/danillo/workspace/danillo/pdq.fatias/uc-06 | pronto | pronto | falta | não |
+| UC-07 | /home/danillo/workspace/danillo/pdq.fatias/uc-07 | pronto | pronto | falta | não |
+| UC-08 | /home/danillo/workspace/danillo/pdq.fatias/uc-08 | pronto | pronto | falta | não |
+| UC-09 | /home/danillo/workspace/danillo/pdq.fatias/uc-09 | pronto | pronto | falta | não |
+| UC-10 | /home/danillo/workspace/danillo/pdq.fatias/uc-10 | pronto | pronto | falta | não |
+| UC-11 | /home/danillo/workspace/danillo/pdq.fatias/uc-11 | pronto | pronto | falta | não |
+| UC-12 | /home/danillo/workspace/danillo/pdq.fatias/uc-12 | pronto | pronto | falta | não |
+| UC-13 | /home/danillo/workspace/danillo/pdq.fatias/uc-13 | pronto | pronto | falta | não |
+| UC-14 | /home/danillo/workspace/danillo/pdq.fatias/uc-14 | pronto | pronto | falta | não |
+| UC-15 | /home/danillo/workspace/danillo/pdq.fatias/uc-15 | pronto | pronto | falta | não |
+| UC-16 | /home/danillo/workspace/danillo/pdq.fatias/uc-16 | pronto | pronto | falta | não |
+| UC-17 | /home/danillo/workspace/danillo/pdq.fatias/uc-17 | pronto | pronto | falta | não |
 
 ## Validações
 
