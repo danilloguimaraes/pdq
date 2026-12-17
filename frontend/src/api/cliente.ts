@@ -44,7 +44,12 @@ function lerCookie(nome: string): string | undefined {
   return undefined;
 }
 
-export async function requisitar<T>(metodo: string, caminho: string, corpo?: unknown): Promise<T> {
+export async function requisitar<T>(
+  metodo: string,
+  caminho: string,
+  corpo?: unknown,
+  sinal?: AbortSignal,
+): Promise<T> {
   const cabecalhos = new Headers({ Accept: "application/json" });
   let conteudo: BodyInit | undefined;
   if (corpo instanceof FormData) {
@@ -65,6 +70,7 @@ export async function requisitar<T>(metodo: string, caminho: string, corpo?: unk
     headers: cabecalhos,
     body: conteudo,
     credentials: "same-origin",
+    signal: sinal,
   });
 
   if (!resposta.ok) {

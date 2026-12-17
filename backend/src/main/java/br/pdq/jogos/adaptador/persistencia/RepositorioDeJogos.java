@@ -28,6 +28,23 @@ public class RepositorioDeJogos {
         this.jdbc = jdbc;
     }
 
+    /** Carrega o jogo sem travar (estruturação da lista, que não grava nada). */
+    public Optional<Jogo> porId(long id) {
+        return jdbc.sql("""
+                        select id, data, local_id, origem, situacao, conta_nas_partidas
+                          from jogo where id = :id
+                        """)
+                .param("id", id)
+                .query((rs, n) -> new Jogo(
+                        rs.getLong("id"),
+                        rs.getObject("data", LocalDate.class),
+                        rs.getLong("local_id"),
+                        Origem.doCodigo(rs.getString("origem")),
+                        Situacao.doCodigo(rs.getString("situacao")),
+                        (Boolean) rs.getObject("conta_nas_partidas")))
+                .optional();
+    }
+
     /** Carrega o jogo travando a linha até o fim da transação. */
     public Optional<Jogo> porIdParaAlterar(long id) {
         return jdbc.sql("""

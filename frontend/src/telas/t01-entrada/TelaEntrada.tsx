@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useId, useRef, useState, type SyntheticEvent } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { ErroDaApi, requisitar } from "../../api/cliente.ts";
+import { limparRascunhos } from "../../app/rascunhos.ts";
 import {
   buscarSessao,
   CHAVE_SESSAO,
@@ -45,7 +46,12 @@ export function TelaEntrada() {
       await requisitar("POST", "/api/sessao", { login: usuario, senha });
       clienteDeConsultas.clear();
       await clienteDeConsultas.query({ queryKey: CHAVE_SESSAO, queryFn: buscarSessao });
-      await navegar(destinoDepoisDeEntrar(parametros.get("retorno")), { replace: true });
+      const retorno = parametros.get("retorno");
+      if (retorno === null) {
+        // Entrada sem tela pedida: nenhuma conferência a restaurar (ADR-07; o rascunho só volta com o retorno).
+        limparRascunhos();
+      }
+      await navegar(destinoDepoisDeEntrar(retorno), { replace: true });
     } catch (falha) {
       const invalido =
         falha instanceof ErroDaApi && falha.problema.codigo === "credenciais_invalidas";

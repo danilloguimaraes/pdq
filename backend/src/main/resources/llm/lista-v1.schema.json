@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "itens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "secao": {
+            "type": "string",
+            "enum": ["goleiro_fixo", "linha", "reserva"]
+          },
+          "numeroComoEscrito": {
+            "type": ["string", "null"]
+          },
+          "nomeComoEscrito": {
+            "type": "string"
+          },
+          "anotacao": {
+            "type": ["string", "null"]
+          }
+        },
+        "required": ["secao", "numeroComoEscrito", "nomeComoEscrito", "anotacao"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["itens"],
+  "additionalProperties": false
+}
