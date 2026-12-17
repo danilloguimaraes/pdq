@@ -26,8 +26,8 @@ public class TratadorDeErros {
     private static final Logger LOG = LoggerFactory.getLogger(TratadorDeErros.class);
 
     @ExceptionHandler(ErroDeNegocio.class)
-    ResponseEntity<Problema> negocio(ErroDeNegocio erro) {
-        return erro.problema().resposta();
+    ResponseEntity<Object> negocio(ErroDeNegocio erro) {
+        return ResponseEntity.status(erro.status()).contentType(Problema.TIPO).body(erro.corpo());
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

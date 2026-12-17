@@ -1256,3 +1256,23 @@ details.grupo-recolhivel > .conteudo {
   font-size: var(--texto-xl);
   margin-bottom: var(--esp-4);
 }
+
+/* ---------- Busca com lista de opções (convidante em T-04) ---------- */
+.lista-opcoes {
+  list-style: none;
+  margin: var(--esp-1) 0 0;
+  padding: var(--esp-1) 0;
+  max-width: 360px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: 6px;
+}
+.lista-opcoes [role="option"] {
+  padding: var(--esp-2) var(--esp-3);
+  cursor: pointer;
+}
+.lista-opcoes [role="option"]:hover,
+.lista-opcoes [role="option"]:focus {
+  background: var(--cor-primaria-clara);
+  outline: none;
+}

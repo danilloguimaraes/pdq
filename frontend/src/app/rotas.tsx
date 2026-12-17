@@ -1,6 +1,9 @@
 import { createBrowserRouter } from "react-router";
 import { TelaEntrada } from "../telas/t01-entrada/TelaEntrada.tsx";
 import { TelaInicio } from "../telas/t02-inicio/TelaInicio.tsx";
+import { TelaJogadores } from "../telas/t03-jogadores/TelaJogadores.tsx";
+import { TelaJogador } from "../telas/t04-jogador/TelaJogador.tsx";
+import { TelaNovoJogador } from "../telas/t04-jogador/TelaNovoJogador.tsx";
 import { Layout } from "./Layout.tsx";
 import { TelaPendente } from "./TelaPendente.tsx";
 
@@ -13,9 +16,9 @@ export const roteador = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <TelaInicio /> },
-      { path: "jogadores", element: <TelaPendente titulo="Jogadores" /> },
-      { path: "jogadores/novo", element: <TelaPendente titulo="Novo jogador" /> },
-      { path: "jogadores/:id", element: <TelaPendente titulo="Jogador" /> },
+      { path: "jogadores", element: <TelaJogadores /> },
+      { path: "jogadores/novo", element: <TelaNovoJogador /> },
+      { path: "jogadores/:id", element: <TelaJogador /> },
       { path: "jogadores/:id/cobrancas", element: <TelaPendente titulo="Cobranças do jogador" /> },
       { path: "jogadores/:id/presencas", element: <TelaPendente titulo="Presenças" /> },
       { path: "configuracoes/locais", element: <TelaPendente titulo="Locais" /> },
