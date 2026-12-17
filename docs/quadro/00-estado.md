@@ -84,3 +84,4 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | 2026-12-17 | ajuste do protótipo | pronto | foto e contatos do jogador, perfil do local, valor por N partidas (P-37) |
 | 2026-12-17 | volta 4 do desenho | pronto | pedidos do Danillo (P-37, P-38, P-39) levados a 01 a 08; aguarda revalidação |
 | 2026-12-17 | ambiente | pronto | Java 21.0.13 Temurin instalado pelo SDKMAN com ok do Danillo |
+| 2026-12-17 | revalidação V1 a V4 (volta 4) | ok | Danillo: "ok" às regras decididas na volta 4 |
