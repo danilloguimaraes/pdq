@@ -94,7 +94,7 @@ export function tabelaDePresencas(page: Page): Locator {
 }
 
 /** Link do jogador numa tabela ou bloco (nome exato). */
-export function jogadorNa(escopo: Locator, nome: string): Locator {
+export function jogadorNa(escopo: Locator | Page, nome: string): Locator {
   return escopo.getByRole("link", { name: nome, exact: true });
 }
 

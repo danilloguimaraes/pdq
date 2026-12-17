@@ -219,12 +219,12 @@ test.describe("UC-06 Colar de novo a lista de um jogo conferido", () => {
     expect(await pendenciasAbertasDaCobranca(cenario.cobrancaB)).toBe(1);
 
     const presencas = tabelaDePresencas(page);
-    await expect(
-      presencas.getByRole("row").filter({ has: jogadorNa(presencas, "B") }),
-    ).toContainText("Falta");
+    await expect(presencas.getByRole("row").filter({ has: jogadorNa(page, "B") })).toContainText(
+      "Falta",
+    );
 
     await irParaCobrancas(page);
-    const grupoB = page.getByRole("row").filter({ has: jogadorNa(page.getByRole("table"), "B") });
+    const grupoB = page.getByRole("row").filter({ has: jogadorNa(page, "B") });
     await expect(grupoB).toContainText(textoContido("R$ 15,00"));
 
     await irParaCobrancasDoJogador(page, cenario.b, "B");
