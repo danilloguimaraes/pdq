@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-02 Início</strong> (UC-01, UC-04, UC-10, UC-11, UC-13)
   <span class="estados">Estados:
-    <a href="#sucesso">Sucesso</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro em um bloco</a>
+    <a href="#sucesso">Sucesso</a><a href="#sem-dias">Sem dias de jogo</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro em um bloco</a>
   </span>
 </div>
 <div class="app">
@@ -25,13 +25,13 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
   <div class="cabecalho">
     <div><h1>Início</h1><p class="sub">qui, 17/12/2026</p></div>
-    <a class="btn" href="d04-abrir-jogo.html">Abrir jogo da quinta</a>
+    <a class="btn" href="d04-abrir-jogo.html">Abrir jogo</a>
   </div>
 
   <!-- Sucesso -->
@@ -46,8 +46,8 @@
       </section>
       <section class="cartao" aria-labelledby="b2">
         <h2 id="b2">Cobranças em aberto <a class="btn link" href="t13-cobrancas.html">Ver todas</a></h2>
-        <p class="numero-grande">R$ 505,00</p>
-        <p class="fraco">14 cobranças · <span class="etq erro">6 vencidas</span></p>
+        <p class="numero-grande">R$ 425,00</p>
+        <p class="fraco">13 cobranças · <span class="etq erro">6 vencidas</span></p>
       </section>
       <section class="cartao" aria-labelledby="b3">
         <h2 id="b3">Pendências <a class="btn link" href="t19-pendencias.html">Ver pendências</a></h2>
@@ -61,7 +61,23 @@
         </ul>
       </section>
     </div>
-    <p class="nota-proto">Premissa de UX: o conteúdo desta tela não está nos UCs (ver Pendências do passo 5). Só usa consultas que já existem.</p>
+    <p class="nota-proto">Premissa de UX: o conteúdo desta tela não está nos UCs (ver Pendências do passo 5). Só usa consultas que já existem. Jogo fora dos dias de jogo aparece com a etiqueta "Partida avulsa" depois da data e do local.</p>
+  </section>
+
+  <!-- Sem dias de jogo -->
+  <section class="estado" id="sem-dias">
+    <span class="rotulo-estado">Estado: aviso, nenhum dia de jogo vigente hoje (RN-14, RN-75)</span>
+    <div class="msg aviso" role="status">Nenhum dia de jogo configurado. Todo jogo aparece como partida avulsa. <a href="t11-valores.html#dias-vazio">Configurar dias de jogo</a></div>
+    <div class="grade-2">
+      <section class="cartao">
+        <h2>Jogos abertos</h2>
+        <ul class="lista-simples"><li><a href="t08-jogo.html#aberto">qui, 17/12/2026 · Fair Play</a><span><span class="etq aviso">Partida avulsa</span> <span class="etq aviso">Aberto</span></span></li></ul>
+      </section>
+      <section class="cartao"><h2>Cobranças em aberto</h2><p class="fraco">Nenhuma cobrança em aberto.</p></section>
+      <section class="cartao"><h2>Pendências</h2><p class="fraco">Nenhuma pendência.</p></section>
+      <section class="cartao"><h2>Extratos com entradas pendentes</h2><p class="fraco">Nenhum extrato com entrada pendente.</p></section>
+    </div>
+    <p class="nota-proto">Situação logo depois da migração, que não cria a configuração de dias de jogo. Sem ela, todo jogo vira partida avulsa, em qualquer dia da semana. O aviso some quando há dias de jogo vigentes hoje.</p>
   </section>
 
   <!-- Vazio -->

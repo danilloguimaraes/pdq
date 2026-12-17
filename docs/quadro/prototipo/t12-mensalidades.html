@@ -8,9 +8,9 @@
 </head>
 <body>
 <div class="proto">
-  <a href="index.html">Índice</a> · <strong>T-12 Gerar mensalidades</strong> (UC-08)
+  <a href="index.html">Índice</a> · <strong>T-12 Gerar mensalidades</strong> (UC-08, UC-17)
   <span class="estados">Estados:
-    <a href="#vazio">Vazio</a><a href="#montando">Montando prévia</a><a href="#previa">Prévia</a><a href="#previa-futuro">Prévia de mês futuro</a><a href="#gerando">Gerando</a><a href="#sucesso">Sucesso</a><a href="#nada">Nada a gerar</a><a href="#sem-vigente">Sem vigente</a><a href="#sem-mensalistas">Sem mensalistas</a><a href="#falha">Falha</a>
+    <a href="#vazio">Vazio</a><a href="#montando">Montando prévia</a><a href="#previa">Prévia</a><a href="#previa-futuro">Prévia de mês futuro</a><a href="#uma-partida">Uma partida, sem dias de jogo</a><a href="#sem-partidas">Nenhuma partida</a><a href="#gerando">Gerando</a><a href="#sucesso">Sucesso</a><a href="#nada">Nada a gerar</a><a href="#sem-vigente">Sem vigente</a><a href="#sem-mensalistas">Sem mensalistas</a><a href="#falha">Falha</a>
   </span>
 </div>
 <div class="app">
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -51,7 +51,7 @@
 
   <!-- Prévia -->
   <section class="estado" id="previa">
-    <span class="rotulo-estado">Estado: prévia com "valor por N partidas" (RN-36 a RN-40, CA-51, CA-52, CA-54)</span>
+    <span class="rotulo-estado">Estado: prévia com "valor por N partidas" e benefícios (RN-36 a RN-40, RN-81, RN-83, RN-84, CA-51, CA-52, CA-54, CA-146, CA-147, CA-152)</span>
     <form class="barra-filtros">
       <div class="campo"><label for="m3">Mês de referência</label><input id="m3" value="12/2026" size="8"></div>
       <button class="btn sec">Ver prévia</button>
@@ -60,48 +60,52 @@
       <div class="destaque-mensalidade">
         <div>
           <h2 id="mp1" style="margin-bottom:4px">Mensalidade de 12/2026</h2>
-          <p class="numero-grande por-partidas" style="margin:0">R$ 80,00 por 5 partidas</p>
+          <p class="numero-grande por-partidas" style="margin:0">R$ 80,00 por 6 partidas</p>
         </div>
         <p class="fraco" style="margin:0">Vencimento 10/12/2026</p>
       </div>
-      <p style="margin:8px 0 0">5 quintas em 12/2026: <strong>3 realizadas</strong> e <strong>2 previstas</strong>.</p>
-      <ul class="lista-quintas" aria-label="Quintas de 12/2026">
-        <li>03/12 · realizada</li>
-        <li>10/12 · realizada</li>
-        <li>17/12 · realizada</li>
-        <li class="prevista">24/12 · prevista</li>
-        <li class="prevista">31/12 · prevista</li>
+      <h3 style="margin:16px 0 4px">Partidas do mês</h3>
+      <p style="margin:0">6 partidas em 12/2026: <strong>4 realizadas</strong> e <strong>2 previstas</strong>.</p>
+      <ul class="lista-partidas" aria-label="Partidas de 12/2026">
+        <li><a href="t08-jogo.html#migrado">qui, 03/12 · Bora Bola</a> · realizada</li>
+        <li><a href="t08-jogo.html#conferido">qui, 10/12 · Fair Play</a> · realizada</li>
+        <li><a href="t08-jogo.html#avulsa">sáb, 12/12 · Fair Play</a> · partida avulsa · realizada</li>
+        <li><a href="t08-jogo.html#aberto">qui, 17/12 · Fair Play</a> · realizada</li>
+        <li class="prevista">qui, 24/12 · dia de jogo sem jogo · prevista</li>
+        <li class="prevista">qui, 31/12 · dia de jogo sem jogo · prevista</li>
       </ul>
+      <p class="pequeno fraco" style="margin:8px 0 0">Contam os jogos do mês marcados para contar e os dias de jogo de hoje em diante ainda sem jogo. O número só informa: não muda o valor.</p>
     </section>
     <div class="msg aviso" role="status"><strong>Alertas</strong><ul><li>Juca está como mensalista e tem posição padrão goleiro.</li></ul></div>
-    <div class="grade-2">
+    <div>
       <section class="cartao">
-        <h2>Vão receber (3)</h2>
+        <h2>Vão receber (4)</h2>
         <table>
-          <thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
+          <thead><tr><th scope="col">Nome</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
           <tbody>
-            <tr><td>Juca</td><td class="valor">R$ 80,00 por 5 partidas</td><td>10/12/2026</td></tr>
-            <tr><td>Naaldi</td><td class="valor">R$ 80,00 por 5 partidas</td><td>10/12/2026</td></tr>
-            <tr><td>Tiago</td><td class="valor">R$ 80,00 por 5 partidas</td><td>10/12/2026</td></tr>
+            <tr><td>Bruno Lima</td><td class="valor">Isenta: R$ 0,00 por 6 partidas (cheio R$ 80,00). Nasce paga.</td><td>10/12/2026</td></tr>
+            <tr><td>Juca</td><td class="valor">R$ 80,00 por 6 partidas</td><td>10/12/2026</td></tr>
+            <tr><td>Naaldi</td><td class="valor">R$ 80,00 por 6 partidas</td><td>10/12/2026</td></tr>
+            <tr><td>Tiago</td><td class="valor">R$ 40,00 por 6 partidas (cheio R$ 80,00, abatimento de 50%)</td><td>10/12/2026</td></tr>
           </tbody>
-          <tfoot><tr><td>Total</td><td class="valor">R$ 240,00</td><td></td></tr></tfoot>
+          <tfoot><tr><td>Total</td><td class="valor">R$ 200,00</td><td></td></tr></tfoot>
         </table>
       </section>
       <section class="cartao">
         <h2>Já têm mensalidade neste mês (1)</h2>
         <table>
-          <thead><tr><th scope="col">Jogador</th><th scope="col">Situação</th></tr></thead>
-          <tbody><tr><td>Bruno Lima</td><td><span class="etq sucesso">Paga</span></td></tr></tbody>
+          <thead><tr><th scope="col">Nome</th><th scope="col">Situação</th></tr></thead>
+          <tbody><tr><td>Rodrigo Alves</td><td><span class="etq sucesso">Paga</span></td></tr></tbody>
         </table>
       </section>
     </div>
-    <div class="acoes"><a class="btn" href="#sucesso">Gerar 3 mensalidades</a></div>
-    <p class="nota-proto">Premissa deste passo: a quantidade de partidas é o número de quintas do mês de referência com jogo. "Realizada" é quinta que já tem jogo registrado (aberto ou conferido; 17/12 está aberto). "Prevista" é quinta que ainda não chegou. Quinta que já passou sem jogo não conta. Num mês sem nenhum jogo ainda, todas as quintas do mês contam como previstas (ver o estado "Prévia de mês futuro"). A cobrança gerada guarda o número mostrado aqui. Cada quinta tem a palavra "realizada" ou "prevista", e a prevista tem borda tracejada: a borda não é o único sinal.</p>
+    <div class="acoes"><a class="btn" href="#sucesso">Gerar 4 mensalidades</a></div>
+    <p class="nota-proto">Dados de exemplo: dias de jogo "quinta-feira" desde 01/12/2026; jogos que contam em 03/12 (migrado), 10/12, 12/12 (partida avulsa, sábado) e 17/12; hoje é 17/12/2026. Jogo com data até hoje é "realizada"; dia de jogo de hoje em diante sem jogo é "prevista" (premissa de UC-08). Dia de jogo passado sem jogo e jogo desmarcado não aparecem (CA-136, CA-148, CA-159). Dois jogos na mesma data viram duas linhas. Cada jogo é link para T-08, onde a marcação pode mudar. Cada linha diz "realizada" ou "prevista" por escrito; a borda tracejada só reforça. N é calculado na hora (RN-81). Benefícios: Bruno Lima, isenção; Tiago, abatimento de 50%. O total soma o valor cobrado.</p>
   </section>
 
   <!-- Prévia de mês futuro -->
   <section class="estado" id="previa-futuro">
-    <span class="rotulo-estado">Estado: prévia de mês futuro, sem jogo ainda (A2, CA-57)</span>
+    <span class="rotulo-estado">Estado: prévia de mês futuro, sem jogo ainda (A2, CA-57, CA-150)</span>
     <form class="barra-filtros">
       <div class="campo"><label for="m8">Mês de referência</label><input id="m8" value="01/2027" size="8"></div>
       <button class="btn sec">Ver prévia</button>
@@ -114,30 +118,102 @@
         </div>
         <p class="fraco" style="margin:0">Vencimento 10/01/2027</p>
       </div>
-      <p style="margin:8px 0 0">4 quintas em 01/2027, todas <strong>previstas</strong>. Ainda não há jogo registrado neste mês.</p>
-      <ul class="lista-quintas" aria-label="Quintas de 01/2027">
-        <li class="prevista">07/01 · prevista</li>
-        <li class="prevista">14/01 · prevista</li>
-        <li class="prevista">21/01 · prevista</li>
-        <li class="prevista">28/01 · prevista</li>
+      <h3 style="margin:16px 0 4px">Partidas do mês</h3>
+      <p style="margin:0">4 partidas em 01/2027, todas previstas. Ainda não há jogo realizado neste mês.</p>
+      <ul class="lista-partidas" aria-label="Partidas de 01/2027">
+        <li class="prevista">qui, 07/01 · dia de jogo sem jogo · prevista</li>
+        <li class="prevista">qui, 14/01 · dia de jogo sem jogo · prevista</li>
+        <li class="prevista">qui, 21/01 · dia de jogo sem jogo · prevista</li>
+        <li class="prevista">qui, 28/01 · dia de jogo sem jogo · prevista</li>
       </ul>
+      <p class="pequeno fraco" style="margin:8px 0 0">Contam os jogos do mês marcados para contar e os dias de jogo de hoje em diante ainda sem jogo. O número só informa: não muda o valor.</p>
     </section>
     <div class="msg aviso" role="status"><strong>Alertas</strong><ul><li>Juca está como mensalista e tem posição padrão goleiro.</li></ul></div>
     <section class="cartao">
-      <h2>Vão receber (4)</h2>
+      <h2>Vão receber (5)</h2>
       <table>
-        <thead><tr><th scope="col">Jogador</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
+        <thead><tr><th scope="col">Nome</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
         <tbody>
-          <tr><td>Bruno Lima</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
+          <tr><td>Bruno Lima</td><td class="valor">Isenta: R$ 0,00 por 4 partidas (cheio R$ 90,00). Nasce paga.</td><td>10/01/2027</td></tr>
           <tr><td>Juca</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
           <tr><td>Naaldi</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
-          <tr><td>Tiago</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
+          <tr><td>Rodrigo Alves</td><td class="valor">R$ 90,00 por 4 partidas</td><td>10/01/2027</td></tr>
+          <tr><td>Tiago</td><td class="valor">R$ 45,00 por 4 partidas (cheio R$ 90,00, abatimento de 50%)</td><td>10/01/2027</td></tr>
         </tbody>
-        <tfoot><tr><td>Total</td><td class="valor">R$ 360,00</td><td></td></tr></tfoot>
+        <tfoot><tr><td>Total</td><td class="valor">R$ 315,00</td><td></td></tr></tfoot>
       </table>
     </section>
-    <div class="acoes"><a class="btn" href="#sucesso">Gerar 4 mensalidades</a></div>
-    <p class="nota-proto">O valor de 01/2027 vem da vigência de 01/01/2027 em T-11 (R$ 90,00).</p>
+    <div class="acoes"><a class="btn" href="#sucesso">Gerar 5 mensalidades</a></div>
+    <p class="nota-proto">O valor de 01/2027 vem da vigência de 01/01/2027 em T-11 (R$ 90,00). Com "segunda-feira e quinta-feira" desde 01/01/2027, seriam 8 partidas (CA-151).</p>
+  </section>
+
+  <!-- Uma partida, sem dias de jogo -->
+  <section class="estado" id="uma-partida">
+    <span class="rotulo-estado">Estado: singular, uma partida, sem dias de jogo no mês (A3, RN-81)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m9">Mês de referência</label><input id="m9" value="01/2027" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+    <div class="msg aviso" role="status">Não há dias de jogo configurados em 01/2027. O número conta só os jogos do mês. Configure em <a href="t11-valores.html#dias-vazio">Configurações › Valores e dias de jogo</a>.</div>
+    <section class="cartao" aria-labelledby="mp3">
+      <div class="destaque-mensalidade">
+        <div>
+          <h2 id="mp3" style="margin-bottom:4px">Mensalidade de 01/2027</h2>
+          <p class="numero-grande por-partidas" style="margin:0">R$ 90,00 por 1 partida</p>
+        </div>
+        <p class="fraco" style="margin:0">Vencimento 10/01/2027</p>
+      </div>
+      <h3 style="margin:16px 0 4px">Partidas do mês</h3>
+      <p style="margin:0">1 partida em 01/2027, prevista. Ainda não há jogo realizado neste mês.</p>
+      <ul class="lista-partidas" aria-label="Partidas de 01/2027">
+        <li class="prevista"><a href="t08-jogo.html#aberto">sáb, 09/01 · Fair Play</a> · partida avulsa · prevista</li>
+      </ul>
+      <p class="pequeno fraco" style="margin:8px 0 0">Contam os jogos do mês marcados para contar e os dias de jogo de hoje em diante ainda sem jogo. O número só informa: não muda o valor.</p>
+    </section>
+    <section class="cartao">
+      <h2>Vão receber (5)</h2>
+      <table>
+        <thead><tr><th scope="col">Nome</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
+        <tbody>
+          <tr><td>Juca</td><td class="valor">R$ 90,00 por 1 partida</td><td>10/01/2027</td></tr>
+          <tr><td colspan="3" class="fraco pequeno">… os outros mensalistas, como na prévia de mês futuro.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p class="nota-proto">Cenário de exemplo: os dias de jogo foram excluídos em T-11 e há um jogo aberto para sábado, 09/01/2027. O alerta não bloqueia. Com uma partida, o texto vai para o singular ("por 1 partida", "1 partida em 01/2027, prevista."); a forma do resumo no singular é premissa deste passo.</p>
+  </section>
+
+  <!-- Nenhuma partida -->
+  <section class="estado" id="sem-partidas">
+    <span class="rotulo-estado">Estado: N zero, nenhuma partida no mês (A3, RN-81)</span>
+    <form class="barra-filtros">
+      <div class="campo"><label for="m10">Mês de referência</label><input id="m10" value="01/2027" size="8"></div>
+      <button class="btn sec">Ver prévia</button>
+    </form>
+    <div class="msg aviso" role="status">Não há dias de jogo configurados em 01/2027. O número conta só os jogos do mês. Configure em <a href="t11-valores.html#dias-vazio">Configurações › Valores e dias de jogo</a>.</div>
+    <section class="cartao" aria-labelledby="mp4">
+      <div class="destaque-mensalidade">
+        <div>
+          <h2 id="mp4" style="margin-bottom:4px">Mensalidade de 01/2027</h2>
+          <p class="numero-grande por-partidas" style="margin:0">R$ 90,00, nenhuma partida em 01/2027</p>
+        </div>
+        <p class="fraco" style="margin:0">Vencimento 10/01/2027</p>
+      </div>
+      <h3 style="margin:16px 0 4px">Partidas do mês</h3>
+      <p style="margin:0">Nenhuma partida em 01/2027.</p>
+    </section>
+    <section class="cartao">
+      <h2>Vão receber (5)</h2>
+      <table>
+        <thead><tr><th scope="col">Nome</th><th scope="col" class="valor">Mensalidade</th><th scope="col">Vencimento</th></tr></thead>
+        <tbody>
+          <tr><td>Juca</td><td class="valor">R$ 90,00, nenhuma partida em 01/2027</td><td>10/01/2027</td></tr>
+          <tr><td colspan="3" class="fraco pequeno">… os outros mensalistas, no mesmo formato.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="acoes"><a class="btn" href="#sucesso">Gerar 5 mensalidades</a></div>
+    <p class="nota-proto">Cenário de exemplo: dias de jogo excluídos em T-11 e nenhum jogo aberto em 01/2027. O número só informa; a geração continua possível.</p>
   </section>
 
   <!-- Gerando -->
@@ -149,12 +225,13 @@
 
   <!-- Sucesso -->
   <section class="estado" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso (CA-50)</span>
-    <div class="msg sucesso" role="status">3 mensalidades de 12/2026 geradas. <a href="t13-cobrancas.html">Ver cobranças em aberto</a></div>
+    <span class="rotulo-estado">Estado: sucesso (CA-50, CA-152)</span>
+    <div class="msg sucesso" role="status">4 mensalidades de 12/2026 geradas, 1 isenta. <a href="t13-cobrancas.html">Ver cobranças em aberto</a></div>
     <form class="barra-filtros">
       <div class="campo"><label for="m4">Mês de referência</label><input id="m4" value="12/2026" size="8"></div>
       <button class="btn sec">Ver prévia</button>
     </form>
+    <p class="nota-proto">Sem mensalidade isenta, a mensagem é só "{n} mensalidades de {mm/aaaa} geradas.". A isenta nasce paga e não aparece em T-13.</p>
   </section>
 
   <!-- Nada a gerar -->
@@ -165,14 +242,25 @@
       <button class="btn sec">Ver prévia</button>
     </form>
     <div class="msg info" role="status">Nada a gerar. Todos os mensalistas ativos já têm mensalidade em 12/2026.</div>
+    <section class="cartao" aria-labelledby="mp5">
+      <div class="destaque-mensalidade">
+        <div>
+          <h2 id="mp5" style="margin-bottom:4px">Mensalidade de 12/2026</h2>
+          <p class="numero-grande por-partidas" style="margin:0">R$ 80,00 por 6 partidas</p>
+        </div>
+        <p class="fraco" style="margin:0">Vencimento 10/12/2026</p>
+      </div>
+      <p style="margin:12px 0 0">6 partidas em 12/2026: <strong>4 realizadas</strong> e <strong>2 previstas</strong>. <span class="fraco">Lista das partidas como no estado Prévia.</span></p>
+    </section>
     <section class="cartao">
-      <h2>Já têm mensalidade neste mês (4)</h2>
-      <table><thead><tr><th scope="col">Jogador</th><th scope="col">Situação</th></tr></thead>
+      <h2>Já têm mensalidade neste mês (5)</h2>
+      <table><thead><tr><th scope="col">Nome</th><th scope="col">Situação</th></tr></thead>
         <tbody>
-          <tr><td>Bruno Lima</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>Bruno Lima</td><td><span class="etq info">Isenta</span></td></tr>
           <tr><td>Juca</td><td><span class="etq aviso">Aberta</span></td></tr>
           <tr><td>Naaldi</td><td><span class="etq aviso">Aberta</span></td></tr>
-          <tr><td>Tiago</td><td><span class="etq">Dispensada</span></td></tr>
+          <tr><td>Rodrigo Alves</td><td><span class="etq sucesso">Paga</span></td></tr>
+          <tr><td>Tiago</td><td><span class="etq aviso">Aberta</span></td></tr>
         </tbody></table>
     </section>
   </section>
@@ -181,10 +269,11 @@
   <section class="estado" id="sem-vigente">
     <span class="rotulo-estado">Estado: erro, sem mensalidade vigente (E1, CA-53)</span>
     <form class="barra-filtros">
-      <div class="campo"><label for="m6">Mês de referência</label><input id="m6" value="11/2026" size="8"></div>
+      <div class="campo"><label for="m6">Mês de referência</label><input id="m6" value="07/2026" size="8"></div>
       <button class="btn sec">Ver prévia</button>
     </form>
-    <div class="msg erro" role="alert">Não há mensalidade vigente em 01/11/2026. Cadastre em <a href="t11-valores.html">Configurações › Valores</a>.</div>
+    <div class="msg erro" role="alert">Não há mensalidade vigente em 01/07/2026. Cadastre em <a href="t11-valores.html">Configurações › Valores e dias de jogo</a>.</div>
+    <p class="nota-proto">A primeira mensalidade de T-11 vale desde 01/08/2026.</p>
   </section>
 
   <!-- Sem mensalistas -->
@@ -202,7 +291,7 @@
     <span class="rotulo-estado">Estado: erro na gravação (E3)</span>
     <div class="msg erro" role="alert">Não foi possível gerar. Nenhuma mensalidade foi criada.</div>
     <p class="fraco">A prévia continua na tela, como no estado Prévia.</p>
-    <div class="acoes"><a class="btn" href="#sucesso">Gerar 3 mensalidades</a></div>
+    <div class="acoes"><a class="btn" href="#sucesso">Gerar 4 mensalidades</a></div>
   </section>
 </main>
 </div>

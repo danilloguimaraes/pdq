@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -33,7 +33,7 @@
 
   <!-- Sucesso -->
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso</span>
+    <span class="rotulo-estado">Estado: sucesso (RN-13, RN-14, RN-62, RN-76)</span>
     <form class="barra-filtros">
       <div class="campo"><label for="d1">De</label><input id="d1" value="01/09/2026" size="10"></div>
       <div class="campo"><label for="a1">Até</label><input id="a1" value="17/12/2026" size="10"></div>
@@ -41,27 +41,29 @@
       <button class="btn sec">Filtrar</button>
     </form>
     <div class="tabela-moldura"><table>
-      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Origem</th><th scope="col">Situação</th><th scope="col" class="valor">Presentes</th><th scope="col" class="valor">Faltas</th></tr></thead>
+      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Origem</th><th scope="col">Situação</th><th scope="col">Partidas da mensalidade</th><th scope="col" class="valor">Presentes</th><th scope="col" class="valor">Faltas</th></tr></thead>
       <tbody>
-        <tr><td><a href="t08-jogo.html#aberto">qui, 17/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq aviso">Aberto</span></td><td class="valor">—</td><td class="valor">—</td></tr>
-        <tr><td><a href="t08-jogo.html#conferido">qui, 10/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">14</td><td class="valor">1</td></tr>
-        <tr><td><a href="t08-jogo.html#migrado">qui, 03/12/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">16</td><td class="valor">2</td></tr>
-        <tr><td><a href="t08-jogo.html#migrado">qui, 26/11/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">15</td><td class="valor">0</td></tr>
-        <tr><td><a href="t08-jogo.html#migrado">qui, 19/11/2026</a></td><td>Fair Play</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">17</td><td class="valor">1</td></tr>
+        <tr><td><a href="t08-jogo.html#aberto">qui, 17/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq aviso">Aberto</span></td><td>Conta</td><td class="valor">—</td><td class="valor">—</td></tr>
+        <tr><td><a href="t08-jogo.html#avulsa">sáb, 12/12/2026</a> <span class="etq aviso">Partida avulsa</span></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">12</td><td class="valor">0</td></tr>
+        <tr><td><a href="t08-jogo.html#conferido">qui, 10/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">13</td><td class="valor">1</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 03/12/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">16</td><td class="valor">2</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 26/11/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">15</td><td class="valor">0</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 19/11/2026</a></td><td>Fair Play</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">17</td><td class="valor">1</td></tr>
       </tbody>
     </table></div>
-    <p class="nota-proto">Da data mais recente para a mais antiga. Presentes e faltas são calculados das presenças (RN-62).</p>
+    <p class="nota-proto">Da data mais recente para a mais antiga; na mesma data, por local. Presentes e faltas são calculados das presenças (RN-62). Jogo fora dos dias de jogo vigentes leva a etiqueta "Partida avulsa" (RN-14); jogo migrado nunca leva (INV-48) e sempre "Conta". Jogo desmarcado em T-08 mostra "Não conta". Dias de jogo de exemplo: quinta-feira, desde 01/12/2026.</p>
   </section>
 
   <!-- Excluído -->
   <section class="estado" id="excluido">
     <span class="rotulo-estado">Estado: sucesso após excluir (UC-04 A3, CA-21)</span>
-    <div class="msg sucesso" role="status">Jogo de 17/12/2026 excluído.</div>
+    <div class="msg sucesso" role="status">Jogo de 17/12/2026 em Fair Play excluído.</div>
     <div class="tabela-moldura"><table>
-      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Origem</th><th scope="col">Situação</th><th scope="col" class="valor">Presentes</th><th scope="col" class="valor">Faltas</th></tr></thead>
+      <thead><tr><th scope="col">Data</th><th scope="col">Local</th><th scope="col">Origem</th><th scope="col">Situação</th><th scope="col">Partidas da mensalidade</th><th scope="col" class="valor">Presentes</th><th scope="col" class="valor">Faltas</th></tr></thead>
       <tbody>
-        <tr><td><a href="t08-jogo.html#conferido">qui, 10/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">14</td><td class="valor">1</td></tr>
-        <tr><td><a href="t08-jogo.html#migrado">qui, 03/12/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td class="valor">16</td><td class="valor">2</td></tr>
+        <tr><td><a href="t08-jogo.html#avulsa">sáb, 12/12/2026</a> <span class="etq aviso">Partida avulsa</span></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">12</td><td class="valor">0</td></tr>
+        <tr><td><a href="t08-jogo.html#conferido">qui, 10/12/2026</a></td><td>Fair Play</td><td>Sistema</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">13</td><td class="valor">1</td></tr>
+        <tr><td><a href="t08-jogo.html#migrado">qui, 03/12/2026</a></td><td>Bora Bola</td><td>Migração</td><td><span class="etq sucesso">Conferido</span></td><td>Conta</td><td class="valor">16</td><td class="valor">2</td></tr>
       </tbody>
     </table></div>
   </section>

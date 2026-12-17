@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>T-08 Jogo</strong> (UC-04, UC-05, UC-06, UC-14)
   <span class="estados">Estados:
-    <a href="#aberto">Aberto sem lista</a><a href="#gravada">Lista gravada</a><a href="#conferido">Conferido</a><a href="#substituida">Lista substituída</a><a href="#migrado">Migrado</a><a href="#excluir">Excluir</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+    <a href="#aberto">Aberto sem lista</a><a href="#gravada">Lista gravada</a><a href="#conferido">Conferido</a><a href="#avulsa">Partida avulsa</a><a href="#desmarcado">Deixou de contar</a><a href="#marcado">Passou a contar</a><a href="#marcacao-gravando">Marcação gravando</a><a href="#marcacao-erro">Marcação com erro</a><a href="#substituida">Lista substituída</a><a href="#migrado">Migrado</a><a href="#excluir">Excluir</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
   </span>
 </div>
 <div class="app">
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -35,25 +35,36 @@
   <section class="estado padrao" id="aberto">
     <span class="rotulo-estado">Estado: vazio, jogo aberto sem lista (CA-16)</span>
     <div class="cabecalho">
-      <div><h1>qui, 17/12/2026 · Fair Play</h1><p class="sub">Origem: sistema · <span class="etq aviso">Aberto</span></p></div>
+      <div><h1>Jogo de qui, 17/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq aviso">Aberto</span></p></div>
       <div class="acoes">
         <a class="btn sec" href="d04-abrir-jogo.html#edicao">Editar data ou local</a>
         <a class="btn perigo-sec" href="#excluir">Excluir jogo</a>
       </div>
     </div>
+    <div class="marcacao">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <a class="btn sec peq" href="#marcacao-gravando">Não contar nas partidas</a>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
     <div class="vazio">
       <p>Lista ainda não registrada.</p>
       <a class="btn" href="t09-lista.html">Colar a lista</a>
     </div>
+    <p class="nota-proto">O nome do local abre o perfil do local (T-05b). O botão da marcação grava na hora, sem confirmação (UC-04 A4, RN-76), e diz o que vai fazer. O resultado é anunciado na região viva.</p>
   </section>
 
   <!-- Lista gravada -->
   <section class="estado" id="gravada">
-    <span class="rotulo-estado">Estado: sucesso, vindo de T-10 (UC-05)</span>
-    <div class="msg sucesso" role="status">Lista gravada. 8 cobranças de avulso geradas.</div>
+    <span class="rotulo-estado">Estado: sucesso, vindo de T-10 (UC-05, RN-83, RN-84)</span>
+    <div class="msg sucesso" role="status">Lista gravada. 8 cobranças de avulso geradas, 1 isenta.</div>
     <div class="cabecalho">
-      <div><h1>qui, 17/12/2026 · Fair Play</h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span></p></div>
+      <div><h1>Jogo de qui, 17/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span></p></div>
       <a class="btn sec" href="t09-lista.html#substituicao">Colar a lista de novo</a>
+    </div>
+    <div class="marcacao">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <a class="btn sec peq" href="#marcacao-gravando">Não contar nas partidas</a>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
     </div>
     <div class="grade-4" style="margin-bottom:16px">
       <div class="cartao"><span class="fraco">Presentes</span><div class="numero-grande">13</div></div>
@@ -72,7 +83,7 @@
         <tr><td>3</td><td><a href="t04-jogador.html">Bruno Lima</a></td><td class="mono">Bruno</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
         <tr><td>4</td><td><a href="t04-jogador.html">José Pereira</a></td><td class="mono">Zé</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
         <tr><td>5</td><td><a href="t04-jogador.html">Rafael Lima</a></td><td class="mono">Rafa</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>6</td><td><a href="t04-jogador.html">Tiago</a></td><td class="mono">Tiago</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>6</td><td><a href="t04-jogador.html#beneficio-ativo">Tiago</a></td><td class="mono">Tiago</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
         <tr><td>7</td><td><a href="t04-jogador.html">Léo Andrade</a></td><td class="mono">Léo</td><td><span class="etq sucesso">Presente</span></td><td class="fraco">convidado do Naaldi</td></tr>
         <tr><td>8</td><td><a href="t04-jogador.html">Gustavo</a></td><td class="mono">Gustavo</td><td><span class="etq erro">Falta</span></td><td class="fraco">zagueiro</td></tr>
         <tr><td>9</td><td><a href="t04-jogador.html">Fábio Costa</a></td><td class="mono">Fabinho</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
@@ -84,9 +95,9 @@
         <tr><td>—</td><td><a href="t04-jogador.html">Vitor</a></td><td class="mono">Vitor</td><td><span class="etq">Reserva</span></td><td></td></tr>
       </tbody>
     </table></div>
-    <p class="nota-proto">"Nome como escrito" é o texto do item na versão confirmada, sem alteração (com emoji e marcas, se houver). Fica guardado na presença (P-22).</p>
+    <p class="nota-proto">"Nome como escrito" é o texto do item na versão confirmada, sem alteração (com emoji e marcas, se houver). Fica guardado na presença (P-22). A cobrança isenta é a de Léo Andrade (isenção por benefício); ela nasce paga e não aparece em T-13. Sem cobrança isenta, a mensagem é só "Lista gravada. 8 cobranças de avulso geradas."</p>
     <details class="grupo-recolhivel"><summary>Texto da lista (versão atual, confirmada em 17/12/2026)</summary>
-      <div class="conteudo"><pre class="folha">PELADA DE QUINTA 16/12
+      <div class="conteudo"><pre class="folha">PELADA 16/12
 Fair Play 20h
 
 GOLEIROS
@@ -104,11 +115,16 @@ LINHA
   <section class="estado" id="conferido">
     <span class="rotulo-estado">Estado: sucesso, jogo conferido de origem sistema (CA-19)</span>
     <div class="cabecalho">
-      <div><h1>qui, 10/12/2026 · Fair Play</h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span></p></div>
+      <div><h1>Jogo de qui, 10/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span></p></div>
       <a class="btn sec" href="t09-lista.html#substituicao">Colar a lista de novo</a>
     </div>
+    <div class="marcacao">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <a class="btn sec peq" href="#marcacao-gravando">Não contar nas partidas</a>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
     <div class="grade-4" style="margin-bottom:16px">
-      <div class="cartao"><span class="fraco">Presentes</span><div class="numero-grande">14</div></div>
+      <div class="cartao"><span class="fraco">Presentes</span><div class="numero-grande">13</div></div>
       <div class="cartao"><span class="fraco">Faltas</span><div class="numero-grande">1</div></div>
       <div class="cartao"><span class="fraco">Reservas</span><div class="numero-grande">0</div></div>
     </div>
@@ -123,21 +139,20 @@ LINHA
         <tr><td>2</td><td><a href="t04-jogador.html">Carlos Alberto</a></td><td class="mono">Alemão</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
         <tr><td>3</td><td><a href="t04-jogador.html">Bruno Lima</a></td><td class="mono">Bruno</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
         <tr><td>4</td><td><a href="t04-jogador.html">José Pereira</a></td><td class="mono">Zé</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>5</td><td><a href="t04-jogador.html">Tiago</a></td><td class="mono">Tiago</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>6</td><td><a href="t04-jogador.html">Léo Andrade</a></td><td class="mono">Léo</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>7</td><td><a href="t04-jogador.html">Gustavo</a></td><td class="mono">Gustavo</td><td><span class="etq erro">Falta</span></td><td></td></tr>
-        <tr><td>8</td><td><a href="t04-jogador.html">Fábio Costa</a></td><td class="mono">Fabinho</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>9</td><td><a href="t04-jogador.html">Paulo Henrique</a></td><td class="mono">PH</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>10</td><td><a href="t04-jogador.html">Diego</a></td><td class="mono">Diego</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>11</td><td><a href="t04-jogador.html">André</a></td><td class="mono">André</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>12</td><td><a href="t04-jogador.html">Vitor</a></td><td class="mono">Vitor</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
-        <tr><td>13</td><td><a href="t04-jogador.html">Rodrigo Alves</a></td><td class="mono">Rodrigo</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>5</td><td><a href="t04-jogador.html#beneficio-ativo">Tiago</a></td><td class="mono">Tiago</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>6</td><td><a href="t04-jogador.html">Gustavo</a></td><td class="mono">Gustavo</td><td><span class="etq erro">Falta</span></td><td></td></tr>
+        <tr><td>7</td><td><a href="t04-jogador.html">Fábio Costa</a></td><td class="mono">Fabinho</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>8</td><td><a href="t04-jogador.html">Paulo Henrique</a></td><td class="mono">PH</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>9</td><td><a href="t04-jogador.html">Diego</a></td><td class="mono">Diego</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>10</td><td><a href="t04-jogador.html">André</a></td><td class="mono">André</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>11</td><td><a href="t04-jogador.html">Vitor</a></td><td class="mono">Vitor</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
+        <tr><td>12</td><td><a href="t04-jogador.html">Rodrigo Alves</a></td><td class="mono">Rodrigo</td><td><span class="etq sucesso">Presente</span></td><td></td></tr>
         <tr class="grupo"><th colspan="5" scope="colgroup">Reserva</th></tr>
         <tr><td colspan="5" class="fraco">Nenhum reserva.</td></tr>
       </tbody>
     </table></div>
     <details class="grupo-recolhivel" open><summary>Texto da lista (versão atual, confirmada em 17/12/2026)</summary>
-      <div class="conteudo"><pre class="folha">PELADA QUINTA 10/12 - FAIR PLAY
+      <div class="conteudo"><pre class="folha">PELADA 10/12 - FAIR PLAY
 GOLEIROS
 1- Juca
 2- Marcão
@@ -145,13 +160,13 @@ LINHA
 1- Naaldi
 2- Alemão
 …
-12- Vitor
-13- Rodrigo</pre></div>
+11- Vitor
+12- Rodrigo</pre></div>
     </details>
     <details class="grupo-recolhivel"><summary>Versões anteriores (1)</summary>
       <div class="conteudo">
         <p class="fraco pequeno">Confirmada em 10/12/2026 · substituída em 17/12/2026</p>
-        <pre class="folha">PELADA QUINTA 10/12 - FAIR PLAY
+        <pre class="folha">PELADA 10/12 - FAIR PLAY
 GOLEIROS
 1- Juca
 2- Marcão
@@ -160,29 +175,109 @@ LINHA
 2- Alemão
 …
 5- Rafa
+6- Léo
 …</pre>
       </div>
     </details>
   </section>
 
+  <!-- Partida avulsa -->
+  <section class="estado" id="avulsa">
+    <span class="rotulo-estado">Estado: sucesso, partida avulsa conferida, conta nas partidas (RN-14, RN-76, CA-147, CA-158)</span>
+    <div class="cabecalho">
+      <div><h1>Jogo de sáb, 12/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span> · <span class="etq aviso">Partida avulsa</span></p></div>
+      <a class="btn sec" href="t09-lista.html#substituicao">Colar a lista de novo</a>
+    </div>
+    <div class="marcacao">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <a class="btn sec peq" href="#desmarcado">Não contar nas partidas</a>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
+    <div class="grade-4" style="margin-bottom:16px">
+      <div class="cartao"><span class="fraco">Presentes</span><div class="numero-grande">12</div></div>
+      <div class="cartao"><span class="fraco">Faltas</span><div class="numero-grande">0</div></div>
+      <div class="cartao"><span class="fraco">Reservas</span><div class="numero-grande">0</div></div>
+    </div>
+    <p class="fraco">Lista, totais e texto como num jogo conferido comum (lista omitida aqui).</p>
+    <p class="nota-proto">12/12/2026 é sábado, fora dos dias de jogo de exemplo (quinta-feira). A partida avulsa segue o mesmo fluxo de lista e cobranças (CA-158). Com a marcação, ela entra na prévia de 12/2026 em T-12 como "sáb, 12/12 · Fair Play · partida avulsa · realizada".</p>
+  </section>
+
+  <!-- Deixou de contar -->
+  <section class="estado" id="desmarcado">
+    <span class="rotulo-estado">Estado: sucesso, marcação desligada (UC-04 A4, CA-136, CA-159)</span>
+    <div class="msg sucesso" role="status">Este jogo deixou de contar nas partidas da mensalidade de 12/2026.</div>
+    <div class="cabecalho">
+      <div><h1>Jogo de sáb, 12/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span> · <span class="etq aviso">Partida avulsa</span></p></div>
+    </div>
+    <div class="marcacao">
+      <span class="texto">Não conta nas partidas da mensalidade de 12/2026.</span>
+      <a class="btn sec peq" href="#marcado">Contar nas partidas</a>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
+    <p class="nota-proto">A prévia de 12/2026 passa de "R$ 80,00 por 6 partidas" para "R$ 80,00 por 5 partidas", e 12/12 some da lista de partidas (CA-136). As cobranças já geradas mostram o N novo, calculado na hora.</p>
+  </section>
+
+  <!-- Passou a contar -->
+  <section class="estado" id="marcado">
+    <span class="rotulo-estado">Estado: sucesso, marcação ligada (UC-04 A4, CA-136)</span>
+    <div class="msg sucesso" role="status">Este jogo passou a contar nas partidas da mensalidade de 12/2026.</div>
+    <div class="cabecalho">
+      <div><h1>Jogo de sáb, 12/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span> · <span class="etq aviso">Partida avulsa</span></p></div>
+    </div>
+    <div class="marcacao">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <a class="btn sec peq" href="#desmarcado">Não contar nas partidas</a>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
+  </section>
+
+  <!-- Marcação gravando -->
+  <section class="estado" id="marcacao-gravando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, marcação gravando</span>
+    <div class="cabecalho">
+      <div><h1>Jogo de qui, 17/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq aviso">Aberto</span></p></div>
+    </div>
+    <div class="marcacao">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <button class="btn sec peq" disabled><span class="giro" aria-hidden="true"></span> Não contar nas partidas</button>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
+    <p class="nota-proto">O botão fica desabilitado até a resposta. Depois, a tela mostra o estado <a href="#desmarcado">"Deixou de contar"</a> ou o <a href="#marcacao-erro">erro</a>.</p>
+  </section>
+
+  <!-- Marcação com erro -->
+  <section class="estado" id="marcacao-erro">
+    <span class="rotulo-estado">Estado: erro ao mudar a marcação (UC-04 A4)</span>
+    <div class="msg erro" role="alert">Não foi possível mudar a marcação. Nada mudou.</div>
+    <div class="cabecalho">
+      <div><h1>Jogo de qui, 17/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq aviso">Aberto</span></p></div>
+    </div>
+    <div class="marcacao">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <a class="btn sec peq" href="#marcacao-gravando">Não contar nas partidas</a>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
+  </section>
+
   <!-- Substituída -->
   <section class="estado" id="substituida">
     <span class="rotulo-estado">Estado: sucesso, vindo de T-10 em substituição (UC-06)</span>
-    <div class="msg sucesso" role="status">Lista substituída. 1 cobrança criada, 1 dispensada, 2 pendências criadas. <a href="t19-pendencias.html">Ver pendências</a></div>
+    <div class="msg sucesso" role="status">Lista substituída. 2 cobranças criadas, 2 dispensadas, 2 pendências criadas. <a href="t19-pendencias.html">Ver pendências</a></div>
     <div class="cabecalho">
-      <div><h1>qui, 10/12/2026 · Fair Play</h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span></p></div>
+      <div><h1>Jogo de qui, 10/12/2026 · <a href="t05b-local.html">Fair Play</a></h1><p class="sub">Origem: sistema · <span class="etq sucesso">Conferido</span></p></div>
       <a class="btn sec" href="t09-lista.html#substituicao">Colar a lista de novo</a>
     </div>
-    <p class="fraco">Lista, totais e versões como no estado <a href="#conferido">Conferido</a>. A versão anterior aparece em "Versões anteriores" com a data da troca (CA-38, CA-96).</p>
+    <p class="fraco">Marcação, lista, totais e versões como no estado <a href="#conferido">Conferido</a>. A versão anterior aparece em "Versões anteriores" com a data da troca (CA-38, CA-96).</p>
   </section>
 
   <!-- Migrado -->
   <section class="estado" id="migrado">
-    <span class="rotulo-estado">Estado: sucesso, jogo migrado (RN-16, RN-63, RN-68, CA-98)</span>
+    <span class="rotulo-estado">Estado: sucesso, jogo migrado (RN-16, RN-63, RN-68, RN-76, CA-98)</span>
     <div class="cabecalho">
-      <div><h1>qui, 03/12/2026 · Bora Bola</h1><p class="sub">Origem: migração · <span class="etq sucesso">Conferido</span></p></div>
+      <div><h1>Jogo de qui, 03/12/2026 · <a href="t05b-local.html#sem-fotos">Bora Bola</a></h1><p class="sub">Origem: migração · <span class="etq sucesso">Conferido</span></p></div>
     </div>
     <div class="msg info">Jogo migrado do Histórico. Só consulta. Sem texto de lista.</div>
+    <div class="marcacao"><span class="texto">Jogo migrado: conta sempre nas partidas da mensalidade.</span></div>
     <div class="grade-4" style="margin-bottom:16px">
       <div class="cartao"><span class="fraco">Presentes</span><div class="numero-grande">16</div></div>
       <div class="cartao"><span class="fraco">Faltas</span><div class="numero-grande">2</div></div>
@@ -202,7 +297,7 @@ LINHA
         <tr><td colspan="3" class="fraco pequeno">… mais 11 presentes (lista encurtada no protótipo)</td></tr>
       </tbody>
     </table></div>
-    <p class="nota-proto">Sem Editar, Excluir nem Colar a lista (RN-15, RN-17, CA-19, CA-21). Sem número, sem anotação e com "Nome como escrito" vazio (INV-14). Ordem por nome, porque não há número.</p>
+    <p class="nota-proto">Sem Editar, Excluir, Colar a lista nem botão da marcação (RN-15, RN-17, RN-76, CA-19, CA-21). Jogo migrado nunca leva a etiqueta "Partida avulsa" (INV-48). Sem número, sem anotação e com "Nome como escrito" vazio (INV-14). Ordem por nome, porque não há número.</p>
   </section>
 
   <!-- Excluir -->
@@ -211,7 +306,7 @@ LINHA
     <div class="fundo-dialogo">
       <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dx">
         <header><h2 id="dx">Excluir jogo</h2></header>
-        <div class="corpo"><p>Excluir o jogo de 17/12/2026?</p></div>
+        <div class="corpo"><p>Excluir o jogo de 17/12/2026 em Fair Play?</p></div>
         <footer><a class="btn sec" href="#aberto">Cancelar</a><a class="btn perigo" href="t06-jogos.html#excluido">Excluir</a></footer>
       </div>
     </div>

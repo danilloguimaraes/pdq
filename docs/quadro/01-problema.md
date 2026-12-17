@@ -39,9 +39,9 @@ O organizador do futebol de quinta não consegue saber com segurança e sem trab
 Metas marcadas como "proposta" não vieram da especificação e precisam da aprovação do Danillo.
 
 - **S-01:** Migração fiel do Histórico. Para cada jogador e cada quinta, o número de presenças e faltas no sistema é igual ao número de X e F na aba. Meta: 100% de igualdade, com 145 jogadores, 127 quintas, 2.371 presenças e 16 faltas, e nenhum jogo criado em semana sem coluna.
-- **S-02:** Quintas novas lançadas pelo sistema. Meta: toda quinta jogada depois que o sistema entra em uso é registrada por ele. As 14 listas da Página5 (28/08 a 27/11/2025) não entram: da planilha só interessa o Histórico (decisão do Danillo no V1).
+- **S-02:** Jogos novos lançados pelo sistema. Meta: todo jogo jogado (no dia de jogo ou em partida avulsa) depois que o sistema entra em uso é registrada por ele. As 14 listas da Página5 (28/08 a 27/11/2025) não entram: da planilha só interessa o Histórico (decisão do Danillo no V1).
 - **S-03:** Nada gravado sem conferência. Meta: 100% das listas e das entradas de extrato gravadas só depois da confirmação do organizador.
-- **S-04:** Tempo para registrar uma quinta, do momento em que cola a lista até confirmar. Hoje: não medido. Meta proposta: até 5 minutos para uma lista típica.
+- **S-04:** Tempo para registrar um jogo, do momento em que cola a lista até confirmar. Hoje: não medido. Meta proposta: até 5 minutos para uma lista típica.
 - **S-05:** Nomes reconhecidos sem intervenção na conferência da lista. Hoje: não se aplica. Meta proposta: pelo menos 90% dos nomes de uma lista reconhecidos a partir da quarta quinta lançada pelo sistema.
 - **S-06:** Cobranças corretas. Meta: 100% das cobranças seguem a tabela de regras. Mensalista recebe uma cobrança por mês. Avulso de linha presente recebe uma por jogo. Avulso que faltou, goleiros e reservas não recebem cobrança por jogo.
 - **S-07:** Extrato sem duplicação. Meta: reenviar o mesmo extrato, ou um período que se sobrepõe, gera 0 pagamentos duplicados.

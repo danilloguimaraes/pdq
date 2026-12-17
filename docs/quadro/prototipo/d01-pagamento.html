@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>D-01 Pagamento em dinheiro</strong> (UC-09) · abre sobre <a href="t13-cobrancas.html">T-13</a> ou <a href="t15-cobrancas-jogador.html">T-15</a>
   <span class="estados">Estados:
-    <a href="#preenchido">Preenchido</a><a href="#parcial">Pagamento parcial</a><a href="#registrando">Registrando</a><a href="#valor-acima">Valor acima do saldo</a><a href="#data-futura">Data futura</a><a href="#falha">Falha</a>
+    <a href="#preenchido">Preenchido</a><a href="#beneficio">Cobrança com benefício</a><a href="#parcial">Pagamento parcial</a><a href="#registrando">Registrando</a><a href="#valor-acima">Valor acima do saldo</a><a href="#data-futura">Data futura</a><a href="#falha">Falha</a>
   </span>
 </div>
 <div class="app">
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -36,7 +36,7 @@
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="h1">
         <header><h2 id="h1">Pagamento em dinheiro</h2></header>
         <div class="corpo">
-          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
+          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · qui, 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
           <div class="linha-campos">
             <div class="campo"><label for="d1">Data</label><input id="d1" value="17/12/2026" size="10"></div>
             <div class="campo"><label for="v1">Valor</label><input id="v1" class="valor" value="R$ 25,00" size="10" autofocus></div>
@@ -48,6 +48,26 @@
     </div>
   </section>
 
+  <!-- Cobrança com benefício -->
+  <section class="estado" id="beneficio">
+    <span class="rotulo-estado">Estado: vazio, cobrança com benefício aplicado (RN-81, RN-83)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="hb">
+        <header><h2 id="hb">Pagamento em dinheiro</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogador</dt><dd>Tiago</dd><dt>Cobrança</dt><dd>Mensalidade · 12/2026 · R$ 40,00 por 6 partidas</dd><dt>Valor</dt><dd class="num">R$ 40,00 (cheio R$ 80,00, abatimento de 50%)</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 30,00</dd></dl>
+          <div class="linha-campos">
+            <div class="campo"><label for="db">Data</label><input id="db" value="17/12/2026" size="10"></div>
+            <div class="campo"><label for="vb">Valor</label><input id="vb" class="valor" value="R$ 30,00" size="10"></div>
+          </div>
+          <div class="campo"><label for="ob">Observação</label><input id="ob"></div>
+        </div>
+        <footer><a class="btn sec" href="t15-cobrancas-jogador.html">Cancelar</a><a class="btn" href="t13-cobrancas.html#pago">Registrar pagamento</a></footer>
+      </form>
+    </div>
+    <p class="nota-proto">O valor sugerido é o saldo. Cobrança isenta não tem "Pagar em dinheiro" (RN-84).</p>
+  </section>
+
   <!-- Parcial -->
   <section class="estado" id="parcial">
     <span class="rotulo-estado">Estado: cobrança com pagamento anterior</span>
@@ -55,7 +75,7 @@
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="h2">
         <header><h2 id="h2">Pagamento em dinheiro</h2></header>
         <div class="corpo">
-          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 15,00</dd></dl>
+          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · qui, 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 15,00</dd></dl>
           <div class="linha-campos">
             <div class="campo"><label for="d2">Data</label><input id="d2" value="17/12/2026" size="10"></div>
             <div class="campo"><label for="v2">Valor</label><input id="v2" class="valor" value="R$ 15,00" size="10"></div>
@@ -93,7 +113,7 @@
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="h4">
         <header><h2 id="h4">Pagamento em dinheiro</h2></header>
         <div class="corpo">
-          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · Fair Play</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
+          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · qui, 10/12/2026 · Fair Play</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
           <div class="linha-campos">
             <div class="campo"><label for="d4">Data</label><input id="d4" value="17/12/2026" size="10"></div>
             <div class="campo erro"><label for="v4">Valor</label><input id="v4" class="valor" value="R$ 30,00" size="10" aria-invalid="true" aria-describedby="v4e"><span class="msg-campo" id="v4e">O valor não pode passar do saldo de R$ 25,00.</span></div>

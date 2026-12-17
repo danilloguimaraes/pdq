@@ -8,9 +8,9 @@
 </head>
 <body>
 <div class="proto">
-  <a href="index.html">Índice</a> · <strong>T-03 Jogadores</strong> (UC-02, UC-14)
+  <a href="index.html">Índice</a> · <strong>T-03 Jogadores</strong> (UC-02, UC-14, UC-17)
   <span class="estados">Estados:
-    <a href="#sucesso">Sucesso</a><a href="#cadastrado">Jogador cadastrado</a><a href="#vazio">Sem jogadores</a><a href="#sem-resultado">Busca sem resultado</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+    <a href="#sucesso">Sucesso</a><a href="#com-beneficio">Filtro Com benefício</a><a href="#sem-beneficio">Nenhum com benefício</a><a href="#cadastrado">Jogador cadastrado</a><a href="#vazio">Sem jogadores</a><a href="#sem-resultado">Busca sem resultado</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
   </span>
 </div>
 <div class="app">
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -36,41 +36,80 @@
 
   <!-- Sucesso -->
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso</span>
+    <span class="rotulo-estado">Estado: sucesso (RN-77, CA-153)</span>
     <form class="barra-filtros" role="search">
       <div class="campo"><label for="b1">Buscar por nome ou apelido</label><input id="b1" type="search" size="32"></div>
       <div class="campo"><label for="f1">Situação</label><select id="f1"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+      <div class="campo"><label for="g1">Benefício</label><select id="g1"><option selected>Todos</option><option>Com benefício</option></select></div>
+      <a class="btn sec" href="#com-beneficio">Só com benefício</a>
     </form>
     <p class="fraco pequeno" role="status">142 jogadores ativos</p>
     <div class="tabela-moldura"><table>
       <thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Posição padrão</th><th scope="col">Convidado por</th><th scope="col">Apelidos</th><th scope="col">Situação</th></tr></thead>
       <tbody>
-        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-1.svg" alt="Carlos Alberto"><a href="t04-jogador.html">Carlos Alberto</a></span></td><td>Avulso</td><td>Linha</td><td>Naaldi</td><td>Alemão, Carlão</td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><span class="avatar" role="img" aria-label="Fábio Costa">FC</span><a href="t04-jogador.html#sem-contatos">Fábio Costa</a></span></td><td>Avulso</td><td>Linha</td><td>—</td><td>Fabinho</td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><span class="avatar" role="img" aria-label="José Pereira">JP</span><a href="t04-jogador.html#sem-contatos">José Pereira</a></span></td><td>Avulso</td><td>Linha</td><td>—</td><td>Zé, Maria Souza</td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-2.svg" alt="Juca"><a href="t04-jogador.html">Juca</a></span></td><td>Mensalista</td><td>Goleiro</td><td>—</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><span class="avatar" role="img" aria-label="Marcão">M</span><a href="t04-jogador.html#sem-contatos">Marcão</a></span></td><td>Avulso</td><td>Goleiro</td><td>Juca</td><td>Marcão GK</td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-3.svg" alt="Naaldi"><a href="t04-jogador.html">Naaldi</a></span></td><td>Mensalista</td><td>Linha</td><td>—</td><td>Nal, Naldi, Naaldinho <span class="fraco">+2</span></td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><span class="avatar" role="img" aria-label="Paulo Henrique">PH</span><a href="t04-jogador.html#sem-contatos">Paulo Henrique</a></span></td><td>Avulso</td><td>Não informada</td><td>Bruno Lima</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-4.svg" alt="Rafael Souza"><a href="t04-jogador.html">Rafael Souza</a></span></td><td>Avulso</td><td>Linha</td><td>—</td><td>Rafa</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">BL</span><a href="t04-jogador.html#sem-contatos">Bruno Lima</a> <span class="etq info">Isenção</span></span></td><td>Mensalista</td><td>Linha</td><td>—</td><td>Bruno</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-1.svg" alt=""><a href="t04-jogador.html">Carlos Alberto</a></span></td><td>Avulso</td><td>Linha</td><td>Naaldi</td><td>Alemão, Carlão</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">FC</span><a href="t04-jogador.html#sem-contatos">Fábio Costa</a></span></td><td>Avulso</td><td>Linha</td><td>—</td><td>Fabinho</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">JP</span><a href="t04-jogador.html#sem-contatos">José Pereira</a></span></td><td>Avulso</td><td>Linha</td><td>—</td><td>Zé, Maria Souza</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-2.svg" alt=""><a href="t04-jogador.html">Juca</a></span></td><td>Mensalista</td><td>Goleiro</td><td>—</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">LA</span><a href="t04-jogador.html#sem-contatos">Léo Andrade</a> <span class="etq info">Isenção</span></span></td><td>Avulso</td><td>Linha</td><td>Naaldi</td><td>Léo</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">M</span><a href="t04-jogador.html#sem-contatos">Marcão</a></span></td><td>Avulso</td><td>Goleiro</td><td>Juca</td><td>Marcão GK</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-3.svg" alt=""><a href="t04-jogador.html">Naaldi</a></span></td><td>Mensalista</td><td>Linha</td><td>—</td><td>Nal, Naldi, Naaldinho <span class="fraco">+2</span></td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">PH</span><a href="t04-jogador.html#sem-contatos">Paulo Henrique</a> <span class="etq info">Abatimento 20%</span></span></td><td>Avulso</td><td>Não informada</td><td>Bruno Lima</td><td>PH</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-4.svg" alt=""><a href="t04-jogador.html">Rafael Souza</a></span></td><td>Avulso</td><td>Linha</td><td>—</td><td>Rafa</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">T</span><a href="t04-jogador.html#beneficio-ativo">Tiago</a> <span class="etq info">Abatimento 50%</span></span></td><td>Mensalista</td><td>Linha</td><td>—</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
       </tbody>
     </table></div>
-    <p class="nota-proto">Lista ordenada por nome. Clicar no nome abre T-04 em modo edição (A1). A miniatura redonda mostra a foto do jogador. Sem foto, mostra as iniciais do nome (primeira letra do primeiro e do último nome; nome de uma palavra mostra só a primeira letra) sobre fundo neutro. O texto alternativo da foto e das iniciais é o nome do jogador. Os nomes sem foto abrem T-04 no estado "Sem contatos".</p>
+    <p class="nota-proto">Lista ordenada por nome. Clicar no nome abre T-04 em modo edição (A1). A miniatura redonda mostra a foto ou, sem foto, as iniciais (primeira letra do primeiro e do último nome; nome de uma palavra, só a primeira letra) sobre fundo neutro. A miniatura é decorativa (texto alternativo vazio; iniciais escondidas do leitor de tela), porque o nome está logo ao lado. A etiqueta de benefício ("Abatimento {p}%" ou "Isenção") aparece ao lado do nome no filtro Todos. Contatos não aparecem e não entram na busca.</p>
+  </section>
+
+  <!-- Filtro Com benefício -->
+  <section class="estado" id="com-beneficio">
+    <span class="rotulo-estado">Estado: filtro Benefício = Com benefício (UC-17 A4, CA-153)</span>
+    <form class="barra-filtros" role="search">
+      <div class="campo"><label for="b4">Buscar por nome ou apelido</label><input id="b4" type="search" size="32"></div>
+      <div class="campo"><label for="f4">Situação</label><select id="f4"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+      <div class="campo"><label for="g4">Benefício</label><select id="g4"><option>Todos</option><option selected>Com benefício</option></select></div>
+      <a class="btn sec" href="#sucesso">Mostrar todos</a>
+    </form>
+    <p class="fraco pequeno" role="status">4 jogadores ativos com benefício</p>
+    <div class="tabela-moldura"><table>
+      <thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Benefício</th><th scope="col">Convidado por</th><th scope="col">Situação</th></tr></thead>
+      <tbody>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">BL</span><a href="t04-jogador.html#sem-contatos">Bruno Lima</a></span></td><td>Mensalista</td><td>Isenção · cuida das finanças</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">LA</span><a href="t04-jogador.html#sem-contatos">Léo Andrade</a></span></td><td>Avulso</td><td>Isenção · reserva a quadra</td><td>Naaldi</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">PH</span><a href="t04-jogador.html#sem-contatos">Paulo Henrique</a></span></td><td>Avulso</td><td>Abatimento de 20% · leva as bolas</td><td>Bruno Lima</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">T</span><a href="t04-jogador.html#beneficio-ativo">Tiago</a></span></td><td>Mensalista</td><td>Abatimento de 50% · organiza a lista</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-proto">Com o filtro, a coluna Benefício traz o percentual e a contribuição, e a etiqueta ao lado do nome some, para não repetir. Jogador inativo com benefício aparece com a situação "Inativo" quando o filtro de situação inclui inativos (RN-82).</p>
+  </section>
+
+  <!-- Nenhum com benefício -->
+  <section class="estado" id="sem-beneficio">
+    <span class="rotulo-estado">Estado: vazio, filtro Com benefício sem resultado (UC-17 A4)</span>
+    <form class="barra-filtros" role="search">
+      <div class="campo"><label for="b5">Buscar por nome ou apelido</label><input id="b5" type="search" size="32"></div>
+      <div class="campo"><label for="f5">Situação</label><select id="f5"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+      <div class="campo"><label for="g5">Benefício</label><select id="g5"><option>Todos</option><option selected>Com benefício</option></select></div>
+    </form>
+    <div class="vazio" role="status"><p>Nenhum jogador com benefício.</p></div>
   </section>
 
   <!-- Cadastrado -->
   <section class="estado" id="cadastrado">
-    <span class="rotulo-estado">Estado: sucesso após cadastro (CA-06)</span>
+    <span class="rotulo-estado">Estado: sucesso após cadastro (CA-06, CA-122)</span>
     <div class="msg sucesso" role="status">Jogador cadastrado.</div>
     <form class="barra-filtros" role="search">
       <div class="campo"><label for="b2">Buscar por nome ou apelido</label><input id="b2" type="search" size="32"></div>
       <div class="campo"><label for="f2">Situação</label><select id="f2"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+      <div class="campo"><label for="g2">Benefício</label><select id="g2"><option selected>Todos</option><option>Com benefício</option></select></div>
     </form>
     <div class="tabela-moldura"><table>
       <thead><tr><th scope="col">Nome</th><th scope="col">Tipo</th><th scope="col">Posição padrão</th><th scope="col">Convidado por</th><th scope="col">Apelidos</th><th scope="col">Situação</th></tr></thead>
       <tbody>
-        <tr><td><span class="com-avatar"><span class="avatar" role="img" aria-label="Caio Martins">CM</span><a href="t04-jogador.html#sem-contatos">Caio Martins</a></span></td><td>Avulso</td><td>Linha</td><td>Carlos Alberto</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
-        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-1.svg" alt="Carlos Alberto"><a href="t04-jogador.html">Carlos Alberto</a></span></td><td>Avulso</td><td>Linha</td><td>Naaldi</td><td>Alemão, Carlão</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><span class="avatar" aria-hidden="true">CM</span><a href="t04-jogador.html#sem-contatos">Caio Martins</a></span></td><td>Avulso</td><td>Linha</td><td>Carlos Alberto</td><td>—</td><td><span class="etq sucesso">Ativo</span></td></tr>
+        <tr><td><span class="com-avatar"><img class="avatar" src="fotos/jogador-1.svg" alt=""><a href="t04-jogador.html">Carlos Alberto</a></span></td><td>Avulso</td><td>Linha</td><td>Naaldi</td><td>Alemão, Carlão</td><td><span class="etq sucesso">Ativo</span></td></tr>
       </tbody>
     </table></div>
   </section>
@@ -90,6 +129,7 @@
     <form class="barra-filtros" role="search">
       <div class="campo"><label for="b3">Buscar por nome ou apelido</label><input id="b3" type="search" size="32" value="xx"></div>
       <div class="campo"><label for="f3">Situação</label><select id="f3"><option selected>Ativos</option><option>Inativos</option><option>Todos</option></select></div>
+      <div class="campo"><label for="g3">Benefício</label><select id="g3"><option selected>Todos</option><option>Com benefício</option></select></div>
     </form>
     <div class="vazio" role="status"><p>Nenhum jogador encontrado para 'xx'.</p></div>
   </section>

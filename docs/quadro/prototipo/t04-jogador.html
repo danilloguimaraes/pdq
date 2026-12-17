@@ -8,9 +8,9 @@
 </head>
 <body>
 <div class="proto">
-  <a href="index.html">Índice</a> · <strong>T-04 Jogador</strong> (UC-02, UC-11, UC-14)
+  <a href="index.html">Índice</a> · <strong>T-04 Jogador</strong> (UC-02, UC-11, UC-14, UC-17)
   <span class="estados">Estados:
-    <a href="#edicao">Edição (com contatos)</a><a href="#sem-contatos">Sem foto e sem contatos</a><a href="#contatos-editar">Editar contatos</a><a href="#contatos-erro">Contato com formato inválido</a><a href="#foto-trocar">Trocar foto</a><a href="#foto-erro">Foto inválida</a><a href="#foto-remover">Remover foto</a><a href="#foto-removida">Foto removida</a><a href="#cadastro">Cadastro (vazio)</a><a href="#salvando">Salvando</a><a href="#erro-campos">Erro de campos</a><a href="#nome-repetido">Nome repetido</a><a href="#apelido-outro">Apelido de outro</a><a href="#tipo-mudou">Tipo alterado</a><a href="#salvo">Salvo</a><a href="#excluir">Excluir</a><a href="#excluir-bloqueado">Excluir bloqueado</a><a href="#falha">Falha</a>
+    <a href="#edicao">Edição (com contatos, sem benefício)</a><a href="#sem-contatos">Sem foto e sem contatos</a><a href="#contatos-editar">Editar contatos</a><a href="#contatos-salvos">Contatos salvos</a><a href="#contatos-erro">Contato com formato inválido</a><a href="#foto-trocar">Trocar foto</a><a href="#foto-enviando">Enviando foto</a><a href="#foto-salva">Foto salva</a><a href="#foto-erro">Foto inválida</a><a href="#foto-falha">Falha ao salvar foto</a><a href="#foto-remover">Remover foto</a><a href="#foto-removida">Foto removida</a><a href="#foto-remover-falha">Falha ao remover foto</a><a href="#beneficio-ativo">Com benefício</a><a href="#beneficio-concedido">Benefício concedido</a><a href="#beneficio-alterado">Benefício alterado (isenção)</a><a href="#beneficio-revogar">Revogar benefício</a><a href="#beneficio-revogado">Benefício revogado</a><a href="#beneficio-revogar-falha">Falha ao revogar</a><a href="#cadastro">Cadastro (vazio)</a><a href="#cadastro-erro">Cadastro com foto inválida</a><a href="#salvando">Salvando</a><a href="#erro-campos">Erro de campos</a><a href="#nome-repetido">Nome repetido</a><a href="#apelido-outro">Apelido de outro</a><a href="#tipo-mudou">Tipo alterado</a><a href="#salvo">Salvo</a><a href="#excluir">Excluir</a><a href="#excluir-bloqueado">Excluir bloqueado</a><a href="#falha">Falha</a>
   </span>
 </div>
 <div class="app">
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -88,10 +88,108 @@
         </section>
       </div>
     </div>
+    <section class="cartao" aria-labelledby="bn1">
+      <div class="cabecalho" style="margin-bottom:8px"><h2 id="bn1" style="margin:0">Benefício</h2></div>
+      <p class="fraco">Sem benefício.</p>
+      <a class="btn sec" href="d05-beneficio.html">Conceder benefício</a>
+    </section>
     <section class="cartao">
       <h2>Situação</h2>
       <p>Jogador ativo. Inativo não recebe mensalidade, mas continua sendo reconhecido nas listas e nos extratos.</p>
       <div class="acoes"><button class="btn sec">Inativar</button><a class="btn perigo-sec" href="#excluir">Excluir jogador</a></div>
+    </section>
+  </section>
+
+  <!-- Com benefício (A1) -->
+  <section class="estado" id="beneficio-ativo">
+    <span class="rotulo-estado">Estado: jogador com benefício (UC-17 A1, RN-82, CA-157)</span>
+    <div class="cabecalho">
+      <div class="perfil-topo">
+        <span class="avatar grande" role="img" aria-label="Tiago">T</span>
+        <div>
+          <h1>Tiago</h1>
+          <p class="sub"><span class="etq sucesso">Ativo</span> · Mensalista · Linha</p>
+          <div class="acoes" style="margin-top:4px"><a class="btn link peq" href="#foto-trocar">Adicionar foto</a></div>
+        </div>
+      </div>
+      <div class="acoes">
+        <a class="btn sec" href="t20-presencas.html">Presenças e faltas</a>
+        <a class="btn sec" href="t15-cobrancas-jogador.html">Cobranças</a>
+      </div>
+    </div>
+    <section class="cartao" aria-labelledby="bn2" style="max-width:640px">
+      <div class="cabecalho" style="margin-bottom:8px"><h2 id="bn2" style="margin:0">Benefício</h2>
+        <div class="acoes"><a class="btn sec peq" href="d05-beneficio.html#alterar">Alterar</a><a class="btn perigo-sec peq" href="#beneficio-revogar">Revogar</a></div></div>
+      <p class="numero-grande" style="font-size:var(--texto-xl);margin-bottom:4px">Abatimento de 50%</p>
+      <dl class="dados"><dt>Contribuição</dt><dd>organiza a lista</dd><dt>Concedido em</dt><dd>01/12/2026</dd></dl>
+      <p class="pequeno fraco" style="margin:0">Vale para mensalidade e avulso gerados daqui em diante, até ser revogado. Cobranças já geradas não mudam.</p>
+    </section>
+    <p class="nota-proto">"Conceder benefício" não aparece enquanto houver benefício (CA-157). Dados, Contatos, Apelidos e Situação seguem como no estado Edição (omitidos aqui). Ao inativar, o cartão e o benefício continuam como estão (RN-82).</p>
+  </section>
+
+  <!-- Benefício concedido -->
+  <section class="estado" id="beneficio-concedido">
+    <span class="rotulo-estado">Estado: sucesso, benefício concedido em D-05 (UC-17 passo 4, CA-153)</span>
+    <div class="msg sucesso" role="status">Benefício concedido.</div>
+    <div class="cabecalho"><div class="perfil-topo"><img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto"><div><h1>Carlos Alberto</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p></div></div></div>
+    <section class="cartao" aria-labelledby="bn3" style="max-width:640px">
+      <div class="cabecalho" style="margin-bottom:8px"><h2 id="bn3" style="margin:0">Benefício</h2>
+        <div class="acoes"><a class="btn sec peq" href="d05-beneficio.html#alterar">Alterar</a><a class="btn perigo-sec peq" href="#beneficio-revogar">Revogar</a></div></div>
+      <p class="numero-grande" style="font-size:var(--texto-xl);margin-bottom:4px">Abatimento de 30%</p>
+      <dl class="dados"><dt>Contribuição</dt><dd>busca os coletes</dd><dt>Concedido em</dt><dd>17/12/2026</dd></dl>
+    </section>
+  </section>
+
+  <!-- Benefício alterado (isenção) -->
+  <section class="estado" id="beneficio-alterado">
+    <span class="rotulo-estado">Estado: sucesso, benefício alterado para 100% (UC-17 A2, RN-84, CA-155)</span>
+    <div class="msg sucesso" role="status">Benefício alterado.</div>
+    <div class="cabecalho"><div class="perfil-topo"><span class="avatar grande" role="img" aria-label="Tiago">T</span><div><h1>Tiago</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Mensalista · Linha</p></div></div></div>
+    <section class="cartao" aria-labelledby="bn4" style="max-width:640px">
+      <div class="cabecalho" style="margin-bottom:8px"><h2 id="bn4" style="margin:0">Benefício</h2>
+        <div class="acoes"><a class="btn sec peq" href="d05-beneficio.html#alterar">Alterar</a><a class="btn perigo-sec peq" href="#beneficio-revogar">Revogar</a></div></div>
+      <p class="numero-grande" style="font-size:var(--texto-xl);margin-bottom:4px">Isenção</p>
+      <dl class="dados"><dt>Contribuição</dt><dd>organiza a lista</dd><dt>Alterado em</dt><dd>17/12/2026</dd></dl>
+      <p class="pequeno fraco" style="margin:0">Vale para mensalidade e avulso gerados daqui em diante, até ser revogado. Cobranças já geradas não mudam.</p>
+    </section>
+    <p class="nota-proto">Com 100%, o cartão mostra "Isenção". As próximas cobranças de Tiago saem isentas, com R$ 0,00 e já pagas. A mensalidade de 12/2026, já gerada com abatimento de 50%, não muda.</p>
+  </section>
+
+  <!-- Revogar benefício -->
+  <section class="estado" id="beneficio-revogar">
+    <span class="rotulo-estado">Estado: confirmação de revogação (UC-17 A3)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="drb" aria-describedby="drbc">
+        <header><h2 id="drb">Revogar benefício</h2></header>
+        <div class="corpo"><p id="drbc">Revogar o benefício de Tiago (abatimento de 50%)? As cobranças já geradas não mudam. As próximas usam o valor cheio.</p></div>
+        <footer><a class="btn sec" href="#beneficio-ativo">Cancelar</a><a class="btn perigo" href="#beneficio-revogado">Revogar benefício</a></footer>
+      </div>
+    </div>
+    <p class="nota-proto">"Cancelar" não muda nada (CA-157). Durante a gravação, o botão mostra "Revogando…" desabilitado.</p>
+  </section>
+
+  <!-- Benefício revogado -->
+  <section class="estado" id="beneficio-revogado">
+    <span class="rotulo-estado">Estado: sucesso, benefício revogado (UC-17 A3, CA-156)</span>
+    <div class="msg sucesso" role="status">Benefício revogado.</div>
+    <div class="cabecalho"><div class="perfil-topo"><span class="avatar grande" role="img" aria-label="Tiago">T</span><div><h1>Tiago</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Mensalista · Linha</p></div></div></div>
+    <section class="cartao" aria-labelledby="bn5" style="max-width:640px">
+      <h2 id="bn5">Benefício</h2>
+      <p class="fraco">Sem benefício.</p>
+      <a class="btn sec" href="d05-beneficio.html">Conceder benefício</a>
+    </section>
+  </section>
+
+  <!-- Falha ao revogar -->
+  <section class="estado" id="beneficio-revogar-falha">
+    <span class="rotulo-estado">Estado: erro ao revogar (UC-17 A3)</span>
+    <div class="msg erro" role="alert">Não foi possível revogar o benefício. Nada mudou.</div>
+    <div class="cabecalho"><div class="perfil-topo"><span class="avatar grande" role="img" aria-label="Tiago">T</span><div><h1>Tiago</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Mensalista · Linha</p></div></div></div>
+    <section class="cartao" aria-labelledby="bn6" style="max-width:640px">
+      <div class="cabecalho" style="margin-bottom:8px"><h2 id="bn6" style="margin:0">Benefício</h2>
+        <div class="acoes"><a class="btn sec peq" href="d05-beneficio.html#alterar">Alterar</a><a class="btn perigo-sec peq" href="#beneficio-revogar">Revogar</a></div></div>
+      <p class="numero-grande" style="font-size:var(--texto-xl);margin-bottom:4px">Abatimento de 50%</p>
+      <dl class="dados"><dt>Contribuição</dt><dd>organiza a lista</dd><dt>Concedido em</dt><dd>01/12/2026</dd></dl>
     </section>
   </section>
 
@@ -141,8 +239,26 @@
       <div class="campo"><label for="ce4">Instagram</label><input id="ce4" value="@carlos.alberto.exemplo" aria-describedby="ce4a"><span class="ajuda" id="ce4a">Usuário, com ou sem @, ou o endereço do perfil.</span></div>
       <div class="campo"><label for="ce5">LinkedIn</label><input id="ce5" value="" aria-describedby="ce5a"><span class="ajuda" id="ce5a">Endereço do perfil, como linkedin.com/in/usuario.</span></div>
       <div class="campo"><label for="ce6">Facebook</label><input id="ce6" value="facebook.com/carlos.alberto.exemplo" aria-describedby="ce6a"><span class="ajuda" id="ce6a">Endereço do perfil ou usuário.</span></div>
-      <div class="acoes"><a class="btn" href="#salvo">Salvar</a><a class="btn link" href="#edicao">Cancelar</a></div>
+      <div class="acoes"><a class="btn" href="#contatos-salvos">Salvar contatos</a><a class="btn link" href="#edicao">Cancelar</a></div>
     </form>
+    <p class="nota-proto">Para apagar um contato, basta esvaziar o campo e salvar (RNF-18). Ao abrir o formulário, o foco vai para o primeiro campo. Ao salvar ou cancelar, volta para "Editar contatos".</p>
+  </section>
+
+  <!-- Contatos salvos -->
+  <section class="estado" id="contatos-salvos">
+    <span class="rotulo-estado">Estado: sucesso, contatos salvos (UC-02 A9, CA-126)</span>
+    <div class="cabecalho"><div class="perfil-topo"><img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto"><h1>Carlos Alberto</h1></div></div>
+    <section class="cartao" style="max-width:640px" aria-labelledby="ct5">
+      <div class="msg sucesso" role="status">Contatos salvos.</div>
+      <div class="cabecalho" style="margin-bottom:8px"><h2 id="ct5" style="margin:0">Contatos</h2><a class="btn sec peq" href="#contatos-editar">Editar contatos</a></div>
+      <dl class="contatos">
+        <dt>Telefone</dt><dd><a href="tel:+5511912345678">(11) 91234-5678</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:carlos.alberto@exemplo.com">carlos.alberto@exemplo.com</a></dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/5511912345678" target="_blank" rel="noopener">(11) 91234-5678<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/carlos.alberto.exemplo" target="_blank" rel="noopener">@carlos.alberto.exemplo<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+        <dt>Facebook</dt><dd><a href="https://www.facebook.com/carlos.alberto.exemplo" target="_blank" rel="noopener">facebook.com/carlos.alberto.exemplo<span class="so-leitor"> (abre em nova aba)</span></a></dd>
+      </dl>
+    </section>
   </section>
 
   <!-- Contato com formato inválido -->
@@ -155,12 +271,12 @@
       <div class="campo erro"><label for="cx1">Telefone</label><input id="cx1" type="tel" value="1234-56" aria-invalid="true" aria-describedby="cx1e"><span class="msg-campo" id="cx1e">Informe o telefone com DDD, como (11) 91234-5678.</span></div>
       <div class="campo erro"><label for="cx2">E-mail</label><input id="cx2" type="email" value="carlos.alberto@" aria-invalid="true" aria-describedby="cx2e"><span class="msg-campo" id="cx2e">Informe um e-mail válido, como nome@exemplo.com.</span></div>
       <div class="campo"><label for="cx3">WhatsApp</label><input id="cx3" type="tel" value="(11) 91234-5678"></div>
-      <div class="campo"><label for="cx4">Instagram</label><input id="cx4" value="@carlos.alberto.exemplo"></div>
+      <div class="campo erro"><label for="cx4">Instagram</label><input id="cx4" value="carlos alberto!" aria-invalid="true" aria-describedby="cx4e"><span class="msg-campo" id="cx4e">Informe o usuário do Instagram (letras, números, ponto e sublinhado, até 30) ou o endereço do perfil.</span></div>
       <div class="campo"><label for="cx5">LinkedIn</label><input id="cx5" value=""></div>
       <div class="campo"><label for="cx6">Facebook</label><input id="cx6" value="facebook.com/carlos.alberto.exemplo"></div>
-      <div class="acoes"><button class="btn">Salvar</button><a class="btn link" href="#edicao">Cancelar</a></div>
+      <div class="acoes"><button class="btn">Salvar contatos</button><a class="btn link" href="#edicao">Cancelar</a></div>
     </form>
-    <p class="nota-proto">Os erros aparecem ao salvar. Borda de 2 px e mensagem escrita, ligada ao campo por aria-describedby. O WhatsApp segue a mesma regra do telefone. Os textos das mensagens são premissa deste passo.</p>
+    <p class="nota-proto">Os erros aparecem ao salvar (E6, CA-127, CA-128). O foco vai para a mensagem do topo. Borda de 2 px e mensagem escrita, ligada ao campo por aria-describedby. Os contatos anteriores continuam. Os outros textos de formato: "Informe o WhatsApp com DDD, como (11) 91234-5678.", "Informe o endereço do perfil, como linkedin.com/in/usuario, ou só o usuário." e "Informe o endereço do perfil, como facebook.com/usuario, ou só o usuário."</p>
   </section>
 
   <!-- Trocar foto -->
@@ -174,9 +290,37 @@
         <p class="fraco pequeno" style="margin:0">A foto aparece recortada em círculo no perfil e na lista de jogadores.</p>
       </div>
       <div class="campo"><label for="ff1">Nova foto</label><input id="ff1" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="ff1a"><span class="ajuda" id="ff1a">JPG, PNG ou WebP, até 5 MB.</span></div>
-      <div class="acoes"><a class="btn" href="#salvo">Salvar foto</a><a class="btn link" href="#edicao">Cancelar</a></div>
+      <div class="acoes"><a class="btn" href="#foto-enviando">Salvar foto</a><a class="btn link" href="#edicao">Cancelar</a></div>
     </form>
-    <p class="nota-proto">Enquanto a foto é enviada, o botão mostra "Enviando foto…" desabilitado. Sem foto, o link do perfil se chama "Adicionar foto" e abre este mesmo formulário.</p>
+    <p class="nota-proto">Sem foto, o link do perfil se chama "Adicionar foto" e abre este mesmo formulário (A6). Com foto, "Trocar foto" (A7).</p>
+  </section>
+
+  <!-- Enviando foto -->
+  <section class="estado" id="foto-enviando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando, envio da foto</span>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <form class="cartao" style="max-width:560px" aria-labelledby="cf3">
+      <h2 id="cf3">Foto</h2>
+      <div class="campo"><label for="ff3">Nova foto</label><input id="ff3" type="file" disabled><span class="pequeno">Arquivo escolhido: <span class="mono">carlos-2026.jpg</span></span></div>
+      <div class="acoes"><button class="btn" disabled><span class="giro" aria-hidden="true"></span> Enviando foto…</button><button class="btn link" disabled>Cancelar</button></div>
+    </form>
+  </section>
+
+  <!-- Foto salva -->
+  <section class="estado" id="foto-salva">
+    <span class="rotulo-estado">Estado: sucesso, foto salva (CA-123, CA-124)</span>
+    <div class="msg sucesso" role="status">Foto salva.</div>
+    <div class="cabecalho">
+      <div class="perfil-topo">
+        <img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto">
+        <div>
+          <h1>Carlos Alberto</h1>
+          <p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p>
+          <div class="acoes" style="margin-top:4px"><a class="btn link peq" href="#foto-trocar">Trocar foto</a><a class="btn link peq" href="#foto-remover">Remover foto</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="fraco pequeno">A foto nova aparece no perfil e na lista de T-03, no lugar das iniciais.</p>
   </section>
 
   <!-- Foto inválida -->
@@ -188,6 +332,20 @@
       <div class="campo erro"><label for="ff2">Nova foto</label><input id="ff2" type="file" accept="image/jpeg,image/png,image/webp" aria-invalid="true" aria-describedby="ff2e ff2a"><span class="pequeno">Arquivo escolhido: <span class="mono">contrato.pdf</span></span><span class="msg-campo" id="ff2e">Use uma imagem JPG, PNG ou WebP de até 5 MB.</span><span class="ajuda" id="ff2a">A foto atual continua.</span></div>
       <div class="acoes"><button class="btn">Salvar foto</button><a class="btn link" href="#edicao">Cancelar</a></div>
     </form>
+    <p class="nota-proto">E5 (CA-125): arquivo de outro tipo, maior que 5 MB ou ilegível.</p>
+  </section>
+
+  <!-- Falha ao salvar foto -->
+  <section class="estado" id="foto-falha">
+    <span class="rotulo-estado">Estado: erro do servidor ao salvar a foto (E7)</span>
+    <div class="msg erro" role="alert">Não foi possível salvar a foto. A foto anterior continua.</div>
+    <div class="cabecalho"><h1>Carlos Alberto</h1></div>
+    <form class="cartao" style="max-width:560px" aria-labelledby="cf4">
+      <h2 id="cf4">Foto</h2>
+      <div class="perfil-topo" style="margin-bottom:16px"><img class="avatar grande" src="fotos/jogador-1.svg" alt="Foto atual de Carlos Alberto"></div>
+      <div class="campo"><label for="ff4">Nova foto</label><input id="ff4" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="ff4a"><span class="pequeno">Arquivo escolhido: <span class="mono">carlos-2026.jpg</span></span><span class="ajuda" id="ff4a">JPG, PNG ou WebP, até 5 MB.</span></div>
+      <div class="acoes"><a class="btn" href="#foto-enviando">Salvar foto</a><a class="btn link" href="#edicao">Cancelar</a></div>
+    </form>
   </section>
 
   <!-- Remover foto -->
@@ -196,7 +354,7 @@
     <div class="fundo-dialogo">
       <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="drf" aria-describedby="drfc">
         <header><h2 id="drf">Remover foto</h2></header>
-        <div class="corpo"><p id="drfc">Remover a foto de Carlos Alberto? No lugar dela aparecem as iniciais do nome.</p></div>
+        <div class="corpo"><p id="drfc">Remover a foto de Carlos Alberto? Esta ação não pode ser desfeita. No lugar dela aparecem as iniciais do nome.</p></div>
         <footer><a class="btn sec" href="#edicao">Cancelar</a><a class="btn perigo" href="#foto-removida">Remover foto</a></footer>
       </div>
     </div>
@@ -216,7 +374,23 @@
         </div>
       </div>
     </div>
-    <p class="fraco pequeno">Ao salvar uma foto nova, a mensagem é "Foto salva."</p>
+    <p class="fraco pequeno">Presenças e cobranças não mudam (RNF-18).</p>
+  </section>
+
+  <!-- Falha ao remover foto -->
+  <section class="estado" id="foto-remover-falha">
+    <span class="rotulo-estado">Estado: erro ao remover a foto (A8, E7)</span>
+    <div class="msg erro" role="alert">Não foi possível remover a foto. A foto continua.</div>
+    <div class="cabecalho">
+      <div class="perfil-topo">
+        <img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto">
+        <div>
+          <h1>Carlos Alberto</h1>
+          <p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p>
+          <div class="acoes" style="margin-top:4px"><a class="btn link peq" href="#foto-trocar">Trocar foto</a><a class="btn link peq" href="#foto-remover">Remover foto</a></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Cadastro (vazio) -->
@@ -254,6 +428,25 @@
         </div>
       </section>
     </div>
+    <p class="nota-proto">No cadastro não há cartão Benefício: o benefício exige jogador cadastrado (UC-17). Ele aparece depois, no modo edição.</p>
+  </section>
+
+  <!-- Cadastro com foto inválida -->
+  <section class="estado" id="cadastro-erro">
+    <span class="rotulo-estado">Estado: erro no cadastro, arquivo de foto recusado (UC-02 E5 no cadastro)</span>
+    <div class="cabecalho"><h1>Novo jogador</h1></div>
+    <form class="cartao" style="max-width:640px">
+      <h2>Dados</h2>
+      <div class="msg erro" role="alert" tabindex="-1">Corrija os campos marcados. Nada foi salvo.</div>
+      <div class="campo"><label for="n5">Nome</label><input id="n5" value="Caio Martins"></div>
+      <fieldset><legend>Tipo</legend>
+        <label class="opcao"><input type="radio" name="t5" checked> Avulso</label>
+        <label class="opcao"><input type="radio" name="t5"> Mensalista</label>
+      </fieldset>
+      <div class="campo erro"><label for="fc5">Foto</label><input id="fc5" type="file" accept="image/jpeg,image/png,image/webp" aria-invalid="true" aria-describedby="fc5e fc5a"><span class="pequeno">Arquivo escolhido: <span class="mono">caio-video.mov</span></span><span class="msg-campo" id="fc5e">Use uma imagem JPG, PNG ou WebP de até 5 MB.</span><span class="ajuda" id="fc5a">Opcional. Tire ou troque o arquivo para salvar o jogador.</span></div>
+      <div class="acoes"><button class="btn">Salvar</button><a class="btn link" href="t03-jogadores.html">Cancelar</a></div>
+    </form>
+    <p class="nota-proto">O jogador só é gravado depois que o arquivo é tirado ou trocado. Contato com formato inválido no cadastro segue o mesmo padrão (E6).</p>
   </section>
 
   <!-- Salvando -->
@@ -340,7 +533,7 @@
   <section class="estado" id="salvo">
     <span class="rotulo-estado">Estado: sucesso</span>
     <div class="msg sucesso" role="status">Alterações salvas.</div>
-    <p class="fraco">Outras mensagens de sucesso desta tela: "Jogador inativado." · "Jogador reativado." · "Foto salva." · "Foto removida."</p>
+    <p class="fraco">Outras mensagens de sucesso desta tela: "Jogador inativado." · "Jogador reativado." · "Foto salva." · "Foto removida." · "Contatos salvos." · "Benefício concedido." · "Benefício alterado." · "Benefício revogado."</p>
     <div class="cabecalho"><div class="perfil-topo"><img class="avatar grande" src="fotos/jogador-1.svg" alt="Carlos Alberto"><div><h1>Carlos Alberto</h1><p class="sub"><span class="etq sucesso">Ativo</span> · Avulso · Linha</p></div></div></div>
   </section>
 
@@ -350,7 +543,7 @@
     <div class="fundo-dialogo">
       <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="de">
         <header><h2 id="de">Excluir jogador</h2></header>
-        <div class="corpo"><p>Excluir Caio Martins? Esta ação não pode ser desfeita.</p></div>
+        <div class="corpo"><p>Excluir Caio Martins? Foto, contatos e benefício também são apagados. Esta ação não pode ser desfeita.</p></div>
         <footer><button class="btn sec">Cancelar</button><a class="btn perigo" href="t03-jogadores.html">Excluir</a></footer>
       </div>
     </div>

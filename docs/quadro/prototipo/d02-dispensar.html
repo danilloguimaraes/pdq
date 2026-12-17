@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>D-02 Dispensar cobrança</strong> (UC-12) · abre sobre <a href="t13-cobrancas.html">T-13</a> ou <a href="t15-cobrancas-jogador.html">T-15</a>
   <span class="estados">Estados:
-    <a href="#vazio">Vazio</a><a href="#parcial">Com pagamento parcial</a><a href="#sem-motivo">Sem motivo</a><a href="#dispensando">Dispensando</a><a href="#falha">Falha</a>
+    <a href="#vazio">Vazio</a><a href="#beneficio">Cobrança com benefício</a><a href="#parcial">Com pagamento parcial</a><a href="#sem-motivo">Sem motivo</a><a href="#dispensando">Dispensando</a><a href="#falha">Falha</a>
   </span>
 </div>
 <div class="app">
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -36,13 +36,31 @@
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="h1">
         <header><h2 id="h1">Dispensar cobrança</h2></header>
         <div class="corpo">
-          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
+          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · qui, 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
           <div class="campo"><label for="m1">Motivo</label><input id="m1" autofocus aria-required="true"></div>
           <div class="msg aviso">A dispensa não pode ser desfeita.</div>
         </div>
         <footer><a class="btn sec" href="t13-cobrancas.html">Cancelar</a><a class="btn perigo" href="t13-cobrancas.html#dispensada">Dispensar</a></footer>
       </form>
     </div>
+  </section>
+
+  <!-- Cobrança com benefício -->
+  <section class="estado" id="beneficio">
+    <span class="rotulo-estado">Estado: cobrança com benefício e pagamento parcial (A1, RN-83, CA-89)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="hb">
+        <header><h2 id="hb">Dispensar cobrança</h2></header>
+        <div class="corpo">
+          <dl class="dados"><dt>Jogador</dt><dd>Tiago</dd><dt>Cobrança</dt><dd>Mensalidade · 12/2026 · R$ 40,00 por 6 partidas</dd><dt>Valor</dt><dd class="num">R$ 40,00 (cheio R$ 80,00, abatimento de 50%)</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 30,00</dd></dl>
+          <div class="msg info">Esta cobrança já recebeu R$ 10,00. O pagamento continua registrado e o saldo de R$ 30,00 deixa de ser cobrado.</div>
+          <div class="campo"><label for="mb">Motivo</label><input id="mb" aria-required="true"></div>
+          <div class="msg aviso">A dispensa não pode ser desfeita.</div>
+        </div>
+        <footer><a class="btn sec" href="t15-cobrancas-jogador.html">Cancelar</a><a class="btn perigo" href="t13-cobrancas.html#dispensada">Dispensar</a></footer>
+      </form>
+    </div>
+    <p class="nota-proto">Cobrança isenta não tem "Dispensar" (RN-84, UC-12 E2).</p>
   </section>
 
   <!-- Parcial -->
@@ -52,7 +70,7 @@
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="h2">
         <header><h2 id="h2">Dispensar cobrança</h2></header>
         <div class="corpo">
-          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 15,00</dd></dl>
+          <dl class="dados"><dt>Jogador</dt><dd>Gustavo</dd><dt>Cobrança</dt><dd>Avulso · qui, 10/12/2026 · Fair Play</dd><dt>Valor</dt><dd class="num">R$ 25,00</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 15,00</dd></dl>
           <div class="msg info">Esta cobrança já recebeu R$ 10,00. O pagamento continua registrado e o saldo de R$ 15,00 deixa de ser cobrado.</div>
           <div class="campo"><label for="m2">Motivo</label><input id="m2" value="combinado com o jogador"></div>
           <div class="msg aviso">A dispensa não pode ser desfeita.</div>
@@ -69,7 +87,7 @@
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="h3">
         <header><h2 id="h3">Dispensar cobrança</h2></header>
         <div class="corpo">
-          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · 10/12/2026 · Fair Play</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
+          <dl class="dados"><dt>Jogador</dt><dd>Carlos Alberto</dd><dt>Cobrança</dt><dd>Avulso · qui, 10/12/2026 · Fair Play</dd><dt>Saldo</dt><dd class="num">R$ 25,00</dd></dl>
           <div class="campo erro"><label for="m3">Motivo</label><input id="m3" aria-invalid="true" aria-describedby="m3e"><span class="msg-campo" id="m3e">Informe o motivo.</span></div>
           <div class="msg aviso">A dispensa não pode ser desfeita.</div>
         </div>

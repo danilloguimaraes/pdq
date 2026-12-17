@@ -25,14 +25,15 @@
   <a href="#sair">Extratos</a>
   <a href="#sair">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="#sair">Valores</a><a href="#sair">Locais</a></div>
+  <div class="sub"><a href="#sair">Valores e dias de jogo</a><a href="#sair">Locais</a></div>
   <a class="sair" href="#sair">Sair</a>
 </nav>
 <main>
-  <p class="pequeno"><a href="#sair">Jogos</a> › <a href="#sair">qui, 17/12/2026</a> ›</p>
+  <p class="pequeno"><a href="#sair">Jogos</a> › <a href="#sair">qui, 17/12/2026 · Fair Play</a> ›</p>
   <div class="cabecalho">
     <div><h1>Lista do jogo · qui, 17/12/2026 · Fair Play</h1><p class="sub">A data que vale é a do jogo. A data do cabeçalho da lista não é usada (RN-18).</p></div>
   </div>
+  <p class="nota-proto">Numa partida avulsa, o título leva a etiqueta: "Lista do jogo · sáb, 12/12/2026 · Fair Play <span class="etq aviso">Partida avulsa</span>". O fluxo e as cobranças são os mesmos (RN-14, CA-158). Foto e contatos dos jogadores não aparecem na conferência (RNF-19).</p>
 
   <!-- ===== Colar (vazio) ===== -->
   <section class="estado padrao" id="colar">
@@ -69,7 +70,7 @@
     <div class="colunas">
       <div class="fixa">
         <label class="rotulo" for="tx3">Texto da lista</label>
-        <textarea id="tx3" readonly>PELADA DE QUINTA 16/12
+        <textarea id="tx3" readonly>PELADA 16/12
 Fair Play 20h
 
 GOLEIROS
@@ -96,7 +97,7 @@ LINHA
     <ol class="etapas" aria-label="Etapas"><li aria-current="step">1 Colar</li><li>2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
     <div class="msg erro" role="alert"><p>Não foi possível estruturar a lista agora. Nada foi gravado e o texto continua aqui. Tente de novo.</p></div>
     <form class="cartao">
-      <div class="campo"><label for="tx4">Texto da lista</label><textarea id="tx4">PELADA DE QUINTA 16/12
+      <div class="campo"><label for="tx4">Texto da lista</label><textarea id="tx4">PELADA 16/12
 Fair Play 20h
 
 GOLEIROS
@@ -112,7 +113,7 @@ GOLEIROS
     <ol class="etapas" aria-label="Etapas"><li aria-current="step">1 Colar</li><li>2 Estruturando</li><li>3 Conferência</li><li>4 Resumo</li></ol>
     <div class="msg erro" role="alert">Nenhum nome de jogador encontrado no texto. Confira se colou a lista inteira.</div>
     <form class="cartao">
-      <div class="campo"><label for="tx5">Texto da lista</label><textarea id="tx5">PELADA DE QUINTA 16/12
+      <div class="campo"><label for="tx5">Texto da lista</label><textarea id="tx5">PELADA 16/12
 Fair Play 20h</textarea></div>
       <div class="acoes"><a class="btn" href="#estruturando">Estruturar</a></div>
     </form>
@@ -126,7 +127,7 @@ Fair Play 20h</textarea></div>
       <!-- Esquerda: texto -->
       <div class="fixa">
         <label class="rotulo" for="tx6">Texto colado</label>
-        <textarea id="tx6" readonly style="min-height:520px">PELADA DE QUINTA 16/12
+        <textarea id="tx6" readonly style="min-height:520px">PELADA 16/12
 Fair Play 20h
 
 GOLEIROS
@@ -428,7 +429,8 @@ RESERVA
   <section class="estado" id="sem-avulso">
     <span class="rotulo-estado">Estado: erro, sem valor de avulso vigente (E6, CA-34)</span>
     <ol class="etapas" aria-label="Etapas"><li class="feita">1 Colar</li><li class="feita">2 Estruturando</li><li aria-current="step">3 Conferência</li><li>4 Resumo</li></ol>
-    <div class="msg erro" role="alert">Não há valor de avulso vigente em 17/12/2026. Cadastre em <a href="#sair">Configurações › Valores</a>.</div>
+    <div class="msg erro" role="alert">Não há valor de avulso vigente em 17/12/2026. Cadastre em <a href="#sair">Configurações › Valores e dias de jogo</a>.</div>
+    <p class="nota-proto">Vale também quando o único avulso presente é isento: a cobrança isenta guarda o valor cheio (RN-83, CA-34).</p>
     <p class="nota-proto">O link sai da conferência; antes, aparece o aviso de saída sem gravar.</p>
   </section>
 
@@ -438,7 +440,7 @@ RESERVA
     <div class="colunas">
       <div>
         <label class="rotulo" for="tx7">Texto colado</label>
-        <textarea id="tx7">PELADA DE QUINTA 16/12
+        <textarea id="tx7">PELADA 16/12
 Fair Play 20h
 
 GOLEIROS

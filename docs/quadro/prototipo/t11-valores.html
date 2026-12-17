@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valores · PDQ</title>
+<title>Valores e dias de jogo · PDQ</title>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <div class="proto">
-  <a href="index.html">Índice</a> · <strong>T-11 Valores</strong> (UC-07)
+  <a href="index.html">Índice</a> · <strong>T-11 Valores e dias de jogo</strong> (UC-07)
   <span class="estados">Estados:
-    <a href="#sucesso">Sucesso</a><a href="#nova">Nova vigência</a><a href="#salvo">Salvo</a><a href="#erro-campos">Erro de campos</a><a href="#repetida">Vigência repetida</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#excluir">Excluir</a>
+    <a href="#sucesso">Sucesso</a><a href="#nova">Nova vigência (mensalidade)</a><a href="#salvo">Salvo</a><a href="#erro-campos">Erro de campos</a><a href="#repetida">Vigência repetida</a><a href="#excluir">Excluir valor</a><a href="#dias-nova">Nova vigência (dias de jogo)</a><a href="#dias-erro">Nenhum dia marcado</a><a href="#dias-repetida">Dias de jogo repetidos</a><a href="#dias-salvos">Dias de jogo salvos</a><a href="#dias-editar">Editar dias de jogo</a><a href="#dias-excluir">Excluir dias de jogo</a><a href="#dias-excluidos">Dias de jogo excluídos</a><a href="#dias-vazio">Sem dias de jogo</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a>
   </span>
 </div>
 <div class="app">
@@ -25,15 +25,15 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html" aria-current="page">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html" aria-current="page">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
-  <div class="cabecalho"><h1>Valores</h1></div>
+  <div class="cabecalho"><h1>Valores e dias de jogo</h1></div>
 
   <!-- Sucesso -->
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso (RN-32, RN-34)</span>
+    <span class="rotulo-estado">Estado: sucesso (RN-32, RN-34, RN-75)</span>
     <div class="grade-2">
       <section class="cartao">
         <h2>Mensalidade <a class="btn sec peq" href="#nova">Nova vigência</a></h2>
@@ -56,9 +56,19 @@
         </table>
       </section>
     </div>
+    <section class="cartao" aria-labelledby="dj1">
+      <h2 id="dj1">Dias de jogo <a class="btn sec peq" href="#dias-nova">Nova vigência</a></h2>
+      <table>
+        <thead><tr><th scope="col">Vigente desde</th><th scope="col">Dias da semana</th><th scope="col"></th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+        <tbody>
+          <tr><td>01/12/2026</td><td>quinta-feira</td><td><span class="etq sucesso">Vigente</span></td><td><div class="acoes"><a class="btn link peq" href="#dias-editar">Editar</a><a class="btn link peq" href="#dias-excluir">Excluir</a></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p class="nota-proto">Dias de jogo nunca ficam "Em uso": Editar e Excluir aparecem em toda linha (RN-75). Antes de 01/12/2026 não há configuração: os jogos migrados até 03/12/2026 não criam dias de jogo.</p>
   </section>
 
-  <!-- Nova vigência -->
+  <!-- Nova vigência (mensalidade) -->
   <section class="estado" id="nova">
     <span class="rotulo-estado">Estado: formulário de nova vigência (RN-35, CA-49)</span>
     <section class="cartao" style="max-width:640px">
@@ -113,6 +123,154 @@
     </section>
   </section>
 
+  <!-- Excluir valor -->
+  <section class="estado" id="excluir">
+    <span class="rotulo-estado">Estado: confirmação de exclusão de valor (A1)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dx">
+        <header><h2 id="dx">Excluir vigência</h2></header>
+        <div class="corpo"><p>Excluir a mensalidade de R$ 90,00 vigente desde 01/01/2027?</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#sucesso">Excluir</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nova vigência (dias de jogo) -->
+  <section class="estado" id="dias-nova">
+    <span class="rotulo-estado">Estado: formulário de nova vigência de dias de jogo (UC-07 passo 3, RN-75)</span>
+    <section class="cartao" style="max-width:640px">
+      <h2>Dias de jogo · nova vigência</h2>
+      <form>
+        <div class="campo"><label for="v4">Vigente desde</label><input id="v4" value="01/01/2027" size="10" style="max-width:140px"></div>
+        <fieldset><legend>Dias de jogo</legend>
+          <label class="opcao"><input type="checkbox" checked> segunda-feira</label>
+          <label class="opcao"><input type="checkbox"> terça-feira</label>
+          <label class="opcao"><input type="checkbox"> quarta-feira</label>
+          <label class="opcao"><input type="checkbox" checked> quinta-feira</label>
+          <label class="opcao"><input type="checkbox"> sexta-feira</label>
+          <label class="opcao"><input type="checkbox"> sábado</label>
+          <label class="opcao"><input type="checkbox"> domingo</label>
+        </fieldset>
+        <div class="acoes"><a class="btn" href="#dias-salvos">Salvar</a><a class="btn link" href="#sucesso">Cancelar</a></div>
+      </form>
+    </section>
+    <p class="nota-proto">Os sete dias, de segunda a domingo, são caixas de marcar num grupo com a legenda "Dias de jogo". Com esta vigência, a prévia de 01/2027 em T-12 passaria a "R$ 90,00 por 8 partidas" (CA-151).</p>
+  </section>
+
+  <!-- Nenhum dia marcado -->
+  <section class="estado" id="dias-erro">
+    <span class="rotulo-estado">Estado: erro, nenhum dia marcado (E1, CA-144)</span>
+    <section class="cartao" style="max-width:640px">
+      <h2>Dias de jogo · nova vigência</h2>
+      <form>
+        <div class="campo"><label for="v5">Vigente desde</label><input id="v5" value="01/01/2027" size="10" style="max-width:140px"></div>
+        <fieldset class="campo erro" aria-describedby="g5e"><legend>Dias de jogo</legend>
+          <label class="opcao"><input type="checkbox" aria-invalid="true"> segunda-feira</label>
+          <label class="opcao"><input type="checkbox" aria-invalid="true"> terça-feira</label>
+          <label class="opcao"><input type="checkbox" aria-invalid="true"> quarta-feira</label>
+          <label class="opcao"><input type="checkbox" aria-invalid="true"> quinta-feira</label>
+          <label class="opcao"><input type="checkbox" aria-invalid="true"> sexta-feira</label>
+          <label class="opcao"><input type="checkbox" aria-invalid="true"> sábado</label>
+          <label class="opcao"><input type="checkbox" aria-invalid="true"> domingo</label>
+          <span class="msg-campo" id="g5e">Marque pelo menos um dia da semana.</span>
+        </fieldset>
+        <div class="acoes"><button class="btn">Salvar</button><a class="btn link" href="#sucesso">Cancelar</a></div>
+      </form>
+    </section>
+  </section>
+
+  <!-- Dias de jogo repetidos -->
+  <section class="estado" id="dias-repetida">
+    <span class="rotulo-estado">Estado: erro, vigência de dias de jogo repetida (E2, RN-33, CA-144)</span>
+    <section class="cartao" style="max-width:640px">
+      <h2>Dias de jogo · nova vigência</h2>
+      <div class="msg erro" role="alert">Já existem dias de jogo vigentes desde 01/12/2026.</div>
+      <div class="campo erro"><label for="v6">Vigente desde</label><input id="v6" value="01/12/2026" size="10" style="max-width:140px" aria-invalid="true"></div>
+      <fieldset><legend>Dias de jogo</legend>
+        <label class="opcao"><input type="checkbox" checked> terça-feira</label>
+        <label class="opcao"><input type="checkbox" checked> quinta-feira</label>
+        <p class="pequeno fraco">… os outros dias, desmarcados.</p>
+      </fieldset>
+      <button class="btn">Salvar</button>
+    </section>
+    <p class="nota-proto">Para mudar a configuração de 01/12/2026, use "Editar" na linha (A2).</p>
+  </section>
+
+  <!-- Dias de jogo salvos -->
+  <section class="estado" id="dias-salvos">
+    <span class="rotulo-estado">Estado: sucesso, dias de jogo salvos</span>
+    <div class="msg sucesso" role="status">Dias de jogo salvos.</div>
+    <section class="cartao" aria-labelledby="dj2">
+      <h2 id="dj2">Dias de jogo <a class="btn sec peq" href="#dias-nova">Nova vigência</a></h2>
+      <table>
+        <thead><tr><th scope="col">Vigente desde</th><th scope="col">Dias da semana</th><th scope="col"></th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
+        <tbody>
+          <tr><td>01/01/2027</td><td>segunda-feira e quinta-feira</td><td></td><td><div class="acoes"><a class="btn link peq" href="#dias-editar">Editar</a><a class="btn link peq" href="#dias-excluir">Excluir</a></div></td></tr>
+          <tr><td>01/12/2026</td><td>quinta-feira</td><td><span class="etq sucesso">Vigente</span></td><td><div class="acoes"><a class="btn link peq" href="#dias-editar">Editar</a><a class="btn link peq" href="#dias-excluir">Excluir</a></div></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <!-- Editar dias de jogo -->
+  <section class="estado" id="dias-editar">
+    <span class="rotulo-estado">Estado: edição de dias de jogo, efeito imediato (A2, RN-75, CA-145)</span>
+    <section class="cartao" style="max-width:640px">
+      <h2>Dias de jogo · editar vigência de 01/12/2026</h2>
+      <form>
+        <div class="campo"><label for="v7">Vigente desde</label><input id="v7" value="01/12/2026" size="10" style="max-width:140px"></div>
+        <fieldset><legend>Dias de jogo</legend>
+          <label class="opcao"><input type="checkbox"> segunda-feira</label>
+          <label class="opcao"><input type="checkbox" checked> terça-feira</label>
+          <label class="opcao"><input type="checkbox"> quarta-feira</label>
+          <label class="opcao"><input type="checkbox" checked> quinta-feira</label>
+          <label class="opcao"><input type="checkbox"> sexta-feira</label>
+          <label class="opcao"><input type="checkbox"> sábado</label>
+          <label class="opcao"><input type="checkbox"> domingo</label>
+        </fieldset>
+        <div class="msg info" role="note">Vale na hora: muda o número de partidas das mensalidades e a indicação de partida avulsa dos jogos a partir de 01/12/2026. Valores e cobranças não mudam.</div>
+        <div class="acoes"><a class="btn" href="#dias-salvos">Salvar</a><a class="btn link" href="#sucesso">Cancelar</a></div>
+      </form>
+    </section>
+    <p class="nota-proto">No exemplo de CA-145, as mensalidades de 12/2026 passariam a "por 7 partidas" (3 jogos, mais 22/12, 24/12, 29/12 e 31/12 previstas), com o mesmo valor.</p>
+  </section>
+
+  <!-- Excluir dias de jogo -->
+  <section class="estado" id="dias-excluir">
+    <span class="rotulo-estado">Estado: confirmação de exclusão de dias de jogo (A2)</span>
+    <div class="fundo-dialogo">
+      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dxd" aria-describedby="dxdt">
+        <header><h2 id="dxd">Excluir dias de jogo</h2></header>
+        <div class="corpo"><p id="dxdt">Excluir os dias de jogo vigentes desde 01/12/2026 (quinta-feira)? As datas a partir de 01/12/2026 passam a seguir a configuração anterior, se houver. Valores e cobranças não mudam.</p></div>
+        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#dias-excluidos">Excluir</a></footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dias de jogo excluídos -->
+  <section class="estado" id="dias-excluidos">
+    <span class="rotulo-estado">Estado: sucesso, dias de jogo excluídos</span>
+    <div class="msg sucesso" role="status">Dias de jogo excluídos.</div>
+    <section class="cartao" aria-labelledby="dj3">
+      <h2 id="dj3">Dias de jogo <a class="btn sec peq" href="#dias-nova">Nova vigência</a></h2>
+      <div class="vazio" style="padding:16px"><p>Nenhum dia de jogo configurado. Sem ele, todo jogo aparece como partida avulsa e as mensalidades contam só os jogos já abertos.</p></div>
+    </section>
+  </section>
+
+  <!-- Sem dias de jogo -->
+  <section class="estado" id="dias-vazio">
+    <span class="rotulo-estado">Estado: vazio só no quadro Dias de jogo (UC-07 passo 9, RN-14, RN-81)</span>
+    <div class="grade-2">
+      <section class="cartao"><h2>Mensalidade <a class="btn sec peq" href="#nova">Nova vigência</a></h2><p class="fraco">Como no estado Sucesso.</p></section>
+      <section class="cartao"><h2>Avulso <a class="btn sec peq" href="#nova">Nova vigência</a></h2><p class="fraco">Como no estado Sucesso.</p></section>
+    </div>
+    <section class="cartao" aria-labelledby="dj4">
+      <h2 id="dj4">Dias de jogo <a class="btn sec peq" href="#dias-nova">Nova vigência</a></h2>
+      <div class="vazio" style="padding:16px"><p>Nenhum dia de jogo configurado. Sem ele, todo jogo aparece como partida avulsa e as mensalidades contam só os jogos já abertos.</p><a class="btn" href="#dias-nova">Nova vigência</a></div>
+    </section>
+    <p class="nota-proto">Situação logo depois da migração: ela não cria dias de jogo (RN-75). O aviso de T-02 leva até aqui.</p>
+  </section>
+
   <!-- Vazio -->
   <section class="estado" id="vazio">
     <span class="rotulo-estado">Estado: vazio</span>
@@ -120,6 +278,7 @@
       <section class="cartao"><h2>Mensalidade <a class="btn sec peq" href="#nova">Nova vigência</a></h2><p class="fraco">Nenhuma mensalidade cadastrada.</p></section>
       <section class="cartao"><h2>Avulso <a class="btn sec peq" href="#nova">Nova vigência</a></h2><p class="fraco">Nenhum valor de avulso cadastrado.</p></section>
     </div>
+    <section class="cartao"><h2>Dias de jogo <a class="btn sec peq" href="#dias-nova">Nova vigência</a></h2><p class="fraco">Nenhum dia de jogo configurado. Sem ele, todo jogo aparece como partida avulsa e as mensalidades contam só os jogos já abertos.</p></section>
   </section>
 
   <!-- Carregando -->
@@ -129,18 +288,7 @@
       <section class="cartao"><h2>Mensalidade</h2><span class="esqueleto" style="width:90%"></span><span class="esqueleto" style="width:80%"></span></section>
       <section class="cartao"><h2>Avulso</h2><span class="esqueleto" style="width:85%"></span></section>
     </div>
-  </section>
-
-  <!-- Excluir -->
-  <section class="estado" id="excluir">
-    <span class="rotulo-estado">Estado: confirmação de exclusão (A1)</span>
-    <div class="fundo-dialogo">
-      <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dx">
-        <header><h2 id="dx">Excluir vigência</h2></header>
-        <div class="corpo"><p>Excluir a mensalidade de R$ 90,00 vigente desde 01/01/2027?</p></div>
-        <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#sucesso">Excluir</a></footer>
-      </div>
-    </div>
+    <section class="cartao"><h2>Dias de jogo</h2><span class="esqueleto" style="width:60%"></span></section>
   </section>
 </main>
 </div>

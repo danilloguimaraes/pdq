@@ -25,7 +25,7 @@
   <a href="#sair" aria-current="page">Extratos</a>
   <a href="#sair">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="#sair">Valores</a><a href="#sair">Locais</a></div>
+  <div class="sub"><a href="#sair">Valores e dias de jogo</a><a href="#sair">Locais</a></div>
   <a class="sair" href="#sair">Sair</a>
 </nav>
 <main>
@@ -105,7 +105,7 @@
           <div class="msg aviso" style="margin:8px 0"><p><span class="etq aviso">Possível repetição</span> Já existe entrada gravada em 03/12/2026, de R$ 25,00, com pagador parecido. Pode ser o mesmo pagamento. Confira antes de conciliar.</p></div>
           <div class="linha-campos"><div class="campo"><label for="p1">Jogador pagador</label><select id="p1"><option selected>José Pereira</option><option>Outro jogador…</option></select></div></div>
           <table class="partes"><thead><tr><th scope="col">Cobrança</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
-            <tbody><tr><td>José Pereira · Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa1">Parte</label><input id="pa1" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr></tbody></table>
+            <tbody><tr><td>José Pereira · Avulso · qui, 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa1">Parte</label><input id="pa1" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr></tbody></table>
           <p class="pequeno">Distribuído R$ 25,00 de R$ 25,00.</p>
           <div class="acoes"><button class="btn sec peq">Adicionar cobrança</button><button class="btn link peq">Ignorar</button><button class="btn link peq">Deixar pendente</button><button class="btn link peq">Corrigir dados</button></div>
         </article>
@@ -117,12 +117,12 @@
           <span class="nota">"Maria Souza" vira apelido de Carlos Alberto.</span>
           <table class="partes"><thead><tr><th scope="col">Cobrança</th><th scope="col" class="valor">Saldo</th><th scope="col" class="valor">Parte</th><th scope="col"></th></tr></thead>
             <tbody>
-              <tr><td>Carlos Alberto · Avulso · 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa2a">Parte</label><input id="pa2a" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr>
-              <tr><td>Vitor · Avulso · 10/12/2026 · Fair Play <span class="etq">outro jogador</span></td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa2b">Parte</label><input id="pa2b" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr>
+              <tr><td>Carlos Alberto · Avulso · qui, 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa2a">Parte</label><input id="pa2a" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr>
+              <tr><td>Vitor · Avulso · qui, 10/12/2026 · Fair Play <span class="etq">outro jogador</span></td><td class="valor">R$ 25,00</td><td class="valor"><label class="so-leitor" for="pa2b">Parte</label><input id="pa2b" value="25,00"></td><td><button class="btn link peq">Remover</button></td></tr>
             </tbody></table>
           <p class="pequeno">Distribuído R$ 50,00 de R$ 50,00.</p>
           <div class="linha-campos" style="align-items:flex-end">
-            <div class="campo" style="margin-bottom:0"><label for="ac2">Adicionar cobrança</label><select id="ac2"><option>Carlos Alberto · Avulso · 17/12/2026 · saldo R$ 25,00</option><option>De outro jogador…</option></select></div>
+            <div class="campo" style="margin-bottom:0"><label for="ac2">Adicionar cobrança</label><select id="ac2"><option>Carlos Alberto · Avulso · qui, 17/12/2026 · Fair Play · saldo R$ 25,00</option><option>De outro jogador…</option></select></div>
             <button class="btn sec peq">Adicionar</button>
           </div>
         </article>
@@ -201,15 +201,15 @@
       <article class="entrada com-erro" id="b1">
         <div class="topo"><span class="lido">15/12/2026 · JOSE PEREIRA · R$ 25,00</span><span class="etq sucesso">Conciliar</span></div>
         <table class="partes"><tbody>
-          <tr><td>José Pereira · Avulso · 10/12/2026</td><td class="valor">R$ 25,00</td><td class="valor"><input aria-label="Parte" value="25,00"></td></tr>
-          <tr><td>José Pereira · Avulso · 17/12/2026</td><td class="valor">R$ 25,00</td><td class="valor"><input aria-label="Parte" value="25,00"></td></tr>
+          <tr><td>José Pereira · Avulso · qui, 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><input aria-label="Parte" value="25,00"></td></tr>
+          <tr><td>José Pereira · Avulso · qui, 17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor"><input aria-label="Parte" value="25,00"></td></tr>
         </tbody></table>
         <p class="msg-campo">A soma das partes (R$ 50,00) passa do valor da entrada (R$ 25,00).</p>
       </article>
       <article class="entrada com-erro" id="b2">
         <div class="topo"><span class="lido">14/12/2026 · MARIA SOUZA · R$ 50,00</span><span class="etq sucesso">Conciliar</span></div>
         <table class="partes"><tbody>
-          <tr><td>Gustavo · Avulso · 10/12/2026</td><td class="valor">R$ 15,00</td><td class="valor"><input aria-label="Parte" value="25,00" aria-invalid="true" aria-describedby="b2e"></td></tr>
+          <tr><td>Gustavo · Avulso · qui, 10/12/2026 · Fair Play</td><td class="valor">R$ 15,00</td><td class="valor"><input aria-label="Parte" value="25,00" aria-invalid="true" aria-describedby="b2e"></td></tr>
         </tbody></table>
         <p class="msg-campo" id="b2e">A parte passa do saldo da cobrança (R$ 15,00).</p>
       </article>

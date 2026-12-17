@@ -10,7 +10,7 @@
 <div class="proto">
   <a href="index.html">Índice</a> · <strong>D-04 Abrir jogo</strong> (UC-04) · abre sobre <a href="t02-inicio.html">T-02</a> ou <a href="t06-jogos.html">T-06</a>; em edição, sobre <a href="t08-jogo.html">T-08</a>
   <span class="estados">Estados:
-    <a href="#sugerido">Sugerido</a><a href="#abrindo">Abrindo</a><a href="#faltando">Campos faltando</a><a href="#fora-quinta">Fora de quinta</a><a href="#repetida">Data repetida</a><a href="#sem-local">Sem local</a><a href="#edicao">Edição</a>
+    <a href="#sugerido">Sugerido (dia de jogo)</a><a href="#avulsa">Partida avulsa</a><a href="#sem-dias">Sem dias de jogo</a><a href="#abrindo">Abrindo</a><a href="#faltando">Campos faltando</a><a href="#mesma-data">Jogo na mesma data</a><a href="#sem-local">Sem local</a><a href="#falha">Falha</a><a href="#edicao">Edição</a><a href="#edicao-mesma-data">Edição: data com outro jogo</a>
   </span>
 </div>
 <div class="app">
@@ -25,23 +25,67 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
-  <!-- Sugerido (vazio) -->
+  <!-- Sugerido (vazio), data em dia de jogo -->
   <section class="estado padrao" id="sugerido">
-    <span class="rotulo-estado">Estado: vazio, valores sugeridos (premissa de UX)</span>
+    <span class="rotulo-estado">Estado: vazio, valores sugeridos, data em dia de jogo (RN-14, RN-76, CA-16)</span>
     <div class="fundo-dialogo">
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t1">
         <header><h2 id="t1">Abrir jogo</h2></header>
         <div class="corpo">
-          <div class="campo"><label for="d1">Data</label><input id="d1" value="17/12/2026" autofocus><span class="ajuda">Sugestão: a quinta-feira mais recente até hoje.</span></div>
+          <div class="campo"><label for="d1">Data</label><input id="d1" value="17/12/2026" autofocus aria-describedby="d1i d1a">
+            <p class="indicacao-dia" id="d1i" role="status" aria-live="polite" style="margin:0">qui, 17/12/2026: dia de jogo.</p>
+            <span class="ajuda" id="d1a">Sugestão: o dia de jogo mais recente até hoje.</span></div>
           <div class="campo"><label for="l1">Local</label><select id="l1"><option>Bora Bola</option><option selected>Fair Play</option><option>Society do Parque</option></select><span class="ajuda">Sugestão: o local do último jogo aberto.</span></div>
+          <label class="opcao" style="margin-bottom:2px"><input type="checkbox" checked aria-describedby="m1a"> Conta nas partidas da mensalidade</label>
+          <p class="ajuda pequeno fraco" id="m1a" style="margin:0 0 0 24px">Soma no número de partidas da mensalidade do mês. Não muda presença nem cobrança.</p>
         </div>
         <footer><a class="btn sec" href="t06-jogos.html">Cancelar</a><a class="btn" href="t08-jogo.html#aberto">Abrir jogo</a></footer>
       </form>
     </div>
+    <p class="nota-proto">Dias de jogo de exemplo: quinta-feira, vigentes desde 01/12/2026 (T-11). Neste estado, o jogo de 17/12/2026 ainda não foi aberto. A indicação do dia fica logo abaixo da data, numa região viva discreta, e muda quando a data muda. Ela só informa: não pede confirmação. A marcação vem marcada e só aparece ao abrir (premissa da UX).</p>
+  </section>
+
+  <!-- Partida avulsa -->
+  <section class="estado" id="avulsa">
+    <span class="rotulo-estado">Estado: data fora dos dias de jogo, partida avulsa (RN-14, CA-18, CA-137)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t2a">
+        <header><h2 id="t2a">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="campo"><label for="d2a">Data</label><input id="d2a" value="19/12/2026" aria-describedby="d2ai">
+            <p class="indicacao-dia" id="d2ai" role="status" aria-live="polite" style="margin:0">sáb, 19/12/2026: fora dos dias de jogo. O jogo fica como partida avulsa.</p></div>
+          <div class="campo"><label for="l2a">Local</label><select id="l2a"><option selected>Bora Bola</option><option>Fair Play</option><option>Society do Parque</option></select></div>
+          <label class="opcao" style="margin-bottom:2px"><input type="checkbox" checked aria-describedby="m2a"> Conta nas partidas da mensalidade</label>
+          <p class="ajuda pequeno fraco" id="m2a" style="margin:0 0 0 24px">Soma no número de partidas da mensalidade do mês. Não muda presença nem cobrança.</p>
+        </div>
+        <footer><a class="btn sec" href="t06-jogos.html">Cancelar</a><a class="btn" href="t08-jogo.html#avulsa">Abrir jogo</a></footer>
+      </form>
+    </div>
+    <p class="nota-proto">Sem aviso que bloqueia e sem segundo botão: a partida avulsa abre como qualquer jogo e segue o mesmo fluxo de lista e cobranças (RN-14, CA-158). Em T-08 ela leva a etiqueta "Partida avulsa".</p>
+  </section>
+
+  <!-- Sem dias de jogo -->
+  <section class="estado" id="sem-dias">
+    <span class="rotulo-estado">Estado: nenhum dia de jogo configurado na data (RN-14, RN-75)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t2s">
+        <header><h2 id="t2s">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="campo"><label for="d2s">Data</label><input id="d2s" value="17/12/2026" aria-describedby="d2si d2sa">
+            <p class="indicacao-dia" id="d2si" role="status" aria-live="polite" style="margin:0">Nenhum dia de jogo configurado. O jogo fica como partida avulsa.</p>
+            <span class="ajuda" id="d2sa">Sugestão: hoje, porque não há dias de jogo configurados.</span></div>
+          <div class="campo"><label for="l2s">Local</label><select id="l2s"><option>Bora Bola</option><option selected>Fair Play</option></select></div>
+          <label class="opcao" style="margin-bottom:2px"><input type="checkbox" checked aria-describedby="m2s"> Conta nas partidas da mensalidade</label>
+          <p class="ajuda pequeno fraco" id="m2s" style="margin:0 0 0 24px">Soma no número de partidas da mensalidade do mês. Não muda presença nem cobrança.</p>
+        </div>
+        <footer><a class="btn sec" href="t06-jogos.html">Cancelar</a><a class="btn" href="t08-jogo.html#avulsa">Abrir jogo</a></footer>
+      </form>
+    </div>
+    <p class="nota-proto">Situação logo depois da migração, que não cria dias de jogo (RN-75). T-02 mostra o aviso com o link para configurar.</p>
   </section>
 
   <!-- Abrindo -->
@@ -51,8 +95,9 @@
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t2">
         <header><h2 id="t2">Abrir jogo</h2></header>
         <div class="corpo">
-          <div class="campo"><label for="d2">Data</label><input id="d2" value="17/12/2026" readonly></div>
+          <div class="campo"><label for="d2">Data</label><input id="d2" value="17/12/2026" readonly><p class="indicacao-dia" style="margin:0">qui, 17/12/2026: dia de jogo.</p></div>
           <div class="campo"><label for="l2">Local</label><select id="l2" disabled><option>Fair Play</option></select></div>
+          <label class="opcao"><input type="checkbox" checked disabled> Conta nas partidas da mensalidade</label>
         </div>
         <footer><button class="btn sec" disabled>Cancelar</button><button class="btn" disabled><span class="giro" aria-hidden="true"></span> Abrindo…</button></footer>
       </form>
@@ -68,41 +113,33 @@
         <div class="corpo">
           <div class="campo erro"><label for="d3">Data</label><input id="d3" value="" aria-invalid="true" aria-describedby="d3e"><span class="msg-campo" id="d3e">Informe a data.</span></div>
           <div class="campo erro"><label for="l3">Local</label><select id="l3" aria-invalid="true" aria-describedby="l3e"><option selected>Escolha o local</option><option>Fair Play</option></select><span class="msg-campo" id="l3e">Escolha o local.</span></div>
+          <label class="opcao"><input type="checkbox" checked> Conta nas partidas da mensalidade</label>
         </div>
         <footer><button class="btn sec">Cancelar</button><button class="btn">Abrir jogo</button></footer>
       </form>
     </div>
   </section>
 
-  <!-- Fora de quinta -->
-  <section class="estado" id="fora-quinta">
-    <span class="rotulo-estado">Estado: aviso que não bloqueia (A1, RN-14, CA-18)</span>
+  <!-- Jogo na mesma data (A1) -->
+  <section class="estado" id="mesma-data">
+    <span class="rotulo-estado">Estado: já existe jogo na data, pede confirmação, nada gravado (A1, RN-13, CA-17)</span>
     <div class="fundo-dialogo">
-      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t4">
-        <header><h2 id="t4">Abrir jogo</h2></header>
-        <div class="corpo">
-          <div class="campo"><label for="d4">Data</label><input id="d4" value="09/12/2026"></div>
-          <div class="campo"><label for="l4">Local</label><select id="l4"><option>Fair Play</option></select></div>
-          <div class="msg aviso" role="alert">09/12/2026 é uma quarta-feira. Abrir o jogo mesmo assim?</div>
-        </div>
-        <footer><button class="btn sec">Corrigir a data</button><a class="btn" href="t08-jogo.html#aberto">Abrir mesmo assim</a></footer>
-      </form>
-    </div>
-  </section>
-
-  <!-- Data repetida -->
-  <section class="estado" id="repetida">
-    <span class="rotulo-estado">Estado: erro, data repetida (E1, RN-13, CA-17)</span>
-    <div class="fundo-dialogo">
-      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t5">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t5" aria-describedby="t5j">
         <header><h2 id="t5">Abrir jogo</h2></header>
         <div class="corpo">
-          <div class="campo erro"><label for="d5">Data</label><input id="d5" value="10/12/2026" aria-invalid="true" aria-describedby="d5e"><span class="msg-campo" id="d5e">Já existe um jogo em 10/12/2026 (Fair Play, conferido). <a href="t08-jogo.html#conferido">Ver esse jogo</a></span></div>
-          <div class="campo"><label for="l5">Local</label><select id="l5"><option>Fair Play</option></select></div>
+          <div class="campo"><label for="d5">Data</label><input id="d5" value="10/12/2026" aria-describedby="d5i"><p class="indicacao-dia" id="d5i" style="margin:0">qui, 10/12/2026: dia de jogo.</p></div>
+          <div class="campo"><label for="l5">Local</label><select id="l5"><option selected>Bora Bola</option><option>Fair Play</option></select></div>
+          <label class="opcao"><input type="checkbox" checked> Conta nas partidas da mensalidade</label>
+          <div class="msg aviso" id="t5j" role="alert" tabindex="-1">
+            <p style="margin-bottom:4px">Já existe 1 jogo em 10/12/2026:</p>
+            <ul class="jogos-data"><li><span>Fair Play · Conferido · origem sistema</span><a href="t08-jogo.html#conferido">Ver esse jogo</a></li></ul>
+            <p><strong>Abrir outro jogo nesta data?</strong></p>
+          </div>
         </div>
-        <footer><button class="btn sec">Cancelar</button><button class="btn">Abrir jogo</button></footer>
+        <footer><a class="btn sec" href="#sugerido">Corrigir a data</a><a class="btn" href="t08-jogo.html#aberto">Abrir outro jogo</a></footer>
       </form>
     </div>
+    <p class="nota-proto">Vale também para jogo migrado na data. Com mais de um jogo, o texto é "Já existem {n} jogos em {dd/mm/aaaa}:", com uma linha por jogo. O foco vai para a lista dos jogos da data, depois para a pergunta e os botões. "Corrigir a data" volta ao formulário sem gravar. "Abrir outro jogo" grava e vai para T-08.</p>
   </section>
 
   <!-- Sem local -->
@@ -113,7 +150,7 @@
         <header><h2 id="t6">Abrir jogo</h2></header>
         <div class="corpo">
           <div class="msg aviso">Cadastre um local antes de abrir o jogo. <a href="t05-locais.html">Ir para Locais</a></div>
-          <div class="campo"><label for="d6">Data</label><input id="d6" value="17/12/2026"></div>
+          <div class="campo"><label for="d6">Data</label><input id="d6" value="17/12/2026"><p class="indicacao-dia" style="margin:0">qui, 17/12/2026: dia de jogo.</p></div>
           <div class="campo"><label for="l6">Local</label><select id="l6" disabled><option>Nenhum local</option></select></div>
         </div>
         <footer><button class="btn sec">Cancelar</button><button class="btn" disabled>Abrir jogo</button></footer>
@@ -121,18 +158,55 @@
     </div>
   </section>
 
+  <!-- Falha -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro na gravação</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t8">
+        <header><h2 id="t8">Abrir jogo</h2></header>
+        <div class="corpo">
+          <div class="msg erro" role="alert">Não foi possível abrir o jogo. Nada foi salvo.</div>
+          <div class="campo"><label for="d8">Data</label><input id="d8" value="17/12/2026"><p class="indicacao-dia" style="margin:0">qui, 17/12/2026: dia de jogo.</p></div>
+          <div class="campo"><label for="l8">Local</label><select id="l8"><option selected>Fair Play</option></select></div>
+          <label class="opcao"><input type="checkbox" checked> Conta nas partidas da mensalidade</label>
+        </div>
+        <footer><button class="btn sec">Cancelar</button><button class="btn">Abrir jogo</button></footer>
+      </form>
+    </div>
+  </section>
+
   <!-- Edição -->
   <section class="estado" id="edicao">
-    <span class="rotulo-estado">Estado: edição de jogo aberto (A2)</span>
+    <span class="rotulo-estado">Estado: edição de jogo aberto (A2, CA-138)</span>
     <div class="fundo-dialogo">
       <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t7">
         <header><h2 id="t7">Editar data ou local</h2></header>
         <div class="corpo">
-          <div class="campo"><label for="d7">Data</label><input id="d7" value="17/12/2026"></div>
+          <div class="campo"><label for="d7">Data</label><input id="d7" value="17/12/2026" aria-describedby="d7i"><p class="indicacao-dia" id="d7i" role="status" aria-live="polite" style="margin:0">qui, 17/12/2026: dia de jogo.</p></div>
           <div class="campo"><label for="l7">Local</label><select id="l7"><option>Bora Bola</option><option selected>Fair Play</option></select></div>
-          <p class="fraco pequeno">As mesmas validações da abertura valem aqui.</p>
         </div>
         <footer><a class="btn sec" href="t08-jogo.html#aberto">Cancelar</a><a class="btn" href="t08-jogo.html#aberto">Salvar</a></footer>
+      </form>
+    </div>
+    <p class="nota-proto">Na edição, o campo da marcação não aparece: ela muda em T-08 ("Contar nas partidas" ou "Não contar nas partidas") e não muda com a data (CA-138). A indicação do dia segue a nova data. Carregando: "Salvando…".</p>
+  </section>
+
+  <!-- Edição: data com outro jogo -->
+  <section class="estado" id="edicao-mesma-data">
+    <span class="rotulo-estado">Estado: edição para data que já tem outro jogo, pede confirmação (A2 com A1, RN-13)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="t9" aria-describedby="t9j">
+        <header><h2 id="t9">Editar data ou local</h2></header>
+        <div class="corpo">
+          <div class="campo"><label for="d9">Data</label><input id="d9" value="12/12/2026" aria-describedby="d9i"><p class="indicacao-dia" id="d9i" style="margin:0">sáb, 12/12/2026: fora dos dias de jogo. O jogo fica como partida avulsa.</p></div>
+          <div class="campo"><label for="l9">Local</label><select id="l9"><option selected>Bora Bola</option><option>Fair Play</option></select></div>
+          <div class="msg aviso" id="t9j" role="alert" tabindex="-1">
+            <p style="margin-bottom:4px">Já existe 1 jogo em 12/12/2026:</p>
+            <ul class="jogos-data"><li><span>Fair Play · Conferido · origem sistema</span><a href="t08-jogo.html#avulsa">Ver esse jogo</a></li></ul>
+            <p><strong>Mover este jogo para esta data mesmo assim?</strong></p>
+          </div>
+        </div>
+        <footer><a class="btn sec" href="#edicao">Corrigir a data</a><a class="btn" href="t08-jogo.html#aberto">Salvar mesmo assim</a></footer>
       </form>
     </div>
   </section>

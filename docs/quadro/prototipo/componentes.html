@@ -75,7 +75,7 @@
   <div class="cartao acoes">
     <span class="etq sucesso">Reconhecido</span><span class="etq aviso">Dúvida</span><span class="etq info">Novo</span><span class="etq">Inativo</span>
     <span class="etq erro">Vencida</span><span class="etq erro">Falta</span><span class="etq sucesso">Presente</span><span class="etq">Reserva</span>
-    <span class="etq sucesso">Vigente</span><span class="etq info">Em uso</span><span class="etq sucesso">Paga</span><span class="etq">Dispensada</span><span class="etq aviso">Aberta</span>
+    <span class="etq sucesso">Vigente</span><span class="etq info">Em uso</span><span class="etq sucesso">Paga</span><span class="etq info">Isenta</span><span class="etq">Dispensada</span><span class="etq aviso">Aberta</span><span class="etq aviso">Partida avulsa</span>
   </div>
 
   <h2>Carregando e progresso</h2>
@@ -101,19 +101,66 @@
 
   <h2>Foto do jogador e contatos</h2>
   <div class="acoes" style="margin-bottom:12px">
-    <span class="com-avatar"><img class="avatar" src="fotos/jogador-1.svg" alt="Carlos Alberto"><span>Carlos Alberto</span></span>
-    <span class="com-avatar"><span class="avatar" role="img" aria-label="Paulo Henrique">PH</span><span>Paulo Henrique</span></span>
+    <span class="com-avatar"><img class="avatar" src="fotos/jogador-1.svg" alt=""><span>Carlos Alberto</span></span>
+    <span class="com-avatar"><span class="avatar" aria-hidden="true">PH</span><span>Paulo Henrique</span></span>
     <img class="avatar grande" src="fotos/jogador-3.svg" alt="Naaldi">
     <span class="avatar grande" role="img" aria-label="Fábio Costa">FC</span>
   </div>
+  <p class="pequeno fraco">Em T-03 a miniatura é decorativa (texto alternativo vazio), porque o nome está ao lado. Em T-04 a foto tem o nome como texto alternativo.</p>
   <dl class="contatos">
     <dt>Telefone</dt><dd><a href="tel:+5511912345678">(11) 91234-5678</a></dd>
     <dt>E-mail</dt><dd><a href="mailto:nome@exemplo.com">nome@exemplo.com</a></dd>
   </dl>
 
   <h2>Mensalidade por partidas</h2>
-  <p class="numero-grande por-partidas">R$ 80,00 por 5 partidas</p>
-  <ul class="lista-quintas" aria-label="Quintas"><li>10/12 · realizada</li><li class="prevista">24/12 · prevista</li></ul>
+  <div class="cartao">
+    <p class="numero-grande por-partidas" style="margin-bottom:4px">R$ 80,00 por 6 partidas</p>
+    <p class="pequeno fraco" style="margin-bottom:4px">Singular: R$ 90,00 por 1 partida · N zero: R$ 90,00, nenhuma partida em 01/2027</p>
+    <ul class="lista-partidas" aria-label="Partidas de 12/2026">
+      <li><a href="t08-jogo.html#conferido">qui, 10/12 · Fair Play</a> · realizada</li>
+      <li><a href="t08-jogo.html#avulsa">sáb, 12/12 · Fair Play</a> · partida avulsa · realizada</li>
+      <li class="prevista">qui, 24/12 · dia de jogo sem jogo · prevista</li>
+    </ul>
+  </div>
+
+  <h2>Jogo: indicação do dia, partida avulsa e marcação</h2>
+  <div class="cartao">
+    <p class="indicacao-dia" style="margin:0">qui, 17/12/2026: dia de jogo.</p>
+    <p class="indicacao-dia" style="margin:0">sáb, 19/12/2026: fora dos dias de jogo. O jogo fica como partida avulsa.</p>
+    <p style="margin:8px 0">sáb, 12/12/2026 · Fair Play <span class="etq aviso">Partida avulsa</span></p>
+    <div class="marcacao" style="margin:0">
+      <span class="texto">Conta nas partidas da mensalidade de 12/2026.</span>
+      <button class="btn sec peq" type="button">Não contar nas partidas</button>
+      <span class="pequeno fraco">Só muda o número de partidas. Presenças e cobranças não mudam.</span>
+    </div>
+  </div>
+  <div class="msg aviso">
+    <p style="margin-bottom:4px">Já existe 1 jogo em 10/12/2026:</p>
+    <ul class="jogos-data"><li><span>Fair Play · Conferido · origem sistema</span><a href="t08-jogo.html#conferido">Ver esse jogo</a></li></ul>
+    <p><strong>Abrir outro jogo nesta data?</strong></p>
+  </div>
+
+  <h2>Benefício e valor com benefício</h2>
+  <div class="grade-2">
+    <div class="cartao">
+      <h3>Benefício</h3>
+      <p class="numero-grande" style="font-size:var(--texto-xl);margin-bottom:4px">Abatimento de 50%</p>
+      <dl class="dados"><dt>Contribuição</dt><dd>organiza a lista</dd><dt>Concedido em</dt><dd>01/12/2026</dd></dl>
+      <div class="acoes"><button class="btn sec peq" type="button">Alterar</button><button class="btn perigo-sec peq" type="button">Revogar</button></div>
+    </div>
+    <div class="cartao">
+      <table>
+        <thead><tr><th scope="col">Caso</th><th scope="col" class="valor">Valor</th></tr></thead>
+        <tbody>
+          <tr><td>Sem benefício</td><td class="valor">R$ 25,00</td></tr>
+          <tr><td>Abatimento</td><td class="valor">R$ 20,00 (cheio R$ 25,00, abatimento de 20%)</td></tr>
+          <tr><td>Isenção</td><td class="valor">Isenta: R$ 0,00 (cheio R$ 25,00)</td></tr>
+          <tr><td>Em tabela (T-13)</td><td class="valor">R$ 40,00<span class="sub-linha">cheio R$ 80,00, abatimento de 50%</span></td></tr>
+        </tbody>
+      </table>
+      <p class="acoes" style="margin:8px 0 0"><span class="etq info">Abatimento 50%</span><span class="etq info">Isenção</span><span class="etq info">Isenta</span></p>
+    </div>
+  </div>
 
   <h2>Galeria</h2>
   <ul class="miniaturas" aria-label="Miniaturas">

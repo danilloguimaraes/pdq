@@ -8,7 +8,7 @@
 </head>
 <body>
 <div class="proto">
-  <a href="index.html">Índice</a> · <strong>T-13 Cobranças em aberto</strong> (UC-11, UC-09, UC-12)
+  <a href="index.html">Índice</a> · <strong>T-13 Cobranças em aberto</strong> (UC-11, UC-09, UC-12, UC-17)
   <span class="estados">Estados:
     <a href="#sucesso">Sucesso</a><a href="#pago">Pagamento registrado</a><a href="#parcial">Saldo restante</a><a href="#dispensada">Dispensada</a><a href="#vazio">Vazio</a><a href="#filtro-vazio">Filtro sem resultado</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
   </span>
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -33,46 +33,46 @@
 
   <!-- Sucesso -->
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso (RN-56, RN-57, CA-81 a CA-83)</span>
+    <span class="rotulo-estado">Estado: sucesso (RN-56, RN-57, RN-81, RN-83, RN-84, CA-81 a CA-83, CA-149)</span>
     <form class="barra-filtros" role="search">
       <div class="campo"><label for="ft">Tipo</label><select id="ft"><option>Todos</option><option>Mensalidade</option><option>Avulso</option></select></div>
       <div class="campo"><label for="fj">Jogador</label><input id="fj" type="search" placeholder="Buscar jogador"></div>
     </form>
     <div class="grade-3" style="margin-bottom:16px">
-      <div class="cartao"><span class="fraco">Total em aberto</span><div class="numero-grande">R$ 505,00</div></div>
-      <div class="cartao"><span class="fraco">Cobranças</span><div class="numero-grande">14</div></div>
+      <div class="cartao"><span class="fraco">Total em aberto</span><div class="numero-grande">R$ 425,00</div></div>
+      <div class="cartao"><span class="fraco">Cobranças</span><div class="numero-grande">13</div></div>
       <div class="cartao"><span class="fraco">Vencidas</span><div class="numero-grande">6</div></div>
     </div>
     <div class="tabela-moldura"><table>
       <thead><tr><th scope="col">Tipo</th><th scope="col">Referência</th><th scope="col" class="valor">Valor</th><th scope="col" class="valor">Pago</th><th scope="col" class="valor">Saldo</th><th scope="col">Vencimento</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
       <tbody>
         <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Carlos Alberto</a></th><th class="valor">R$ 50,00</th><th colspan="2"></th></tr>
-        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
-        <tr><td>Avulso</td><td>17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr class="vencida"><td>Avulso</td><td><a href="t08-jogo.html#conferido">qui, 10/12/2026 · Fair Play</a></td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr><td>Avulso</td><td><a href="t08-jogo.html#gravada">qui, 17/12/2026 · Fair Play</a></td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
 
         <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Gustavo</a></th><th class="valor">R$ 15,00</th><th colspan="2"></th></tr>
-        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 10,00</td><td class="valor">R$ 15,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html#parcial">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html#parcial">Dispensar</a></div></td></tr>
+        <tr class="vencida"><td>Avulso</td><td><a href="t08-jogo.html#conferido">qui, 10/12/2026 · Fair Play</a></td><td class="valor">R$ 25,00</td><td class="valor">R$ 10,00</td><td class="valor">R$ 15,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html#parcial">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html#parcial">Dispensar</a></div></td></tr>
 
         <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Juca</a></th><th class="valor">R$ 80,00</th><th colspan="2"></th></tr>
-        <tr class="vencida"><td>Mensalidade</td><td>12/2026</td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr class="vencida"><td>Mensalidade</td><td>12/2026<span class="sub-linha">R$ 80,00 por 6 partidas</span></td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
 
         <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Naaldi</a></th><th class="valor">R$ 80,00</th><th colspan="2"></th></tr>
-        <tr class="vencida"><td>Mensalidade</td><td>12/2026</td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr class="vencida"><td>Mensalidade</td><td>12/2026<span class="sub-linha">R$ 80,00 por 6 partidas</span></td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
 
-        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Paulo Henrique</a></th><th class="valor">R$ 25,00</th><th colspan="2"></th></tr>
-        <tr><td>Avulso</td><td>17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Paulo Henrique</a></th><th class="valor">R$ 20,00</th><th colspan="2"></th></tr>
+        <tr><td>Avulso</td><td><a href="t08-jogo.html#gravada">qui, 17/12/2026 · Fair Play</a></td><td class="valor">R$ 20,00<span class="sub-linha">cheio R$ 25,00, abatimento de 20%</span></td><td class="valor">R$ 0,00</td><td class="valor">R$ 20,00</td><td>17/12/2026</td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
 
-        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Tiago</a></th><th class="valor">R$ 80,00</th><th colspan="2"></th></tr>
-        <tr class="vencida"><td>Mensalidade</td><td>12/2026</td><td class="valor">R$ 80,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 80,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Tiago</a></th><th class="valor">R$ 30,00</th><th colspan="2"></th></tr>
+        <tr class="vencida"><td>Mensalidade</td><td>12/2026<span class="sub-linha">R$ 40,00 por 6 partidas</span></td><td class="valor">R$ 40,00<span class="sub-linha">cheio R$ 80,00, abatimento de 50%</span></td><td class="valor">R$ 10,00</td><td class="valor">R$ 30,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html#beneficio">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html#beneficio">Dispensar</a></div></td></tr>
 
         <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Vitor</a></th><th class="valor">R$ 25,00</th><th colspan="2"></th></tr>
-        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
+        <tr class="vencida"><td>Avulso</td><td><a href="t08-jogo.html#conferido">qui, 10/12/2026 · Fair Play</a></td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td><td><div class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></div></td></tr>
 
-        <tr><td colspan="7" class="fraco pequeno">… mais 6 jogadores com avulso de 17/12/2026 (Caio Martins, Diego, Fábio Costa, José Pereira, Léo Andrade, Rafael Souza), R$ 25,00 cada. Lista encurtada no protótipo.</td></tr>
+        <tr><td colspan="7" class="fraco pequeno">… mais 5 jogadores com avulso de qui, 17/12/2026 · Fair Play (Caio Martins, Diego, Fábio Costa, José Pereira, Rafael Lima), R$ 25,00 cada. Lista encurtada no protótipo.</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="4">Total geral (saldo)</td><td class="valor">R$ 505,00</td><td colspan="2"></td></tr></tfoot>
+      <tfoot><tr><td colspan="4">Total geral (saldo)</td><td class="valor">R$ 425,00</td><td colspan="2"></td></tr></tfoot>
     </table></div>
-    <p class="nota-proto">Agrupado por jogador, em ordem de nome. Totais somam o saldo, não o valor (CA-82). Linha vencida tem a etiqueta "Vencida" e a faixa vermelha à esquerda; a cor só reforça.</p>
+    <p class="nota-proto">Agrupado por jogador, em ordem de nome. Totais somam o saldo, não o valor (CA-82). Linha vencida tem a etiqueta "Vencida" e a faixa vermelha à esquerda; a cor só reforça. Na mensalidade, a referência traz "R$ {valor} por {N} partidas", com N calculado na hora (RN-81, CA-149); o valor é o da cobrança, com o benefício aplicado. O avulso é identificado por data e local e leva ao jogo. Valor com benefício mostra, abaixo, "cheio R$ …, abatimento de …%" (RN-83). Cobranças isentas não aparecem nem entram nos totais (RN-56, RN-84): aqui, a mensalidade de Bruno Lima e o avulso de 17/12 de Léo Andrade.</p>
   </section>
 
   <!-- Pago -->
@@ -90,8 +90,8 @@
       <thead><tr><th scope="col">Tipo</th><th scope="col">Referência</th><th scope="col" class="valor">Valor</th><th scope="col" class="valor">Pago</th><th scope="col" class="valor">Saldo</th><th scope="col">Vencimento</th></tr></thead>
       <tbody>
         <tr class="grupo"><th scope="rowgroup" colspan="4"><a href="t15-cobrancas-jogador.html">Carlos Alberto</a></th><th class="valor">R$ 40,00</th><th></th></tr>
-        <tr class="vencida"><td>Avulso</td><td>10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 10,00</td><td class="valor">R$ 15,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td></tr>
-        <tr><td>Avulso</td><td>17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
+        <tr class="vencida"><td>Avulso</td><td>qui, 10/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 10,00</td><td class="valor">R$ 15,00</td><td>10/12/2026 <span class="etq erro">Vencida</span></td></tr>
+        <tr><td>Avulso</td><td>qui, 17/12/2026 · Fair Play</td><td class="valor">R$ 25,00</td><td class="valor">R$ 0,00</td><td class="valor">R$ 25,00</td><td>17/12/2026</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -121,7 +121,7 @@
 
   <!-- Carregando -->
   <section class="estado" id="carregando" aria-busy="true">
-    <span class="rotulo-estado">Estado: carregando (meta de 2 s, RNF-13)</span>
+    <span class="rotulo-estado">Estado: carregando (meta de 2 s com o N calculado, RNF-13)</span>
     <div class="cartao"><span class="esqueleto" style="width:30%;height:28px"></span><span class="esqueleto" style="width:95%"></span><span class="esqueleto" style="width:95%"></span><span class="esqueleto" style="width:95%"></span></div>
   </section>
 

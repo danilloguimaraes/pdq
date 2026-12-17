@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benefício · PDQ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="proto">
+  <a href="index.html">Índice</a> · <strong>D-05 Benefício</strong> (UC-17) · abre sobre <a href="t04-jogador.html">T-04</a>, só no modo edição
+  <span class="estados">Estados:
+    <a href="#conceder">Conceder (vazio)</a><a href="#alterar">Alterar (preenchido)</a><a href="#salvando">Salvando</a><a href="#erro-campos">Erro de campos</a><a href="#falha">Falha</a>
+  </span>
+</div>
+<div class="app">
+<nav class="menu" aria-label="Menu principal">
+  <div class="marca">PDQ</div>
+  <a href="t02-inicio.html">Início</a>
+  <a href="t06-jogos.html">Jogos</a>
+  <a href="t03-jogadores.html" aria-current="page">Jogadores</a>
+  <a href="t20-presencas.html">Presenças</a>
+  <a href="t13-cobrancas.html">Cobranças</a>
+  <a href="t12-mensalidades.html">Mensalidades</a>
+  <a href="t16-extratos.html">Extratos</a>
+  <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
+  <span class="grupo">Configurações</span>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
+  <a class="sair" href="t01-entrada.html">Sair</a>
+</nav>
+<main>
+  <!-- Conceder (vazio) -->
+  <section class="estado padrao" id="conceder">
+    <span class="rotulo-estado">Estado: vazio, conceder benefício (UC-17 passos 2 e 3, RN-82, RN-85)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="b1" aria-describedby="b1n">
+        <header><h2 id="b1">Conceder benefício</h2><p class="fraco pequeno" style="margin:0">Carlos Alberto</p></header>
+        <div class="corpo">
+          <div class="campo"><label for="p1">Percentual de abatimento (%)</label><span style="display:flex;align-items:center;gap:6px"><input id="p1" inputmode="numeric" size="4" class="valor" autofocus aria-describedby="p1a"> %</span><span class="ajuda" id="p1a">De 1 a 100. 100 é isenção: as cobranças saem com R$ 0,00, já pagas.</span></div>
+          <div class="campo"><label for="c1">Contribuição</label><input id="c1" aria-describedby="c1a"><span class="ajuda" id="c1a">Como o jogador ajuda na administração, por exemplo: organiza a lista.</span></div>
+          <p class="msg info" id="b1n" style="margin:0">Vale para mensalidade e avulso gerados daqui em diante, até ser revogado. Cobranças já geradas não mudam.</p>
+        </div>
+        <footer><a class="btn sec" href="t04-jogador.html#edicao">Cancelar</a><a class="btn" href="#salvando">Conceder</a></footer>
+      </form>
+    </div>
+    <p class="nota-proto">Enter confirma e Esc cancela, sem gravar. O foco começa no percentual e fica preso no diálogo. Ao fechar, volta para "Conceder benefício".</p>
+  </section>
+
+  <!-- Alterar (preenchido) -->
+  <section class="estado" id="alterar">
+    <span class="rotulo-estado">Estado: preenchido, alterar benefício (UC-17 A2, CA-155)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="b2" aria-describedby="b2n">
+        <header><h2 id="b2">Alterar benefício</h2><p class="fraco pequeno" style="margin:0">Tiago</p></header>
+        <div class="corpo">
+          <div class="campo"><label for="p2">Percentual de abatimento (%)</label><span style="display:flex;align-items:center;gap:6px"><input id="p2" inputmode="numeric" size="4" class="valor" value="50" aria-describedby="p2a"> %</span><span class="ajuda" id="p2a">De 1 a 100. 100 é isenção: as cobranças saem com R$ 0,00, já pagas.</span></div>
+          <div class="campo"><label for="c2">Contribuição</label><input id="c2" value="organiza a lista" aria-describedby="c2a"><span class="ajuda" id="c2a">Como o jogador ajuda na administração, por exemplo: organiza a lista.</span></div>
+          <p class="msg info" id="b2n" style="margin:0">Vale para mensalidade e avulso gerados daqui em diante, até ser revogado. Cobranças já geradas não mudam.</p>
+        </div>
+        <footer><a class="btn sec" href="t04-jogador.html#beneficio-ativo">Cancelar</a><a class="btn" href="t04-jogador.html#beneficio-alterado">Salvar alterações</a></footer>
+      </form>
+    </div>
+  </section>
+
+  <!-- Salvando -->
+  <section class="estado" id="salvando" aria-busy="true">
+    <span class="rotulo-estado">Estado: carregando</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="b3">
+        <header><h2 id="b3">Conceder benefício</h2><p class="fraco pequeno" style="margin:0">Carlos Alberto</p></header>
+        <div class="corpo">
+          <div class="campo"><label for="p3">Percentual de abatimento (%)</label><span style="display:flex;align-items:center;gap:6px"><input id="p3" size="4" class="valor" value="30" readonly> %</span></div>
+          <div class="campo"><label for="c3">Contribuição</label><input id="c3" value="busca os coletes" readonly></div>
+        </div>
+        <footer><button class="btn sec" disabled>Cancelar</button><button class="btn" disabled><span class="giro" aria-hidden="true"></span> Salvando…</button></footer>
+      </form>
+    </div>
+    <p class="nota-proto">Com sucesso, o diálogo fecha e T-04 mostra <a href="t04-jogador.html#beneficio-concedido">"Benefício concedido."</a> (CA-153).</p>
+  </section>
+
+  <!-- Erro de campos -->
+  <section class="estado" id="erro-campos">
+    <span class="rotulo-estado">Estado: erro de campos (UC-17 E1, E2, CA-154)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="b4">
+        <header><h2 id="b4">Conceder benefício</h2><p class="fraco pequeno" style="margin:0">Carlos Alberto</p></header>
+        <div class="corpo">
+          <div class="msg erro" role="alert" tabindex="-1">Corrija os campos marcados. Nada foi salvo.</div>
+          <div class="campo erro"><label for="p4">Percentual de abatimento (%)</label><span style="display:flex;align-items:center;gap:6px"><input id="p4" size="4" class="valor" value="12,5" aria-invalid="true" aria-describedby="p4e p4a"> %</span><span class="msg-campo" id="p4e">Informe um número inteiro de 1 a 100.</span><span class="ajuda" id="p4a">De 1 a 100. 100 é isenção: as cobranças saem com R$ 0,00, já pagas.</span></div>
+          <div class="campo erro"><label for="c4">Contribuição</label><input id="c4" value="" aria-invalid="true" aria-describedby="c4e"><span class="msg-campo" id="c4e">Informe a contribuição.</span></div>
+        </div>
+        <footer><a class="btn sec" href="t04-jogador.html#edicao">Cancelar</a><button class="btn">Conceder</button></footer>
+      </form>
+    </div>
+    <p class="nota-proto">O mesmo texto vale para percentual vazio, zero, negativo, maior que 100 ou com casas decimais. O diálogo continua aberto.</p>
+  </section>
+
+  <!-- Falha -->
+  <section class="estado" id="falha">
+    <span class="rotulo-estado">Estado: erro na gravação (UC-17 E3)</span>
+    <div class="fundo-dialogo">
+      <form class="dialogo" role="dialog" aria-modal="true" aria-labelledby="b5">
+        <header><h2 id="b5">Conceder benefício</h2><p class="fraco pequeno" style="margin:0">Carlos Alberto</p></header>
+        <div class="corpo">
+          <div class="msg erro" role="alert">Não foi possível salvar o benefício. Nada mudou.</div>
+          <div class="campo"><label for="p5">Percentual de abatimento (%)</label><span style="display:flex;align-items:center;gap:6px"><input id="p5" size="4" class="valor" value="30"> %</span></div>
+          <div class="campo"><label for="c5">Contribuição</label><input id="c5" value="busca os coletes"></div>
+        </div>
+        <footer><a class="btn sec" href="t04-jogador.html#edicao">Cancelar</a><a class="btn" href="#salvando">Conceder</a></footer>
+      </form>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>

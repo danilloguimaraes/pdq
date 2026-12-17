@@ -39,7 +39,7 @@ O organizador do futebol de quinta não consegue saber com segurança e sem trab
 Metas marcadas como "proposta" não vieram da especificação e precisam da aprovação do Danillo.
 
 - **S-01:** Migração fiel do Histórico. Para cada jogador e cada quinta, o número de presenças e faltas no sistema é igual ao número de X e F na aba. Meta: 100% de igualdade, com 145 jogadores, 127 quintas, 2.371 presenças e 16 faltas, e nenhum jogo criado em semana sem coluna.
-- **S-02:** Quintas sem lançamento. Hoje: 14 (28/08 a 27/11/2025). Meta: 0 depois da migração, lançando essas 14 pelo fluxo de colar a lista.
+- **S-02:** Quintas novas lançadas pelo sistema. Meta: toda quinta jogada depois que o sistema entra em uso é registrada por ele. As 14 listas da Página5 (28/08 a 27/11/2025) não entram: da planilha só interessa o Histórico (decisão do Danillo no V1).
 - **S-03:** Nada gravado sem conferência. Meta: 100% das listas e das entradas de extrato gravadas só depois da confirmação do organizador.
 - **S-04:** Tempo para registrar uma quinta, do momento em que cola a lista até confirmar. Hoje: não medido. Meta proposta: até 5 minutos para uma lista típica.
 - **S-05:** Nomes reconhecidos sem intervenção na conferência da lista. Hoje: não se aplica. Meta proposta: pelo menos 90% dos nomes de uma lista reconhecidos a partir da quarta quinta lançada pelo sistema.
@@ -49,6 +49,7 @@ Metas marcadas como "proposta" não vieram da especificação e precisam da apro
 - **S-09:** A planilha deixa de ser usada. Meta: nenhum lançamento novo na planilha depois que o sistema entra em uso.
 
 ## Fora de escopo
+- Abas da planilha além do Histórico, inclusive as 14 listas da Página5 (decisão do Danillo no V1).
 - Inscrição pelo próprio sistema. A lista continua no WhatsApp.
 - Envio de mensagens no WhatsApp.
 - Cobrança automática por PIX.
@@ -78,7 +79,7 @@ Metas marcadas como "proposta" não vieram da especificação e precisam da apro
 - Nenhuma. A especificação permite seguir.
 
 ## Perguntas que não bloqueiam
-- **Quintas depois de 27/11/2025.** A especificação cobre lançamentos até 27/11/2025, mas foi escrita em 16/12/2026. Existem listas de dezembro de 2025 em diante para lançar? Premissa: só entra o que está na planilha (Histórico e Página5). Quintas posteriores sem lista disponível ficam sem registro, e o organizador pode lançá-las pelo fluxo normal se tiver as listas.
+- **Quintas depois de 27/11/2025.** A especificação cobre lançamentos até 27/11/2025, mas foi escrita em 16/12/2026. Existem listas de dezembro de 2025 em diante para lançar? Premissa: da planilha só entra o Histórico. Quintas posteriores sem lista disponível ficam sem registro, e o organizador pode lançá-las pelo fluxo normal se tiver as listas.
 - **Goleiro mensalista.** A tabela de cobrança diz que goleiro nunca paga e que mensalista paga todo mês. Se um goleiro estiver cadastrado como mensalista, qual regra vale? Premissa: a mensalidade segue o tipo do cadastro, e o organizador não cadastra goleiro como mensalista. A regra precisa ficar explícita no passo 2.
 - **Quem conta como goleiro para a cobrança.** É a seção da lista naquele jogo (goleiro fixo) ou a posição padrão do cadastro? Premissa: vale a seção da lista no jogo. A posição padrão só serve de sugestão.
 - **Quando a mensalidade é gerada.** Automaticamente na virada do mês ou quando o organizador pedir? E a partir de qual mês? Premissa: o organizador gera as mensalidades de um mês de referência, a partir do primeiro mês de uso do sistema. Isso será detalhado nos casos de uso.

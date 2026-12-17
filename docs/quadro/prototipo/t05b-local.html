@@ -8,9 +8,9 @@
 </head>
 <body>
 <div class="proto">
-  <a href="index.html">Índice</a> · <strong>T-05b Local</strong> (UC-03; tela nova, ainda fora do inventário da UX)
+  <a href="index.html">Índice</a> · <strong>T-05b Local</strong> (UC-03 A3 a A6)
   <span class="estados">Estados:
-    <a href="#consulta">Consulta</a><a href="#edicao">Edição</a><a href="#salvo">Salvo</a><a href="#sem-fotos">Sem fotos</a><a href="#adicionar-fotos">Adicionar fotos</a><a href="#enviando">Enviando fotos</a><a href="#foto-erro">Foto inválida</a><a href="#remover-foto">Remover foto</a><a href="#erro-campos">Erro de campos</a><a href="#falha">Falha ao salvar</a><a href="#carregando">Carregando</a><a href="#erro">Erro ao carregar</a>
+    <a href="#consulta">Consulta</a><a href="#edicao">Edição</a><a href="#salvo">Salvo</a><a href="#sem-fotos">Sem fotos</a><a href="#adicionar-fotos">Adicionar fotos</a><a href="#enviando">Enviando fotos</a><a href="#foto-erro">Foto inválida</a><a href="#remover-foto">Remover foto</a><a href="#remover-falha">Falha ao remover</a><a href="#erro-campos">Erro de campos</a><a href="#falha">Falha ao salvar</a><a href="#carregando">Carregando</a><a href="#erro">Erro ao carregar</a>
   </span>
 </div>
 <div class="app">
@@ -25,7 +25,7 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html" aria-current="page">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html" aria-current="page">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
@@ -72,7 +72,7 @@
         </section>
         <section class="cartao" aria-labelledby="o1">
           <h2 id="o1">Observações</h2>
-          <p>Quadra 2, coberta. Reserva fixa às quintas, das 20h às 22h.</p>
+          <p>Quadra 2, coberta. Reserva fixa nos dias de jogo, das 20h às 22h.</p>
           <p>Estacionamento gratuito na rua de trás. O local não empresta coletes.</p>
         </section>
       </div>
@@ -100,7 +100,7 @@ São Paulo – SP, 04000-000</textarea><span class="ajuda" id="le1a">Opcional. O
         <div class="campo"><label for="lc4">Site</label><input id="lc4" type="url" value="https://fairplay.exemplo"></div>
         <div class="campo"><label for="lc5">Instagram</label><input id="lc5" value="@fairplay.society.exemplo" aria-describedby="lc5a"><span class="ajuda" id="lc5a">Usuário, com ou sem @, ou o endereço do perfil.</span></div>
       </fieldset>
-      <div class="campo"><label for="lo1">Observações</label><textarea id="lo1" style="min-height:96px;font-family:var(--fonte)">Quadra 2, coberta. Reserva fixa às quintas, das 20h às 22h.
+      <div class="campo"><label for="lo1">Observações</label><textarea id="lo1" style="min-height:96px;font-family:var(--fonte)">Quadra 2, coberta. Reserva fixa nos dias de jogo, das 20h às 22h.
 Estacionamento gratuito na rua de trás. O local não empresta coletes.</textarea><span class="ajuda">Opcional.</span></div>
       <div class="acoes"><a class="btn" href="#salvo">Salvar</a><a class="btn link" href="#consulta">Cancelar</a></div>
     </form>
@@ -111,7 +111,7 @@ Estacionamento gratuito na rua de trás. O local não empresta coletes.</textare
   <section class="estado" id="salvo">
     <span class="rotulo-estado">Estado: sucesso após salvar</span>
     <div class="msg sucesso" role="status">Alterações salvas.</div>
-    <p class="fraco pequeno">Outras mensagens: "2 fotos adicionadas." · "Foto removida."</p>
+    <p class="fraco pequeno">Outras mensagens: "2 fotos adicionadas." (com uma foto: "1 foto adicionada.") · "Foto removida."</p>
     <div class="cabecalho"><div><h1>Fair Play</h1><p class="sub">45 jogos neste local</p></div><a class="btn" href="#edicao">Editar</a></div>
     <p class="fraco">O perfil volta ao modo de consulta, como no estado Consulta.</p>
   </section>
@@ -193,6 +193,15 @@ Estacionamento gratuito na rua de trás. O local não empresta coletes.</textare
         <footer><a class="btn sec" href="#consulta">Cancelar</a><a class="btn perigo" href="#salvo">Remover foto</a></footer>
       </div>
     </div>
+    <p class="nota-proto">Sucesso: "Foto removida.", e as outras mantêm a ordem (CA-133). Erro: <a href="#remover-falha">"Não foi possível remover a foto. Nada mudou."</a></p>
+  </section>
+
+  <!-- Falha ao remover foto -->
+  <section class="estado" id="remover-falha">
+    <span class="rotulo-estado">Estado: erro ao remover foto (UC-03 A6, E5)</span>
+    <div class="msg erro" role="alert">Não foi possível remover a foto. Nada mudou.</div>
+    <div class="cabecalho"><div><h1>Fair Play</h1><p class="sub">45 jogos neste local</p></div></div>
+    <p class="fraco">A galeria continua como no estado <a href="#consulta">Consulta</a>, com as 4 fotos.</p>
   </section>
 
   <!-- Erro de campos -->
@@ -213,7 +222,7 @@ Estacionamento gratuito na rua de trás. O local não empresta coletes.</textare
       </fieldset>
       <div class="acoes"><button class="btn">Salvar</button><a class="btn link" href="#consulta">Cancelar</a></div>
     </form>
-    <p class="nota-proto">Nome vazio: "Informe o nome do local." Nome igual a outro: "Já existe o local {nome}." Os textos de formato são premissa deste passo e iguais aos de T-04.</p>
+    <p class="nota-proto">Nome vazio: "Informe o nome do local." Nome igual a outro: "Já existe o local {nome}." Os textos de formato são os da tabela Textos da UX, iguais aos de T-04 (CA-134).</p>
   </section>
 
   <!-- Falha ao salvar -->

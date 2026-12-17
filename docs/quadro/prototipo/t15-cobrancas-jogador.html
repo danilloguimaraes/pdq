@@ -8,9 +8,9 @@
 </head>
 <body>
 <div class="proto">
-  <a href="index.html">Índice</a> · <strong>T-15 Cobranças do jogador</strong> (UC-11, UC-09, UC-12)
+  <a href="index.html">Índice</a> · <strong>T-15 Cobranças do jogador</strong> (UC-11, UC-09, UC-12, UC-17)
   <span class="estados">Estados:
-    <a href="#sucesso">Sucesso</a><a href="#excluir-paga">Excluir: paga volta a aberta</a><a href="#excluido-paga">Excluído: paga</a><a href="#excluir-aberta">Excluir: aberta segue aberta</a><a href="#excluido-aberta">Excluído: aberta</a><a href="#excluir-dispensada">Excluir: dispensada segue dispensada</a><a href="#excluido-dispensada">Excluído: dispensada</a><a href="#excluindo">Excluindo</a><a href="#falha-exclusao">Falha na exclusão</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
+    <a href="#sucesso">Sucesso (com benefício)</a><a href="#isenta">Cobrança isenta</a><a href="#excluir-paga">Excluir: paga volta a aberta</a><a href="#excluido-paga">Excluído: paga</a><a href="#excluir-aberta">Excluir: aberta segue aberta</a><a href="#excluido-aberta">Excluído: aberta</a><a href="#excluir-dispensada">Excluir: dispensada segue dispensada</a><a href="#excluido-dispensada">Excluído: dispensada</a><a href="#excluindo">Excluindo</a><a href="#falha-exclusao">Falha na exclusão</a><a href="#vazio">Vazio</a><a href="#carregando">Carregando</a><a href="#erro">Erro</a>
   </span>
 </div>
 <div class="app">
@@ -25,22 +25,27 @@
   <a href="t16-extratos.html">Extratos</a>
   <a href="t19-pendencias.html">Pendências <span class="contador" aria-label="2 pendências abertas">2</span></a>
   <span class="grupo">Configurações</span>
-  <div class="sub"><a href="t11-valores.html">Valores</a><a href="t05-locais.html">Locais</a></div>
+  <div class="sub"><a href="t11-valores.html">Valores e dias de jogo</a><a href="t05-locais.html">Locais</a></div>
   <a class="sair" href="t01-entrada.html">Sair</a>
 </nav>
 <main>
-  <p class="pequeno"><a href="t13-cobrancas.html">Cobranças</a> › <a href="t04-jogador.html">Tiago</a> ›</p>
-  <div class="cabecalho"><div><h1>Cobranças de Tiago</h1><p class="sub">Mensalista · <span class="etq sucesso">Ativo</span></p></div></div>
+  <p class="pequeno"><a href="t13-cobrancas.html">Cobranças</a> › <a href="t04-jogador.html#beneficio-ativo">Tiago</a> ›</p>
+  <div class="cabecalho cabecalho-comum"><div><h1>Cobranças de Tiago</h1><p class="sub">Mensalista · <span class="etq sucesso">Ativo</span></p></div></div>
 
   <!-- Sucesso -->
   <section class="estado padrao" id="sucesso">
-    <span class="rotulo-estado">Estado: sucesso (RN-43, RN-44, CA-62, CA-63, CA-86)</span>
-    <form class="barra-filtros"><div class="campo"><label for="fs">Situação</label><select id="fs"><option>Todas</option><option>Aberta</option><option>Paga</option><option>Dispensada</option></select></div></form>
+    <span class="rotulo-estado">Estado: sucesso, jogador com benefício (RN-43, RN-44, RN-81, RN-83, RN-85, CA-62, CA-63, CA-86, CA-149)</span>
+    <div class="msg info">
+      <p style="margin-bottom:4px"><strong>Benefício atual: abatimento de 50% · organiza a lista</strong> · <a href="t04-jogador.html#beneficio-ativo">Ver no jogador</a></p>
+      <p>O benefício atual vale para as próximas cobranças. As já geradas mostram o benefício com que foram geradas.</p>
+    </div>
+    <form class="barra-filtros"><div class="campo"><label for="fs">Situação</label><select id="fs"><option>Todas</option><option>Aberta</option><option>Paga</option><option>Isenta</option><option>Dispensada</option></select></div></form>
 
     <section class="cartao">
       <h2><span>Mensalidade · 12/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
-        <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
-      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 80,00</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 70,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
+        <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html#beneficio">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html#beneficio">Dispensar</a></span></h2>
+      <p class="por-partidas" style="margin-bottom:8px">R$ 40,00 por 6 partidas</p>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 40,00</dd><dt>Benefício aplicado</dt><dd>valor cheio R$ 80,00 · abatimento de 50% · organiza a lista</dd><dt>Pago</dt><dd class="num">R$ 10,00</dd><dt>Saldo</dt><dd class="num">R$ 30,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
       <table>
         <caption class="so-leitor">Pagamentos da mensalidade 12/2026</caption>
         <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
@@ -52,7 +57,8 @@
 
     <section class="cartao">
       <h2><span>Mensalidade · 11/2026 <span class="etq sucesso">Paga</span></span></h2>
-      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 70,00</dd><dt>Saldo</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
+      <p class="por-partidas" style="margin-bottom:8px">R$ 70,00 por 4 partidas</p>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Benefício aplicado</dt><dd>sem benefício</dd><dt>Pago</dt><dd class="num">R$ 70,00</dd><dt>Saldo</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
       <table>
         <caption class="so-leitor">Pagamentos da mensalidade 11/2026</caption>
         <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
@@ -65,7 +71,8 @@
 
     <section class="cartao">
       <h2><span>Mensalidade · 10/2026 <span class="etq">Dispensada</span></span></h2>
-      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 20,00</dd><dt>Vencimento</dt><dd>10/10/2026</dd><dt>Dispensada em</dt><dd>05/10/2026</dd><dt>Motivo</dt><dd>machucado, combinado com o grupo</dd></dl>
+      <p class="por-partidas" style="margin-bottom:8px">R$ 70,00 por 5 partidas</p>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Benefício aplicado</dt><dd>sem benefício</dd><dt>Pago</dt><dd class="num">R$ 20,00</dd><dt>Vencimento</dt><dd>10/10/2026</dd><dt>Dispensada em</dt><dd>05/10/2026</dd><dt>Motivo</dt><dd>machucado, combinado com o grupo</dd></dl>
       <table>
         <caption class="so-leitor">Pagamentos da mensalidade 10/2026</caption>
         <thead><tr><th scope="col">Data</th><th scope="col" class="valor">Valor</th><th scope="col">Forma</th><th scope="col">Entrada do extrato</th><th scope="col">Observação</th><th scope="col"><span class="so-leitor">Ações</span></th></tr></thead>
@@ -75,7 +82,26 @@
       </table>
     </section>
 
-    <p class="nota-proto">Cobrança de avulso mostra a referência com link para o jogo, por exemplo <a href="t08-jogo.html#conferido">Avulso · 10/12/2026 · Fair Play</a>. Todo pagamento em dinheiro tem Excluir, em cobrança aberta, paga ou dispensada. Pagamento do extrato não tem Excluir (RN-44, CA-63). Cobrança paga ou dispensada não tem Pagar nem Dispensar. Cada Excluir abre a confirmação do seu caso (UC-09 A2, INV-29).</p>
+    <p class="nota-proto">O benefício de Tiago foi concedido em 01/12/2026: a mensalidade de 12/2026 saiu com abatimento; as de 11/2026 e 10/2026, geradas antes, seguem com o valor cheio (RN-85). "R$ {valor} por {N} partidas" usa o valor da cobrança e N calculado na hora (RN-81, CA-149). Cobrança de avulso mostra a referência com data e local e link para o jogo, por exemplo <a href="t08-jogo.html#conferido">Avulso · qui, 10/12/2026 · Fair Play</a>. Todo pagamento em dinheiro tem Excluir, em cobrança aberta, paga ou dispensada. Pagamento do extrato não tem Excluir (RN-44, CA-63). Cobrança paga, isenta ou dispensada não tem Pagar nem Dispensar (RN-84). Cada Excluir abre a confirmação do seu caso (UC-09 A2, INV-29).</p>
+  </section>
+
+  <!-- Cobrança isenta (jogador com isenção) -->
+  <section class="estado proprio-cabecalho" id="isenta">
+    <p class="pequeno"><a href="t13-cobrancas.html">Cobranças</a> › <a href="t04-jogador.html#sem-contatos">Bruno Lima</a> ›</p>
+    <div class="cabecalho"><div><h1>Cobranças de Bruno Lima</h1><p class="sub">Mensalista · <span class="etq sucesso">Ativo</span></p></div></div>
+    <span class="rotulo-estado">Estado: cobrança isenta, filtro Isenta (UC-11 A2, RN-84, CA-139, CA-152)</span>
+    <div class="msg info">
+      <p style="margin-bottom:4px"><strong>Benefício atual: isenção · cuida das finanças</strong> · <a href="t04-jogador.html#sem-contatos">Ver no jogador</a></p>
+      <p>O benefício atual vale para as próximas cobranças. As já geradas mostram o benefício com que foram geradas.</p>
+    </div>
+    <form class="barra-filtros"><div class="campo"><label for="fs2">Situação</label><select id="fs2"><option>Todas</option><option>Aberta</option><option>Paga</option><option selected>Isenta</option><option>Dispensada</option></select></div></form>
+    <section class="cartao">
+      <h2><span>Mensalidade · 12/2026 <span class="etq info">Isenta</span></span></h2>
+      <p class="por-partidas" style="margin-bottom:8px">Isenta: R$ 0,00 por 6 partidas (cheio R$ 80,00)</p>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 0,00</dd><dt>Benefício aplicado</dt><dd>valor cheio R$ 80,00 · isenção · cuida das finanças</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
+      <p class="fraco" style="margin:0">Sem pagamento. Isenção por benefício (cuida das finanças).</p>
+    </section>
+    <p class="nota-proto">A etiqueta "Isenta" fica no lugar de "Paga" (para o domínio, a cobrança está paga, INV-53). Sem Pagar em dinheiro, sem Dispensar e sem pagamentos (RN-84). A cobrança isenta não aparece em T-13.</p>
   </section>
 
   <!-- Excluir: paga volta a aberta -->
@@ -97,6 +123,7 @@
     <section class="cartao">
       <h2><span>Mensalidade · 11/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
         <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
+      <p class="por-partidas" style="margin-bottom:8px">R$ 70,00 por 4 partidas</p>
       <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 30,00</dd><dt>Saldo</dt><dd class="num">R$ 40,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
       <table>
         <caption class="so-leitor">Pagamentos da mensalidade 11/2026</caption>
@@ -113,7 +140,7 @@
     <div class="fundo-dialogo">
       <div class="dialogo" role="alertdialog" aria-modal="true" aria-labelledby="dxa" aria-describedby="dxat">
         <header><h2 id="dxa">Excluir pagamento</h2></header>
-        <div class="corpo"><p id="dxat">Excluir o pagamento de R$ 10,00 de 10/12/2026? A cobrança continua em aberto e o saldo passa a R$ 80,00.</p></div>
+        <div class="corpo"><p id="dxat">Excluir o pagamento de R$ 10,00 de 10/12/2026? A cobrança continua em aberto e o saldo passa a R$ 40,00.</p></div>
         <footer><a class="btn sec" href="#sucesso">Cancelar</a><a class="btn perigo" href="#excluido-aberta">Excluir pagamento</a></footer>
       </div>
     </div>
@@ -122,14 +149,15 @@
   <!-- Excluído: aberta -->
   <section class="estado" id="excluido-aberta">
     <span class="rotulo-estado">Estado: sucesso, cobrança aberta continua aberta (INV-29)</span>
-    <div class="msg sucesso" role="status">Pagamento excluído. Saldo da cobrança: R$ 80,00.</div>
+    <div class="msg sucesso" role="status">Pagamento excluído. Saldo da cobrança: R$ 40,00.</div>
     <section class="cartao">
       <h2><span>Mensalidade · 12/2026 <span class="etq aviso">Aberta</span> <span class="etq erro">Vencida</span></span>
-        <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html">Dispensar</a></span></h2>
-      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 80,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 80,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
+        <span class="acoes"><a class="btn sec peq" href="d01-pagamento.html#beneficio">Pagar em dinheiro</a><a class="btn link peq" href="d02-dispensar.html#beneficio">Dispensar</a></span></h2>
+      <p class="por-partidas" style="margin-bottom:8px">R$ 40,00 por 6 partidas</p>
+      <dl class="dados"><dt>Valor</dt><dd class="num">R$ 40,00</dd><dt>Benefício aplicado</dt><dd>valor cheio R$ 80,00 · abatimento de 50% · organiza a lista</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Saldo</dt><dd class="num">R$ 40,00</dd><dt>Vencimento</dt><dd>10/12/2026</dd></dl>
       <p class="fraco pequeno">Nenhum pagamento.</p>
     </section>
-    <p class="nota-proto">A cobrança segue em T-13 Cobranças em aberto, agora com saldo de R$ 80,00.</p>
+    <p class="nota-proto">A cobrança segue em T-13 Cobranças em aberto, agora com saldo de R$ 40,00.</p>
   </section>
 
   <!-- Excluir: dispensada segue dispensada -->
@@ -150,6 +178,7 @@
     <div class="msg sucesso" role="status">Pagamento excluído. A cobrança continua dispensada.</div>
     <section class="cartao">
       <h2><span>Mensalidade · 10/2026 <span class="etq">Dispensada</span></span></h2>
+      <p class="por-partidas" style="margin-bottom:8px">R$ 70,00 por 5 partidas</p>
       <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/10/2026</dd><dt>Dispensada em</dt><dd>05/10/2026</dd><dt>Motivo</dt><dd>machucado, combinado com o grupo</dd></dl>
       <p class="fraco pequeno">Nenhum pagamento.</p>
     </section>
@@ -174,6 +203,7 @@
     <div class="msg erro" role="alert">Não foi possível excluir o pagamento. Nada mudou.</div>
     <section class="cartao">
       <h2><span>Mensalidade · 11/2026 <span class="etq sucesso">Paga</span></span></h2>
+      <p class="por-partidas" style="margin-bottom:8px">R$ 70,00 por 4 partidas</p>
       <dl class="dados"><dt>Valor</dt><dd class="num">R$ 70,00</dd><dt>Pago</dt><dd class="num">R$ 70,00</dd><dt>Saldo</dt><dd class="num">R$ 0,00</dd><dt>Vencimento</dt><dd>10/11/2026</dd></dl>
       <table>
         <caption class="so-leitor">Pagamentos da mensalidade 11/2026</caption>
