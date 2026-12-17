@@ -49,7 +49,7 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | UC-13 | (removida após integrar) | pronto | pronto | pronto | sim |
 | UC-14 | (removida após integrar) | pronto | pronto | pronto | sim |
 | UC-15 | (removida após integrar) | pronto | pronto | pronto | sim |
-| UC-16 | /home/danillo/workspace/danillo/pdq.fatias/uc-16 | pronto | pronto | falta | não |
+| UC-16 | (removida após integrar) | pronto | pronto | pronto | sim |
 | UC-17 | (removida após integrar) | pronto | pronto | pronto | sim |
 
 ## Validações
