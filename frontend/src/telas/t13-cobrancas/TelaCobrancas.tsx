@@ -17,6 +17,7 @@ import { porPartidas } from "../../util/partidas.ts";
 import { chaveDeNome } from "../../util/textos.ts";
 import { ProvedorDeAcoesDaTela } from "../../componentes/ProvedorDeAcoesDaTela.tsx";
 import { BotaoPagarEmDinheiro } from "../d01-pagamento/BotaoPagarEmDinheiro.tsx";
+import { AcaoDispensar } from "../d02-dispensar/AcaoDispensar.tsx";
 import { TEXTOS_PAGAMENTO } from "../d01-pagamento/textos.ts";
 import { mesDaReferencia, textoDoJogo } from "./referencia.ts";
 import { TEXTOS_COBRANCAS as T } from "./textos.ts";
@@ -68,6 +69,7 @@ function LinhaDaCobranca({ cobranca, jogador }: { cobranca: CobrancaEmAberto; jo
       <td>
         <div className="acoes">
           <BotaoPagarEmDinheiro cobranca={cobranca} jogador={jogador} />
+          <AcaoDispensar cobranca={cobranca} jogador={jogador} />
         </div>
       </td>
     </tr>

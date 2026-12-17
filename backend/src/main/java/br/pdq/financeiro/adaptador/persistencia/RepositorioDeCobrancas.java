@@ -306,4 +306,33 @@ public class RepositorioDeCobrancas {
                 .param("id", cobrancaId)
                 .update();
     }
+
+    /** Situação da cobrança para a dispensa pela tela (UC-12), com a linha travada até o fim da transação. */
+    public record SituacaoParaDispensa(long id, String situacao, boolean isenta) {}
+
+    /** Trava a cobrança com {@code for update} e devolve a situação atual, ou vazio se ela não existe. */
+    public Optional<SituacaoParaDispensa> travarParaDispensa(long cobrancaId) {
+        return jdbc.sql("select id, situacao, isenta from cobranca where id = :id for update")
+                .param("id", cobrancaId)
+                .query((rs, n) ->
+                        new SituacaoParaDispensa(rs.getLong("id"), rs.getString("situacao"), rs.getBoolean("isenta")))
+                .optional();
+    }
+
+    /**
+     * Dispensa pela tela (UC-12, RN-58, INV-30). Só muda cobrança aberta; pagamentos e pendência não mudam (RN-73).
+     * Devolve o número de linhas alteradas.
+     */
+    public int dispensarPelaTela(long cobrancaId, String motivo, LocalDate dia) {
+        return jdbc.sql("""
+                        update cobranca
+                           set situacao = 'dispensada', dispensa_motivo = :motivo, dispensada_em = :dia,
+                               dispensa_origem = 'tela'
+                         where id = :id and situacao = 'aberta' and not isenta
+                        """)
+                .param("id", cobrancaId)
+                .param("motivo", motivo)
+                .param("dia", dia)
+                .update();
+    }
 }

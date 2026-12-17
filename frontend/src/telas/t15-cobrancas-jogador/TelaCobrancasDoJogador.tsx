@@ -17,6 +17,7 @@ import { reais } from "../../util/dinheiro.ts";
 import { porPartidas } from "../../util/partidas.ts";
 import { ProvedorDeAcoesDaTela } from "../../componentes/ProvedorDeAcoesDaTela.tsx";
 import { BotaoPagarEmDinheiro } from "../d01-pagamento/BotaoPagarEmDinheiro.tsx";
+import { AcaoDispensar } from "../d02-dispensar/AcaoDispensar.tsx";
 import { TEXTOS_PAGAMENTO } from "../d01-pagamento/textos.ts";
 import { ExcluirPagamento } from "./ExcluirPagamento.tsx";
 import { mesDaReferencia, textoDoJogo } from "../t13-cobrancas/referencia.ts";
@@ -80,6 +81,7 @@ function TituloDoCartao({
       {situacao === "aberta" && (
         <span className="acoes">
           <BotaoPagarEmDinheiro cobranca={cobranca} jogador={jogador} />
+          <AcaoDispensar cobranca={cobranca} jogador={jogador} />
         </span>
       )}
     </h2>
