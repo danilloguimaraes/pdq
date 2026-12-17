@@ -5,11 +5,19 @@ import java.util.Map;
 import java.util.TreeMap;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
-/** "Nada gravado": contagem de linhas de cada tabela do esquema, para comparar antes e depois (08, Convenções). */
+/**
+ * Conta os registros de todas as tabelas do esquema {@code public} (08, "Nada gravado"). Duas contagens iguais antes e
+ * depois de um passo provam que nada foi gravado nem apagado. Serve pelo uso estático ou por instância.
+ */
 public final class ContagemTabelas {
 
-    private ContagemTabelas() {}
+    private final JdbcClient jdbc;
 
+    public ContagemTabelas(JdbcClient jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    /** Tabelas do esquema {@code public}, sem a tabela técnica do Flyway, em ordem alfabética. */
     public static List<String> tabelas(JdbcClient jdbc) {
         return jdbc.sql("select table_name from information_schema.tables where table_schema = 'public'"
                         + " and table_type = 'BASE TABLE' and table_name <> 'flyway_schema_history'"
@@ -18,15 +26,31 @@ public final class ContagemTabelas {
                 .list();
     }
 
+    /** Quantidade de registros por tabela. */
     public static Map<String, Long> contar(JdbcClient jdbc) {
-        Map<String, Long> contagens = new TreeMap<>();
+        Map<String, Long> contagem = new TreeMap<>();
         for (String tabela : tabelas(jdbc)) {
-            contagens.put(
+            contagem.put(
                     tabela,
                     jdbc.sql("select count(*) from \"" + tabela + "\"")
                             .query(Long.class)
                             .single());
         }
-        return contagens;
+        return contagem;
+    }
+
+    public List<String> tabelas() {
+        return tabelas(jdbc);
+    }
+
+    public Map<String, Long> contar() {
+        return contar(jdbc);
+    }
+
+    /** Quantidade de registros de uma tabela. */
+    public long contar(String tabela) {
+        return jdbc.sql("select count(*) from \"" + tabela + "\"")
+                .query(Long.class)
+                .single();
     }
 }
