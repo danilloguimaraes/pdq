@@ -18,9 +18,9 @@ import {
 import { CampoDeArquivo } from "../../componentes/CampoDeArquivo.tsx";
 import { Dialogo } from "../../componentes/Dialogo.tsx";
 import { FotoOuIniciais } from "../../componentes/FotoOuIniciais.tsx";
-import { dataCurta } from "../../util/datas.ts";
 import { CamposDeDados, type ValoresDosDados } from "./CamposDeDados.tsx";
 import { CartaoApelidos } from "./CartaoApelidos.tsx";
+import { CartaoBeneficio } from "./CartaoBeneficio.tsx";
 import { CartaoContatos } from "./CartaoContatos.tsx";
 import {
   codigoDoErro,
@@ -239,31 +239,6 @@ function FormularioDeFoto({
   );
 }
 
-function CartaoBeneficio({ jogador }: { jogador: Jogador }) {
-  const idTitulo = useId();
-  const beneficio = jogador.beneficio;
-  return (
-    <section className="cartao" aria-labelledby={idTitulo}>
-      <h2 id={idTitulo}>{T.beneficio}</h2>
-      {beneficio === null ? (
-        <p className="fraco">{T.semBeneficio}</p>
-      ) : (
-        <>
-          <p className="numero-grande" style={{ fontSize: "var(--texto-xl)", marginBottom: "4px" }}>
-            {beneficio.isencao ? "Isenção" : `Abatimento de ${String(beneficio.percentual)}%`}
-          </p>
-          <dl className="dados">
-            <dt>{T.contribuicao}</dt>
-            <dd>{beneficio.contribuicao}</dd>
-            <dt>{T.concedidoEm}</dt>
-            <dd>{dataCurta(beneficio.desde)}</dd>
-          </dl>
-        </>
-      )}
-    </section>
-  );
-}
-
 function Perfil({ jogador }: { jogador: Jogador }) {
   const navegar = useNavigate();
   const clienteDeConsultas = useQueryClient();
@@ -405,7 +380,7 @@ function Perfil({ jogador }: { jogador: Jogador }) {
           <CartaoApelidos jogador={jogador} />
         </div>
       </div>
-      <CartaoBeneficio jogador={jogador} />
+      <CartaoBeneficio jogador={jogador} aoMensagem={setMensagem} />
       <section className="cartao">
         <h2>{T.situacao}</h2>
         <p>{jogador.ativo ? T.situacaoAtivo : T.situacaoInativo}</p>

@@ -115,12 +115,6 @@ export const TEXTOS_JOGADOR = {
   salvarContatos: "Salvar contatos",
   contatosSalvos: "Contatos salvos.",
   abreEmNovaAba: " (abre em nova aba)",
-
-  // Benefício (UC-17; só leitura nesta tela até a fatia do UC-17)
-  beneficio: "Benefício",
-  semBeneficio: "Sem benefício.",
-  contribuicao: "Contribuição",
-  concedidoEm: "Concedido em",
 } as const;
 
 export const ROTULOS_DE_CONTATO: Record<CampoDeContato, string> = {
