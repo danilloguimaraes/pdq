@@ -44,7 +44,7 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | UC-08 | (removida após integrar) | pronto | pronto | pronto | sim |
 | UC-09 | /home/danillo/workspace/danillo/pdq.fatias/uc-09 | pronto | pronto | falta | não |
 | UC-10 | /home/danillo/workspace/danillo/pdq.fatias/uc-10 | pronto | pronto | falta | não |
-| UC-11 | /home/danillo/workspace/danillo/pdq.fatias/uc-11 | pronto | pronto | falta | não |
+| UC-11 | (removida após integrar) | pronto | pronto | pronto | sim |
 | UC-12 | /home/danillo/workspace/danillo/pdq.fatias/uc-12 | pronto | pronto | falta | não |
 | UC-13 | /home/danillo/workspace/danillo/pdq.fatias/uc-13 | pronto | pronto | falta | não |
 | UC-14 | /home/danillo/workspace/danillo/pdq.fatias/uc-14 | pronto | pronto | falta | não |
