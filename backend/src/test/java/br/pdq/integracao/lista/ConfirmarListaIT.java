@@ -173,7 +173,9 @@ class ConfirmarListaIT extends ListaIntegracaoBase {
             largada.countDown();
             List<MvcResult> respostas = List.of(primeira.get(30, TimeUnit.SECONDS), segunda.get(30, TimeUnit.SECONDS));
 
-            assertThat(respostas).filteredOn(r -> r.getResponse().getStatus() == 201).hasSize(1);
+            assertThat(respostas)
+                    .filteredOn(r -> r.getResponse().getStatus() == 201)
+                    .hasSize(1);
             MvcResult recusada = respostas.stream()
                     .filter(r -> r.getResponse().getStatus() != 201)
                     .findFirst()

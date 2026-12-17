@@ -93,8 +93,7 @@ final class ProvedorLlmFalso {
 
     /** Conexão cortada em toda chamada. */
     void cortarConexao() {
-        servidor.stubFor(post(urlPathEqualTo(ROTA))
-                .willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER)));
+        servidor.stubFor(post(urlPathEqualTo(ROTA)).willReturn(aResponse().withFault(Fault.CONNECTION_RESET_BY_PEER)));
     }
 
     /** Primeira chamada com o erro {@code status}; as seguintes respondem 200 com {@code textoDoModelo}. */

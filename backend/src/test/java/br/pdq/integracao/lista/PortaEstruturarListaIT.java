@@ -24,8 +24,20 @@ class PortaEstruturarListaIT extends ListaIntegracaoBase {
         long jogo = apoio.jogoAberto(ApoioLista.DEZ_10, fairPlay);
         String[] escritos = {"01", "1", "007", " 12 ", "999", "1000", "0", "00", "", "x", "1a", null};
         Integer[] esperados = {1, 1, 7, 12, 999, null, null, null, null, null, null, null};
-        String[] secoes = {"goleiro_fixo", "linha", "linha", "linha", "linha", "linha", "linha", "linha", "reserva",
-            "reserva", "reserva", "reserva"};
+        String[] secoes = {
+            "goleiro_fixo",
+            "linha",
+            "linha",
+            "linha",
+            "linha",
+            "linha",
+            "linha",
+            "linha",
+            "reserva",
+            "reserva",
+            "reserva",
+            "reserva"
+        };
         List<Map<String, Object>> itens = new ArrayList<>();
         for (int i = 0; i < escritos.length; i++) {
             String anotacao = i % 2 == 0 ? "ata " + i + " 🔥" : null;

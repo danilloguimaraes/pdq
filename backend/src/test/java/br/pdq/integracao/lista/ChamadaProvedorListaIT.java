@@ -55,10 +55,12 @@ class ChamadaProvedorListaIT extends ListaIntegracaoBase {
 
         String corpo = chamada.getBodyAsString();
         Map<String, Object> pedido = JsonPath.read(corpo, "$");
-        assertThat(pedido.keySet()).containsExactlyInAnyOrder("model", "max_tokens", "system", "messages", "output_config");
+        assertThat(pedido.keySet())
+                .containsExactlyInAnyOrder("model", "max_tokens", "system", "messages", "output_config");
         assertThat(textoDoSystem(pedido.get("system"))).isEqualTo(promptVersionado("llm/lista-v1.md"));
         assertThat((String) JsonPath.read(corpo, "$.output_config.format.type")).isEqualTo("json_schema");
-        assertThat((Map<?, ?>) JsonPath.read(corpo, "$.output_config.format.schema")).isNotEmpty();
+        assertThat((Map<?, ?>) JsonPath.read(corpo, "$.output_config.format.schema"))
+                .isNotEmpty();
         assertThat(pedido.get("model")).isInstanceOf(String.class);
         assertThat(pedido.get("max_tokens")).isInstanceOf(Number.class);
 
@@ -173,8 +175,8 @@ class ChamadaProvedorListaIT extends ListaIntegracaoBase {
         List<?> blocos = (List<?>) conteudo;
         assertThat(blocos).hasSize(1);
         Map<?, ?> bloco = (Map<?, ?>) blocos.get(0);
-        assertThat(bloco.keySet()).allMatch(chave -> chave.equals("type") || chave.equals("text")
-                || chave.equals("cache_control"));
+        assertThat(bloco.keySet())
+                .allMatch(chave -> chave.equals("type") || chave.equals("text") || chave.equals("cache_control"));
         assertThat(bloco.get("type")).isEqualTo("text");
         return (String) bloco.get("text");
     }

@@ -14,7 +14,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
-import org.springframework.test.web.servlet.MvcResult;
 
 /**
  * Parte da lista (UC-05) de CT-I091 (log sem dados, RNF-04, RNF-19) e de CT-I147 (foto e contato nunca ao LLM). As
@@ -28,9 +27,9 @@ class DadosForaDoProvedorListaIT extends ListaIntegracaoBase {
     void ctI091_logDeEstruturarEConfirmarListaNaoTrazDados(CapturedOutput saida) throws Exception {
         long naaldi = apoio.avulso("Naaldi");
         long jogo = apoio.jogoAberto(ApoioLista.DEZ_10, fairPlay);
-        String texto = "PDQ 10/12 quinta\n01 - *NAALDI* 🔥 ata 3\n02 - Xerxes Quintanilha\nPIX: chave.pix.unica@exemplo.com";
-        llm.responder(lista(List.of(
-                item("linha", "01", "*NAALDI* 🔥", "ata 3"), linha("02", "Xerxes Quintanilha"))));
+        String texto =
+                "PDQ 10/12 quinta\n01 - *NAALDI* 🔥 ata 3\n02 - Xerxes Quintanilha\nPIX: chave.pix.unica@exemplo.com";
+        llm.responder(lista(List.of(item("linha", "01", "*NAALDI* 🔥", "ata 3"), linha("02", "Xerxes Quintanilha"))));
         int inicioDoLog = saida.getAll().length();
 
         conferirStatus(estruturar(jogo, texto), 200);
@@ -82,17 +81,31 @@ class DadosForaDoProvedorListaIT extends ListaIntegracaoBase {
         assertThat(corpos).hasSize(1);
         String corpo = corpos.get(0);
         List<String> proibidos = List.of(
-                "11987654321", "(11) 98765-4321", "tel:+5511987654321",
-                "11912345678", "(11) 91234-5678", "https://wa.me/5511912345678",
-                "carlos.alberto@exemplo.com", "mailto:carlos.alberto@exemplo.com",
-                "carlos.alberto.exemplo", "@carlos.alberto.exemplo",
-                "carlos-alberto-exemplo", "linkedin.com/in/carlos-alberto-exemplo",
+                "11987654321",
+                "(11) 98765-4321",
+                "tel:+5511987654321",
+                "11912345678",
+                "(11) 91234-5678",
+                "https://wa.me/5511912345678",
+                "carlos.alberto@exemplo.com",
+                "mailto:carlos.alberto@exemplo.com",
+                "carlos.alberto.exemplo",
+                "@carlos.alberto.exemplo",
+                "carlos-alberto-exemplo",
+                "linkedin.com/in/carlos-alberto-exemplo",
                 "facebook.com/carlos.alberto.exemplo",
-                "Rua das Quadras", "Bairro Exemplo", "Portão lateral",
-                "contato@fairplay.exemplo", "fairplay.exemplo", "1133334444", "11988887777",
+                "Rua das Quadras",
+                "Bairro Exemplo",
+                "Portão lateral",
+                "contato@fairplay.exemplo",
+                "fairplay.exemplo",
+                "1133334444",
+                "11988887777",
                 "Vestiário com bancos e cabides");
         for (String proibido : proibidos) {
-            assertThat(corpo).as("corpo enviado ao provedor contém \"%s\"", proibido).doesNotContain(proibido);
+            assertThat(corpo)
+                    .as("corpo enviado ao provedor contém \"%s\"", proibido)
+                    .doesNotContain(proibido);
         }
         for (byte[] foto : List.of(exibicao, miniatura, fotoDoLocal)) {
             assertThat(corpo).doesNotContain(Base64.getEncoder().encodeToString(foto));

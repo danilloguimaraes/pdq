@@ -185,7 +185,9 @@ class PreviaListaIT extends ListaIntegracaoBase {
         MvcResult resposta = previa(jogo, corpoLista("01 - A", null, itens));
 
         conferirErro(resposta, 422, "valor_com_beneficio_zerado");
-        assertThat(idsDeJogadorCitados(resposta)).as("jogador em %s", corpo(resposta)).contains(a);
+        assertThat(idsDeJogadorCitados(resposta))
+                .as("jogador em %s", corpo(resposta))
+                .contains(a);
         assertThat(apoio.contagens()).isEqualTo(antes);
     }
 

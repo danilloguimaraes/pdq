@@ -157,11 +157,9 @@ final class RecusasDaConferencia {
     /** {@code itens} do problem+json aponta o índice do item com o código. */
     private static void conferirItem(MvcResult resposta, int indice, String codigo) throws Exception {
         List<Map<String, Object>> itens = ler(resposta, "$.itens");
-        assertThat(itens)
-                .as("itens de %s", corpo(resposta))
-                .anySatisfy(item -> {
-                    assertThat(String.valueOf(item.get("ref"))).isEqualTo(String.valueOf(indice));
-                    assertThat(item.get("codigo")).isEqualTo(codigo);
-                });
+        assertThat(itens).as("itens de %s", corpo(resposta)).anySatisfy(item -> {
+            assertThat(String.valueOf(item.get("ref"))).isEqualTo(String.valueOf(indice));
+            assertThat(item.get("codigo")).isEqualTo(codigo);
+        });
     }
 }

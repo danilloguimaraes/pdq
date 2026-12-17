@@ -263,7 +263,9 @@ final class ApoioLista {
      * @return id da versão atual
      */
     long conferir(long jogoId, String texto, OffsetDateTime confirmadaEm) {
-        jdbc.sql("update jogo set situacao = 'conferido' where id = :id").param("id", jogoId).update();
+        jdbc.sql("update jogo set situacao = 'conferido' where id = :id")
+                .param("id", jogoId)
+                .update();
         return versaoLista(jogoId, texto, confirmadaEm, null);
     }
 
@@ -310,7 +312,8 @@ final class ApoioLista {
     }
 
     Map<String, Object> linhaDoJogador(long jogadorId) {
-        return jdbc.sql("select nome, nome_chave, tipo, posicao_padrao, convidante_id, ativo from jogador where id = :id")
+        return jdbc.sql(
+                        "select nome, nome_chave, tipo, posicao_padrao, convidante_id, ativo from jogador where id = :id")
                 .param("id", jogadorId)
                 .query()
                 .singleRow();
@@ -329,9 +332,7 @@ final class ApoioLista {
         return jdbc.sql("""
                         select a.texto || '|' || j.nome from jogador_apelido a join jogador j on j.id = a.jogador_id
                         where a.origem = 'lista' order by a.texto
-                        """)
-                .query(String.class)
-                .list();
+                        """).query(String.class).list();
     }
 
     List<Map<String, Object>> presencas(long jogoId) {
@@ -339,10 +340,7 @@ final class ApoioLista {
                         select j.nome as jogador, p.secao, p.numero, p.nome_como_escrito, p.situacao, p.anotacao
                         from presenca p join jogador j on j.id = p.jogador_id
                         where p.jogo_id = :jogo order by j.nome
-                        """)
-                .param("jogo", jogoId)
-                .query()
-                .listOfRows();
+                        """).param("jogo", jogoId).query().listOfRows();
     }
 
     List<Map<String, Object>> cobrancasDoJogo(long jogoId) {
@@ -352,10 +350,7 @@ final class ApoioLista {
                           c.situacao, c.id
                         from cobranca c join jogador j on j.id = c.jogador_id
                         where c.jogo_id = :jogo order by j.nome
-                        """)
-                .param("jogo", jogoId)
-                .query()
-                .listOfRows();
+                        """).param("jogo", jogoId).query().listOfRows();
     }
 
     long pagamentosDaCobranca(long cobrancaId) {
@@ -395,8 +390,7 @@ final class ApoioLista {
                         begin
                           raise exception 'falha forçada pelo teste em %', tg_table_name;
                         end $$
-                        """)
-                .update();
+                        """).update();
         jdbc.sql("create trigger falha_forcada_teste before insert on " + tabela
                         + " for each row execute function falha_forcada_teste()")
                 .update();
@@ -412,8 +406,6 @@ final class ApoioLista {
                         where table_schema = 'public' and table_type = 'BASE TABLE'
                           and table_name <> 'flyway_schema_history'
                         order by table_name
-                        """)
-                .query(String.class)
-                .list();
+                        """).query(String.class).list();
     }
 }

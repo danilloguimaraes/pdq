@@ -181,7 +181,7 @@ class EstruturarListaIT extends ListaIntegracaoBase {
     private static List<Long> idsDosCandidatos(Map<String, Object> item) {
         return ((List<?>) item.get("candidatos"))
                 .stream()
-                .map(candidato -> numero(((Map<?, ?>) candidato).get("id")))
-                .toList();
+                        .map(candidato -> numero(((Map<?, ?>) candidato).get("id")))
+                        .toList();
     }
 }
