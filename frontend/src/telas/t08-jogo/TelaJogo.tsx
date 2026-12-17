@@ -22,6 +22,7 @@ import type { EstadoDeJogos } from "../t06-jogos/TelaJogos.tsx";
 interface Mensagem {
   erro: boolean;
   texto: string;
+  verPendencias?: boolean;
 }
 
 const SECOES = [
@@ -242,7 +243,9 @@ function ConteudoDoJogo({ jogo }: { jogo: JogoCompleto }) {
   const clienteDeConsultas = useQueryClient();
   const estado = local.state as EstadoDeJogos | null;
   const [mensagem, setMensagem] = useState<Mensagem | null>(
-    estado?.mensagem === undefined ? null : { erro: false, texto: estado.mensagem },
+    estado?.mensagem === undefined
+      ? null
+      : { erro: false, texto: estado.mensagem, verPendencias: estado.verPendencias === true },
   );
   const [editando, setEditando] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
@@ -279,6 +282,12 @@ function ConteudoDoJogo({ jogo }: { jogo: JogoCompleto }) {
         ) : (
           <div className="msg sucesso" role="status">
             {mensagem.texto}
+            {mensagem.verPendencias === true && (
+              <>
+                {" "}
+                <Link to="/pendencias">{T.t08VerPendencias}</Link>
+              </>
+            )}
           </div>
         ))}
       <div className="cabecalho">

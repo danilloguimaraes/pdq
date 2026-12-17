@@ -112,6 +112,7 @@ export const TEXTOS_JOGOS = {
   t08Falta: "Falta",
   t08TextoAtual: (data: string) => `Texto da lista (versão atual, confirmada em ${data})`,
   t08VersoesAnteriores: (n: number) => `Versões anteriores (${String(n)})`,
+  t08VerPendencias: "Ver pendências",
   t08VersaoAnterior: (confirmada: string, substituida: string) =>
     `Confirmada em ${confirmada} · substituída em ${substituida}`,
 } as const;

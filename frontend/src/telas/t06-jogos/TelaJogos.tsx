@@ -17,6 +17,8 @@ import { TEXTOS_JOGOS as T } from "../d04-abrir-jogo/textos.ts";
 /** Estado de navegação vindo de T-08 depois de excluir (UC-04 A3). */
 export interface EstadoDeJogos {
   mensagem?: string;
+  /** Depois da substituição com pendência criada: a mensagem traz "Ver pendências" (UC-06 passo 5). */
+  verPendencias?: boolean;
 }
 
 function emOrdemDaTela(jogos: readonly JogoNaLista[]): JogoNaLista[] {

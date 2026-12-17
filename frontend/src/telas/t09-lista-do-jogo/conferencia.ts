@@ -202,8 +202,14 @@ export function temErros(erros: ErrosDaConferencia): boolean {
   return erros.semJogador.length > 0 || erros.repetidos.length > 0;
 }
 
-/** Corpo de CT-API-20 e CT-API-21 no modo registro. */
-export function pedidoDaConferencia(conferencia: Conferencia): PedidoDeLista {
+/**
+ * Corpo de CT-API-20 e CT-API-21. `versaoAtualId` é a versão atual do jogo (nula no registro); o servidor recusa
+ * com `lista_alterada` se ela mudou.
+ */
+export function pedidoDaConferencia(
+  conferencia: Conferencia,
+  versaoAtualId: number | null,
+): PedidoDeLista {
   const itens: ItemDoPedido[] = conferencia.itens.map((item, indice) => ({
     indice,
     secao: item.secao,
@@ -225,7 +231,7 @@ export function pedidoDaConferencia(conferencia: Conferencia): PedidoDeLista {
             }
           : null,
   }));
-  return { texto: conferencia.texto, versaoAtualId: null, itens };
+  return { texto: conferencia.texto, versaoAtualId, itens };
 }
 
 /** Itens agrupados por seção, na ordem da conferência. */

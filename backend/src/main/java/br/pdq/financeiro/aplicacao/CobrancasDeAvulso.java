@@ -38,6 +38,10 @@ public class CobrancasDeAvulso {
         }
     }
 
+    /** Cobrança de avulso não dispensada do jogo, com o total pago. */
+    public record AvulsoDoJogo(
+            long id, long jogadorId, String nomeDoJogador, long valorCentavos, boolean isenta, long pagoCentavos) {}
+
     private final RepositorioDeCobrancas repositorio;
 
     public CobrancasDeAvulso(RepositorioDeCobrancas repositorio) {
@@ -103,5 +107,23 @@ public class CobrancasDeAvulso {
                         cobranca.configuracaoId(),
                         cobranca.isenta() ? "paga" : "aberta"),
                 agora);
+    }
+
+    /** Cobranças de avulso não dispensadas do jogo, com o total pago (RN-29). {@code travar}: na confirmação. */
+    public List<AvulsoDoJogo> doJogo(long jogoId, boolean travar) {
+        return repositorio.avulsosDoJogo(jogoId, travar).stream()
+                .map(c -> new AvulsoDoJogo(
+                        c.id(), c.jogadorId(), c.nomeDoJogador(), c.valorCentavos(), c.isenta(), c.pagoCentavos()))
+                .toList();
+    }
+
+    /**
+     * Dispensa pela recolagem a cobrança sem pagamento ou isenta (RN-29 b, RN-84, INV-30), com o motivo "lista
+     * substituída em dd/mm/aaaa" e a data do dia.
+     */
+    public void dispensarNaRecolagem(long cobrancaId, String motivo, LocalDate dia) {
+        if (repositorio.dispensarPorRecolagem(cobrancaId, motivo, dia) != 1) {
+            throw new IllegalStateException("Cobrança " + cobrancaId + " não pôde ser dispensada.");
+        }
     }
 }

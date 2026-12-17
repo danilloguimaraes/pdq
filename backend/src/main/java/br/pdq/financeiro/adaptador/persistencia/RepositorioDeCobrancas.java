@@ -34,6 +34,10 @@ public class RepositorioDeCobrancas {
             long configuracaoId,
             String situacao) {}
 
+    /** Cobrança de avulso não dispensada do jogo, com o total pago. */
+    public record AvulsoDoJogo(
+            long id, long jogadorId, String nomeDoJogador, long valorCentavos, boolean isenta, long pagoCentavos) {}
+
     private final JdbcClient jdbc;
 
     public RepositorioDeCobrancas(JdbcClient jdbc) {
@@ -84,5 +88,44 @@ public class RepositorioDeCobrancas {
                 .param("geradaEm", geradaEm)
                 .query(Long.class)
                 .single();
+    }
+
+    /**
+     * Cobranças de avulso não dispensadas do jogo (INV-19: no máximo uma por jogador), em ordem de id. Com
+     * {@code travar}, trava as linhas até o fim da transação, para que pagamento e dispensa concorrentes esperem.
+     */
+    public List<AvulsoDoJogo> avulsosDoJogo(long jogoId, boolean travar) {
+        String sql = """
+                select c.id, c.jogador_id, j.nome, c.valor_centavos, c.isenta,
+                       (select coalesce(sum(p.valor_centavos), 0) from pagamento p where p.cobranca_id = c.id) as pago
+                  from cobranca c
+                  join jogador j on j.id = c.jogador_id
+                 where c.jogo_id = :jogo and c.tipo = 'avulso' and c.situacao <> 'dispensada'
+                 order by c.id
+                """ + (travar ? " for update of c" : "");
+        return jdbc.sql(sql)
+                .param("jogo", jogoId)
+                .query((rs, n) -> new AvulsoDoJogo(
+                        rs.getLong("id"),
+                        rs.getLong("jogador_id"),
+                        rs.getString("nome"),
+                        rs.getLong("valor_centavos"),
+                        rs.getBoolean("isenta"),
+                        rs.getLong("pago")))
+                .list();
+    }
+
+    /** Dispensa pela recolagem (RN-29 b, INV-30). Só muda cobrança ainda não dispensada. */
+    public int dispensarPorRecolagem(long cobrancaId, String motivo, LocalDate dia) {
+        return jdbc.sql("""
+                        update cobranca
+                           set situacao = 'dispensada', dispensa_motivo = :motivo, dispensada_em = :dia,
+                               dispensa_origem = 'recolagem'
+                         where id = :id and situacao <> 'dispensada'
+                        """)
+                .param("id", cobrancaId)
+                .param("motivo", motivo)
+                .param("dia", dia)
+                .update();
     }
 }

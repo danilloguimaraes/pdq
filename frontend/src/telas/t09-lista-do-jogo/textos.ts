@@ -111,6 +111,10 @@ export const TEXTOS_LISTA = {
   falhaCarregar: "Não foi possível carregar o jogo. Tente de novo.",
   jogos: "Jogos",
 
+  faixaDeSubstituicao:
+    "Esta nova versão vai substituir a lista atual depois que você confirmar. " +
+    "Pagamentos já registrados não se perdem.",
+
   // T-10
   t10Titulo: "Revise antes de gravar",
   t10Sub: (jogo: string) => `Lista do jogo · ${jogo}`,
@@ -159,4 +163,41 @@ export const TEXTOS_LISTA = {
     if (isentas === 0) return `${base}.`;
     return isentas === 1 ? `${base}, 1 isenta.` : `${base}, ${String(isentas)} isentas.`;
   },
+
+  // T-10 na substituição (UC-06, RN-30)
+  t10SubSubstituicao: (jogo: string) => `Nova versão da lista · ${jogo}`,
+  entram: (n: number) => `Entram (${String(n)})`,
+  saem: (n: number) => `Saem (${String(n)})`,
+  mudamDeSituacao: (n: number) => `Mudam de situação (${String(n)})`,
+  cobrancasACriar: (n: number) => `Cobranças a criar (${String(n)})`,
+  cobrancasADispensar: (n: number) => `Cobranças a dispensar (${String(n)})`,
+  pendenciasACriar: (n: number) => `Pendências a criar (${String(n)})`,
+  ninguemEntra: "Ninguém entra.",
+  ninguemSai: "Ninguém sai.",
+  ninguemMuda: "Ninguém muda de situação.",
+  nenhumaCobrancaACriar: "Nenhuma cobrança a criar.",
+  nenhumaCobrancaADispensar: "Nenhuma cobrança a dispensar.",
+  nenhumaPendenciaACriar: "Nenhuma pendência a criar.",
+  colunaCobranca: "Cobrança",
+  colunaMotivo: "Motivo",
+  colunaJaPago: "Já pago",
+  cobrancaDoJogo: (jogo: string) => `Avulso · ${jogo}`,
+  isentaADispensar: (valor: string) => `Isenta: ${valor}`,
+  isentaSemPendencia: "isenta, sem pendência",
+  beneficioDeHoje: "O benefício aplicado é o que o jogador tem hoje.",
+  pendenciasNaoMudam:
+    "As cobranças e os pagamentos não mudam. Você decide o que fazer em Pendências.",
+  cobrancasMantidas:
+    "Cobranças de quem continua presente na linha ficam como estão, mesmo que o valor configurado tenha mudado.",
+  situacaoNaLista: {
+    presente: "Presente",
+    falta: "Falta",
+    reserva: "Reserva",
+    goleiro_fixo: "Goleiro fixo",
+  },
+  substituirALista: "Substituir a lista",
+  listaSubstituida: (criadas: number, dispensadas: number, pendencias: number) =>
+    `Lista substituída. ${String(criadas)} ${criadas === 1 ? "cobrança criada" : "cobranças criadas"}, ` +
+    `${String(dispensadas)} ${dispensadas === 1 ? "dispensada" : "dispensadas"}, ` +
+    `${String(pendencias)} ${pendencias === 1 ? "pendência criada" : "pendências criadas"}.`,
 } as const;

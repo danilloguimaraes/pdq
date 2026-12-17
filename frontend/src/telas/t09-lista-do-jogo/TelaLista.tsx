@@ -1,4 +1,5 @@
-// T-09 Lista do jogo (UC-05 passos 1 a 16, E1 a E6, A1 a A7; UC-01 A2; protótipo t09-lista.html). Etapas Colar,
+// T-09 Lista do jogo (UC-05 passos 1 a 16, E1 a E6, A1 a A7; UC-06 passos 2 e 3; UC-01 A2; protótipo
+// t09-lista.html). Etapas Colar,
 // Estruturando e Conferência. Nada é gravado aqui: a conferência fica na memória e no rascunho da aba até T-10.
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -65,6 +66,15 @@ export function Etapas({ atual }: { atual: 0 | 1 | 2 | 3 }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+/** Faixa fixa de UC-06 em T-09 e T-10: a nova versão só substitui a atual na confirmação. */
+export function FaixaDeSubstituicao() {
+  return (
+    <div className="msg aviso faixa-fixa" role="note">
+      {T.faixaDeSubstituicao}
+    </div>
   );
 }
 
@@ -158,6 +168,7 @@ function Lista({ jogo }: { jogo: JogoCompleto }) {
   const local = useLocation();
   const estado = local.state as EstadoDaLista | null;
   const jogoId = jogo.id;
+  const substituicao = jogo.versaoAtual !== null;
 
   const [inicial] = useState(() => lerRascunho(jogoId));
   const [etapa, setEtapa] = useState<Etapa>(inicial === null ? "colar" : "conferencia");
@@ -318,7 +329,9 @@ function Lista({ jogo }: { jogo: JogoCompleto }) {
       return;
     }
     try {
-      const resultado = await previa.mutateAsync(pedidoDaConferencia(conferencia));
+      const resultado = await previa.mutateAsync(
+        pedidoDaConferencia(conferencia, jogo.versaoAtual?.id ?? null),
+      );
       const proximo: EstadoDaLista = { previa: resultado };
       await navegar(caminhoDoResumo(jogoId), { state: proximo });
     } catch (erro) {
@@ -352,6 +365,8 @@ function Lista({ jogo }: { jogo: JogoCompleto }) {
         </h1>
         <p className="sub">{T.sub}</p>
       </TituloDoJogo>
+
+      {substituicao && <FaixaDeSubstituicao />}
 
       {restaurado && etapa === "conferencia" && (
         <div className="msg info" role="status" aria-live="polite">

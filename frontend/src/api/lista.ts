@@ -1,5 +1,5 @@
-// Contratos da lista do jogo no modo registro (07: CT-API-18 Estruturar, CT-API-19 Classificar nomes,
-// CT-API-20 Prévia e CT-API-21 Confirmar).
+// Contratos da lista do jogo nos modos registro (UC-05) e substituição (UC-06) (07: CT-API-18 Estruturar,
+// CT-API-19 Classificar nomes, CT-API-20 Prévia e CT-API-21 Confirmar ou substituir).
 import type { Posicao, Referencia, TipoDeJogador } from "./jogadores.ts";
 import { requisitar } from "./cliente.ts";
 
@@ -84,7 +84,30 @@ export interface CobrancaACriar {
   vencimento: string;
 }
 
-/** Resposta de CT-API-20 no modo registro. */
+/** Situação na lista em "Mudam de situação"; `goleiro_fixo` é o goleiro fixo presente. */
+export type SituacaoNaLista = SituacaoDoItem | "goleiro_fixo";
+
+export interface MudancaDeSituacao {
+  jogador: JogadorDaPrevia;
+  de: SituacaoNaLista;
+  para: SituacaoNaLista;
+}
+
+export interface CobrancaADispensar {
+  cobrancaId: number;
+  jogador: JogadorDaPrevia;
+  valorCentavos: number;
+  isenta: boolean;
+  motivo: string;
+}
+
+export interface PendenciaACriar {
+  jogador: JogadorDaPrevia;
+  cobrancaId: number;
+  pagoCentavos: number;
+}
+
+/** Resposta de CT-API-20. Os blocos da substituição vêm vazios no modo registro. */
 export interface PreviaDaLista {
   modo: "registro" | "substituicao";
   totais: { presentes: number; faltas: number; reservas: number };
@@ -101,6 +124,11 @@ export interface PreviaDaLista {
     avisoOutroJogador: Referencia | null;
   }[];
   cobrancasACriar: CobrancaACriar[];
+  entram: JogadorDaPrevia[];
+  saem: JogadorDaPrevia[];
+  mudamDeSituacao: MudancaDeSituacao[];
+  cobrancasADispensar: CobrancaADispensar[];
+  pendenciasACriar: PendenciaACriar[];
 }
 
 /** Resposta de CT-API-21. */

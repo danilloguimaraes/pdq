@@ -4,7 +4,7 @@ import br.pdq.casamento.aplicacao.ServicoDeCasamento.JogadorDoCasamento;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Formatos de resposta da lista (07, Contratos: CT-API-18, CT-API-20 e CT-API-21, modo registro). */
+/** Formatos de resposta da lista (07, Contratos: CT-API-18, CT-API-20 e CT-API-21, modos registro e substituição). */
 public final class VistasDaLista {
 
     private VistasDaLista() {}
@@ -54,6 +54,19 @@ public final class VistasDaLista {
             boolean isenta,
             LocalDate vencimento) {}
 
+    /**
+     * Jogador que continua na lista com outra situação (UC-06, RN-30): {@code presente}, {@code falta},
+     * {@code reserva} ou {@code goleiro_fixo} (goleiro fixo presente).
+     */
+    public record MudancaDeSituacao(JogadorDaPrevia jogador, String de, String para) {}
+
+    /** Cobrança de avulso que a substituição dispensa (RN-29 b), inclusive a isenta (RN-84). */
+    public record CobrancaADispensar(
+            long cobrancaId, JogadorDaPrevia jogador, long valorCentavos, boolean isenta, String motivo) {}
+
+    /** Pendência que a substituição abre para a cobrança com pagamento (RN-29 c, INV-37). */
+    public record PendenciaACriar(JogadorDaPrevia jogador, long cobrancaId, long pagoCentavos) {}
+
     /** Resposta de CT-API-20. Os blocos da substituição (UC-06) vêm vazios no modo registro. */
     public record PreviaDaLista(
             String modo,
@@ -61,11 +74,11 @@ public final class VistasDaLista {
             List<JogadorNovo> jogadoresNovos,
             List<ApelidoNovo> apelidosNovos,
             List<CobrancaACriar> cobrancasACriar,
-            List<Object> entram,
-            List<Object> saem,
-            List<Object> mudamDeSituacao,
-            List<Object> cobrancasADispensar,
-            List<Object> pendenciasACriar) {}
+            List<JogadorDaPrevia> entram,
+            List<JogadorDaPrevia> saem,
+            List<MudancaDeSituacao> mudamDeSituacao,
+            List<CobrancaADispensar> cobrancasADispensar,
+            List<PendenciaACriar> pendenciasACriar) {}
 
     public record JogoConferido(long id, String situacao) {}
 

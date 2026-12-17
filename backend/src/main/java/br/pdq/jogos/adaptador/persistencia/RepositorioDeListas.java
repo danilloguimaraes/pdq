@@ -1,7 +1,9 @@
 package br.pdq.jogos.adaptador.persistencia;
 
 import br.pdq.jogos.dominio.ItemDaConferencia;
+import br.pdq.jogos.dominio.SubstituicaoDaLista.PresencaAnterior;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
@@ -49,6 +51,38 @@ public class RepositorioDeListas {
                 .param("nome", item.nomeComoEscrito())
                 .param("situacao", item.situacao())
                 .param("anotacao", item.anotacao())
+                .update();
+    }
+
+    /** Presenças da versão atual, na ordem em que foram gravadas, com o nome do jogador. */
+    public List<PresencaAnterior> presencas(long jogoId) {
+        return jdbc.sql("""
+                        select p.jogador_id, j.nome, p.secao, p.situacao
+                          from presenca p join jogador j on j.id = p.jogador_id
+                         where p.jogo_id = :jogo order by p.id
+                        """)
+                .param("jogo", jogoId)
+                .query((rs, n) -> new PresencaAnterior(
+                        rs.getLong("jogador_id"),
+                        rs.getString("nome"),
+                        rs.getString("secao"),
+                        rs.getString("situacao")))
+                .list();
+    }
+
+    /** Guarda a versão atual com a data da troca (RN-28, RNF-15). Nunca apaga. */
+    public int substituirVersaoAtual(long jogoId, OffsetDateTime substituidaEm) {
+        return jdbc.sql(
+                        "update versao_lista set substituida_em = :quando where jogo_id = :jogo and substituida_em is null")
+                .param("jogo", jogoId)
+                .param("quando", substituidaEm)
+                .update();
+    }
+
+    /** Tira as presenças da versão substituída: a nova versão substitui presenças e reservas (RN-28). */
+    public int apagarPresencas(long jogoId) {
+        return jdbc.sql("delete from presenca where jogo_id = :jogo")
+                .param("jogo", jogoId)
                 .update();
     }
 
