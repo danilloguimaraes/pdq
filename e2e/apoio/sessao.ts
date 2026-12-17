@@ -35,18 +35,31 @@ export async function informarCredenciais(page: Page, login: string, senha: stri
   await tela.entrar.click();
 }
 
-/** Abre o sistema, entra como "organizador" e espera sair de T-01. */
+/**
+ * Espera a tela de destino do login carregar: o menu autenticado e o título da tela visíveis,
+ * e a rede parada. Assim um ajuste de relógio logo depois não cai antes das chamadas da tela.
+ */
+export async function esperarTelaAutenticada(page: Page): Promise<void> {
+  await expect(page).not.toHaveURL((url) => url.pathname === "/entrar");
+  await expect(itemDoMenu(page, TEXTOS.menu.sair)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
+}
+
+/** Abre o sistema, entra como "organizador" e espera T-02 carregar. */
 export async function entrarComoOrganizador(page: Page): Promise<void> {
   await page.goto("/");
   await esperarTelaDeEntrada(page);
   await informarCredenciais(page, "organizador", senhaDeTeste());
-  await expect(page).not.toHaveURL((url) => url.pathname === "/entrar");
+  await expect(page).toHaveURL((url) => url.pathname === "/");
+  await expect(page.getByRole("heading", { name: TEXTOS.t02.titulo, exact: true })).toBeVisible();
+  await esperarTelaAutenticada(page);
 }
 
-/** Entra de novo a partir de T-01 já aberta (ex.: depois da sessão expirada). */
+/** Entra de novo a partir de T-01 já aberta (ex.: depois da sessão expirada) e espera a tela de retorno. */
 export async function entrarDeNovo(page: Page): Promise<void> {
   await informarCredenciais(page, "organizador", senhaDeTeste());
-  await expect(page).not.toHaveURL((url) => url.pathname === "/entrar");
+  await esperarTelaAutenticada(page);
 }
 
 export function menuPrincipal(page: Page): Locator {

@@ -105,7 +105,14 @@ test("CT-A002 (CA-02) senha errada mostra a mensagem de erro e continua em T-01"
 test("CT-A003 (CA-03, RN-02) usuário inativo recebe a mesma mensagem do usuário inexistente", async ({
   page,
 }) => {
-  async function tentarEntrar(login: string): Promise<{ texto: string; resposta: Response }> {
+  interface Tentativa {
+    texto: string;
+    status: number;
+    codigo: string | undefined;
+  }
+
+  // Status e corpo lidos antes de qualquer navegação: o navegador descarta o corpo depois dela.
+  async function tentarEntrar(login: string): Promise<Tentativa> {
     await page.goto("/entrar");
     await esperarTelaDeEntrada(page);
     const [resposta] = await Promise.all([
@@ -114,23 +121,23 @@ test("CT-A003 (CA-03, RN-02) usuário inativo recebe a mesma mensagem do usuári
       ),
       informarCredenciais(page, login, senhaDeTeste()),
     ]);
+    const status = resposta.status();
+    const corpo = (await resposta.json()) as { codigo?: string };
     const alerta = page.getByRole("alert");
     await expect(alerta).toHaveText(TEXTOS.t01.erro);
     await expect(page).toHaveURL((url) => url.pathname === "/entrar");
-    return { texto: (await alerta.textContent()) ?? "", resposta };
+    return { texto: ((await alerta.textContent()) ?? "").trim(), status, codigo: corpo.codigo };
   }
 
   const inativo = await tentarEntrar("antigo");
   const inexistente = await tentarEntrar("ninguem");
 
-  expect(inativo.texto.trim()).toBe(TEXTOS.t01.erro);
-  expect(inexistente.texto.trim()).toBe(inativo.texto.trim());
-  expect(inativo.resposta.status()).toBe(401);
-  expect(inexistente.resposta.status()).toBe(401);
-  const corpoInativo = (await inativo.resposta.json()) as { codigo?: string };
-  const corpoInexistente = (await inexistente.resposta.json()) as { codigo?: string };
-  expect(corpoInativo.codigo).toBe("credenciais_invalidas");
-  expect(corpoInexistente.codigo).toBe(corpoInativo.codigo);
+  expect(inativo.texto).toBe(TEXTOS.t01.erro);
+  expect(inexistente.texto).toBe(inativo.texto);
+  expect(inativo.status).toBe(401);
+  expect(inexistente.status).toBe(401);
+  expect(inativo.codigo).toBe("credenciais_invalidas");
+  expect(inexistente.codigo).toBe(inativo.codigo);
 
   await page.goto("/");
   await esperarTelaDeEntrada(page);
