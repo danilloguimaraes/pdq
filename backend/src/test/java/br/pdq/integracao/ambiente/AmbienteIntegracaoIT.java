@@ -32,15 +32,15 @@ class AmbienteIntegracaoIT {
 
     @Test
     void bancoTemOEsquemaInicialAplicado() {
-        String versao = jdbc.sql("select max(version) from flyway_schema_history where success")
-                .query(String.class)
+        Long inicial = jdbc.sql("select count(*) from flyway_schema_history where success and version = '001'")
+                .query(Long.class)
                 .single();
         Long tabelas = jdbc.sql(
                         "select count(*) from information_schema.tables where table_schema = 'public' and table_name in"
                                 + " ('usuario', 'jogador', 'jogo', 'cobranca', 'pendencia', 'extrato_entrada')")
                 .query(Long.class)
                 .single();
-        assertThat(versao).isEqualTo("001");
+        assertThat(inicial).isEqualTo(1L);
         assertThat(tabelas).isEqualTo(6L);
     }
 
