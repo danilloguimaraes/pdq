@@ -16,12 +16,12 @@ Situação: `falta`, `em andamento`, `pronto` ou `validado`. Uma linha muda a ca
 |---|---|---|---|
 | 1 | 01-problema.md | validado | 2026-12-16 |
 | 2 | 02-necessidades.md | validado | 2026-12-16 |
-| 3 | 03-casos-de-uso/ | em andamento | 2026-12-16 |
-| 4 | 04-dominio.md | falta | |
-| 5 | 05-ux.md | falta | |
+| 3 | 03-casos-de-uso/ | validado | 2026-12-16 |
+| 4 | 04-dominio.md | em andamento | 2026-12-17 |
+| 5 | 05-ux.md | em andamento | 2026-12-17 |
 | 6 | 06-ui.md + prototipo/ | falta | |
 | 7 | 07-arquitetura.md + adr/ + gate.json | falta | |
-| 8 | 08-plano-testes.md (parte n2n) | falta | |
+| 8 | 08-plano-testes.md (parte n2n) | em andamento | 2026-12-17 |
 | 8 | 08-plano-testes.md (parte integração) | falta | |
 | base | fatia base (estrutura do repositório) | falta | |
 | 12 | 12-versionamento.md | falta | |
@@ -33,12 +33,29 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 
 | UC | Cópia de trabalho | Integração (9) | Aceitação (10) | Implementação (11) | Integrada |
 |---|---|---|---|---|---|
+| UC-01 | | falta | falta | falta | não |
+| UC-02 | | falta | falta | falta | não |
+| UC-03 | | falta | falta | falta | não |
+| UC-04 | | falta | falta | falta | não |
+| UC-05 | | falta | falta | falta | não |
+| UC-06 | | falta | falta | falta | não |
+| UC-07 | | falta | falta | falta | não |
+| UC-08 | | falta | falta | falta | não |
+| UC-09 | | falta | falta | falta | não |
+| UC-10 | | falta | falta | falta | não |
+| UC-11 | | falta | falta | falta | não |
+| UC-12 | | falta | falta | falta | não |
+| UC-13 | | falta | falta | falta | não |
+| UC-14 | | falta | falta | falta | não |
+| UC-15 | | falta | falta | falta | não |
+| UC-16 | | falta | falta | falta | não |
 
 ## Validações
 
 | Ponto | Quando | Resultado | Observação |
 |---|---|---|---|
-| V1 | 2026-12-16 | ok | repassado pelo coordenador; da planilha só o Histórico, Página5 fora (S-02, N-25 ajustados) |
+| V1 | 2026-12-16 | ok | confirmado pelo Danillo na thread em 2026-12-17; da planilha só o Histórico, Página5 fora (S-02, N-25 ajustados) |
+| V2 | 2026-12-17 | ok | Danillo na thread; premissas RN-51, RN-57, RN-67 mantidas |
 
 ## Histórico
 
@@ -49,3 +66,5 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | 2026-12-16 | 2 | pronto | 32 necessidades, 16 RNF; V1 aguardando |
 | 2026-12-16 | 1 | ajuste | S-06 reescrito conforme P-02 (só redação) |
 | 2026-12-16 | V1 | validado | ajustes da decisão sobre a Página5 em 01 e 02 |
+| 2026-12-16 | 3 | pronto | 16 UCs; V2 aguardando |
+| 2026-12-17 | V2 | validado | disparados 4, 5 e 8 n2n |

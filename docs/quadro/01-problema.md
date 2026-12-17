@@ -79,7 +79,7 @@ Metas marcadas como "proposta" não vieram da especificação e precisam da apro
 - Nenhuma. A especificação permite seguir.
 
 ## Perguntas que não bloqueiam
-- **Quintas depois de 27/11/2025.** A especificação cobre lançamentos até 27/11/2025, mas foi escrita em 16/12/2026. Existem listas de dezembro de 2025 em diante para lançar? Premissa: só entra o que está na planilha (Histórico e Página5). Quintas posteriores sem lista disponível ficam sem registro, e o organizador pode lançá-las pelo fluxo normal se tiver as listas.
+- **Quintas depois de 27/11/2025.** A especificação cobre lançamentos até 27/11/2025, mas foi escrita em 16/12/2026. Existem listas de dezembro de 2025 em diante para lançar? Premissa: da planilha só entra o Histórico. Quintas posteriores sem lista disponível ficam sem registro, e o organizador pode lançá-las pelo fluxo normal se tiver as listas.
 - **Goleiro mensalista.** A tabela de cobrança diz que goleiro nunca paga e que mensalista paga todo mês. Se um goleiro estiver cadastrado como mensalista, qual regra vale? Premissa: a mensalidade segue o tipo do cadastro, e o organizador não cadastra goleiro como mensalista. A regra precisa ficar explícita no passo 2.
 - **Quem conta como goleiro para a cobrança.** É a seção da lista naquele jogo (goleiro fixo) ou a posição padrão do cadastro? Premissa: vale a seção da lista no jogo. A posição padrão só serve de sugestão.
 - **Quando a mensalidade é gerada.** Automaticamente na virada do mês ou quando o organizador pedir? E a partir de qual mês? Premissa: o organizador gera as mensalidades de um mês de referência, a partir do primeiro mês de uso do sistema. Isso será detalhado nos casos de uso.
