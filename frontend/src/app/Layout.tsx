@@ -3,6 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { requisitar } from "../api/cliente.ts";
+import { ContadorDePendencias } from "../telas/t19-pendencias/ContadorDePendencias.tsx";
 import { limparRascunhos } from "./rascunhos.ts";
 import { erroDeSessao, useSessao } from "./sessao.ts";
 
@@ -50,7 +51,10 @@ function Menu() {
       <NavLink to="/cobrancas">{TEXTOS.cobrancas}</NavLink>
       <NavLink to="/mensalidades">{TEXTOS.mensalidades}</NavLink>
       <NavLink to="/extratos">{TEXTOS.extratos}</NavLink>
-      <NavLink to="/pendencias">{TEXTOS.pendencias}</NavLink>
+      <NavLink to="/pendencias">
+        {TEXTOS.pendencias}
+        <ContadorDePendencias />
+      </NavLink>
       <span className="grupo">{TEXTOS.configuracoes}</span>
       <div className="sub">
         <NavLink to="/configuracoes/valores">{TEXTOS.valores}</NavLink>

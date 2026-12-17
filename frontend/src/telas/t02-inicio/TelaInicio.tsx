@@ -1,6 +1,6 @@
 // T-02 Início (UC-01 passo 4, UC-04, UC-11; protótipo t02-inicio.html). Abrir jogo (D-04), aviso sem dias de jogo e
 // os blocos de jogos abertos e de cobranças em aberto (CT-API-26), cada bloco com a sua chamada, para que a falha de
-// um não derrube o outro. Os blocos de pendências e extratos entram com as fatias dos seus casos de uso (UC-13, UC-10).
+// um não derrube o outro. O bloco de pendências vem de UC-13; o de extratos entra com a fatia do UC-10.
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -12,6 +12,7 @@ import { reais } from "../../util/dinheiro.ts";
 import { DialogoJogo } from "../d04-abrir-jogo/DialogoJogo.tsx";
 import { TEXTOS_JOGOS as TJ } from "../d04-abrir-jogo/textos.ts";
 import { TEXTOS_COBRANCAS_NO_INICIO as TC } from "../t13-cobrancas/textos.ts";
+import { BlocoDePendencias } from "../t19-pendencias/BlocoDePendencias.tsx";
 
 const T = {
   titulo: "Início",
@@ -164,6 +165,7 @@ export function TelaInicio() {
       <div className="grade-2">
         <JogosAbertos />
         <CobrancasEmAberto />
+        <BlocoDePendencias />
       </div>
       {abrindo && (
         <DialogoJogo
