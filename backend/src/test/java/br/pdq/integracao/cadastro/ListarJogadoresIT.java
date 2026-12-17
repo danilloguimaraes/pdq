@@ -25,9 +25,10 @@ class ListarJogadoresIT extends BaseJogadorIntegracao {
         assertThat(nomes(get("/api/jogadores?busca=joao&situacao=todos")))
                 .contains("João")
                 .doesNotContain("Naaldi", "Gustavo");
-        assertThat(nomes(get("/api/jogadores?busca=JOAO%20PEDRO&situacao=todos")))
+        assertThat(nomes(getComParametros("/api/jogadores", "busca", "JOAO PEDRO", "situacao", "todos")))
                 .containsExactly("João");
-        assertThat(nomes(get("/api/jogadores?busca=*naaldi*&situacao=todos"))).containsExactly("Naaldi");
+        assertThat(nomes(getComParametros("/api/jogadores", "busca", "*naaldi*", "situacao", "todos")))
+                .containsExactly("Naaldi");
         assertThat(nomes(get("/api/jogadores?situacao=inativos"))).containsExactly("Gustavo");
         MvcResult todos = get("/api/jogadores?situacao=todos");
         assertThat(todos.getResponse().getStatus()).isEqualTo(200);
@@ -102,7 +103,7 @@ class ListarJogadoresIT extends BaseJogadorIntegracao {
 
         assertThat(nomes(get("/api/jogadores?situacao=todos&busca=11912345678")))
                 .isEmpty();
-        assertThat(nomes(get("/api/jogadores?situacao=todos&busca=ze.contato%40exemplo.com")))
+        assertThat(nomes(getComParametros("/api/jogadores", "situacao", "todos", "busca", "ze.contato@exemplo.com")))
                 .isEmpty();
 
         String corpo = corpo(todos);

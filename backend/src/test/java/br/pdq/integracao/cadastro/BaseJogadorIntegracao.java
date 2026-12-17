@@ -76,6 +76,15 @@ abstract class BaseJogadorIntegracao {
         return mvc.perform(comSessao(MockMvcRequestBuilders.get(url))).andReturn();
     }
 
+    /** GET com parâmetros de consulta passados sem codificação (o MockMvc codifica). Pares nome, valor. */
+    MvcResult getComParametros(String caminho, String... nomesEValores) throws Exception {
+        var pedido = MockMvcRequestBuilders.get(caminho);
+        for (int i = 0; i < nomesEValores.length; i += 2) {
+            pedido.param(nomesEValores[i], nomesEValores[i + 1]);
+        }
+        return mvc.perform(comSessao(pedido)).andReturn();
+    }
+
     MvcResult semSessao(String url) throws Exception {
         return mvc.perform(MockMvcRequestBuilders.get(url).header("Host", HOST)).andReturn();
     }
