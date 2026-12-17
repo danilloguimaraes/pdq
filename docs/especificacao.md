@@ -104,6 +104,6 @@ Passos:
 2. Separar nome, convidante e “GK” dos nomes compostos e gerar uma lista para revisão. O texto original do nome vira o primeiro apelido, para as listas antigas casarem.
 3. Conferir os totais: para cada jogador e cada quinta, a contagem do sistema tem de bater com a contagem de X e F na aba. As fórmulas de total da planilha deixam de fora as duas colunas mais recentes (28/08, vazia, e 21/08/2025), então a conferência usa as marcas, não as fórmulas.
 4. Importar todos como avulsos, já que a coluna CLASSE é ignorada. Quem é mensalista é marcado depois, no cadastro.
-5. Lançar o que ficou de fora pelo próprio fluxo de colar: a coluna de 28/08/2025 está vazia, e a aba Página5 tem 14 listas coladas de 28/08 a 27/11/2025 que nunca foram lançadas. É o primeiro teste real do fluxo.
+5. Da planilha só entra a aba Histórico. A coluna de 28/08/2025, vazia, não vira jogo, e a aba Página5 é ignorada.
 
 A migração não gera cobranças nem pagamentos: o controle financeiro começa do zero. Algumas semanas não têm coluna (ex.: 07/09/2023, 12/10/2023, 28/12/2023), e a migração não cria jogos nessas datas.
