@@ -3,7 +3,7 @@
 - **Pedido:** Rodar o processo no PDQ (github.com/danilloguimaraes/pdq) a partir da especificação do MVP em `docs/especificacao.md` (branch feature/recomeco-mvp), que já cobre problema, necessidades e boa parte dos casos de uso; usar como entrada em vez de refazer do zero. Tudo da primeira versão (branch develop e branches feature/issue-N) é ignorado. Quadro versionado no repositório, na branch feature/recomeco-mvp. Stack a decidir na arquitetura; preferência por Java e TypeScript, sem ser condição; Postgres já definido. Commits Conventional Commits pt-BR, uma linha, --no-verify, issue #0. Não mexer na main nem na develop. Cada validação é aprovada pelo Danillo.
 - **Issue/workitem:** #0 (sem issue no momento)
 - **Repositório:** `/home/danillo/workspace/danillo/pdq`
-- **Quadro:** `/home/danillo/workspace/danillo/pdq/docs/quadro` (dentro do repositório)
+- **Quadro:** `docs/quadro` (dentro do repositório)
 - **Branch do produto:** `feature/recomeco-mvp` (definida pelo Danillo)
 - **Aguardando:** nada
 - **Voltas:** desenho 3/3, testes 0/3, gate 0/3
