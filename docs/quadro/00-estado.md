@@ -36,7 +36,7 @@ Uma linha por caso de uso, criada depois do V2. Situação de cada coluna: `falt
 | base | /home/danillo/workspace/danillo/pdq | n/a | n/a | pronto | sim |
 | UC-01 | (removida após integrar) | pronto | pronto | pronto | sim |
 | UC-02 | (removida após integrar) | pronto | pronto | pronto | sim |
-| UC-03 | /home/danillo/workspace/danillo/pdq.fatias/uc-03 | pronto | pronto | falta | não |
+| UC-03 | (removida após integrar) | pronto | pronto | pronto | sim |
 | UC-04 | /home/danillo/workspace/danillo/pdq.fatias/uc-04 | pronto | pronto | falta | não |
 | UC-05 | /home/danillo/workspace/danillo/pdq.fatias/uc-05 | pronto | pronto | falta | não |
 | UC-06 | /home/danillo/workspace/danillo/pdq.fatias/uc-06 | pronto | pronto | falta | não |
