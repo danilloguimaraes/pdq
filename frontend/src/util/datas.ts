@@ -46,3 +46,28 @@ const FORMATO_DO_MOMENTO = new Intl.DateTimeFormat("pt-BR", {
 export function dataDoMomento(momento: string): string {
   return FORMATO_DO_MOMENTO.format(new Date(momento));
 }
+
+/** "2026-12-03" → "qui, 03/12" (linhas de partidas de T-12). */
+export function diaEMes(data: string): string {
+  const [, mes, dia] = data.split("-");
+  return `${DIAS[diaDaSemana(data)] ?? ""}, ${dia ?? ""}/${mes ?? ""}`;
+}
+
+/** "2026-12" → "12/2026". */
+export function mesExibido(mes: string): string {
+  const [ano, numero] = mes.split("-");
+  return `${numero ?? ""}/${ano ?? ""}`;
+}
+
+/** "12/2026" (ou "1/2027") → "2026-12"; fora de mm/aaaa, `null`. */
+export function mesDigitado(texto: string): string | null {
+  const partes = /^(\d{1,2})\/(\d{4})$/u.exec(texto.trim());
+  if (partes === null) {
+    return null;
+  }
+  const numero = Number(partes[1]);
+  if (numero < 1 || numero > 12) {
+    return null;
+  }
+  return `${partes[2] ?? ""}-${String(numero).padStart(2, "0")}`;
+}

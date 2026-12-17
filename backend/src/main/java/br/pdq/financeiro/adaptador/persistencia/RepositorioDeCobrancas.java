@@ -10,8 +10,8 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 /**
- * Tabelas {@code cobranca}, {@code configuracao_valor} (leitura) e {@code jogador_beneficio} (leitura), na parte da
- * cobrança de avulso (RN-25, RN-83, INV-18, INV-19, INV-52).
+ * Tabelas {@code cobranca}, {@code configuracao_valor} (leitura), {@code jogador} (leitura) e {@code jogador_beneficio}
+ * (leitura): cobrança de avulso (RN-25, RN-83, INV-18, INV-19, INV-52) e mensalidade (RN-36 a RN-38, INV-20, INV-21).
  */
 @Repository
 public class RepositorioDeCobrancas {
@@ -38,6 +38,28 @@ public class RepositorioDeCobrancas {
     public record AvulsoDoJogo(
             long id, long jogadorId, String nomeDoJogador, long valorCentavos, boolean isenta, long pagoCentavos) {}
 
+    /** Configuração de valor da mensalidade. */
+    public record ConfiguracaoDeMensalidade(long id, long valorCentavos, int diaVencimento, LocalDate vigenteDesde) {}
+
+    /** Jogador ativo com tipo mensalista (RN-36). */
+    public record MensalistaAtivo(long id, String nome, String posicaoPadrao) {}
+
+    /** Mensalidade já existente no mês, em qualquer situação (INV-20). */
+    public record MensalidadeExistente(
+            long id, long jogadorId, String nomeDoJogador, String situacao, boolean isenta) {}
+
+    /** Mensalidade a inserir. */
+    public record NovaMensalidade(
+            long jogadorId,
+            LocalDate mesReferencia,
+            long valorCheioCentavos,
+            Integer beneficioPercentual,
+            String beneficioContribuicao,
+            long valorCentavos,
+            LocalDate vencimento,
+            long configuracaoId,
+            String situacao) {}
+
     private final JdbcClient jdbc;
 
     public RepositorioDeCobrancas(JdbcClient jdbc) {
@@ -49,6 +71,77 @@ public class RepositorioDeCobrancas {
                 .query((rs, n) -> new ConfiguracaoDeAvulso(
                         rs.getLong("id"), rs.getLong("valor_centavos"), rs.getObject("vigente_desde", LocalDate.class)))
                 .list();
+    }
+
+    public List<ConfiguracaoDeMensalidade> configuracoesDeMensalidade() {
+        return jdbc.sql("""
+                        select id, valor_centavos, dia_vencimento, vigente_desde
+                          from configuracao_valor where tipo = 'mensalidade'
+                        """)
+                .query((rs, n) -> new ConfiguracaoDeMensalidade(
+                        rs.getLong("id"),
+                        rs.getLong("valor_centavos"),
+                        rs.getInt("dia_vencimento"),
+                        rs.getObject("vigente_desde", LocalDate.class)))
+                .list();
+    }
+
+    /** Jogadores ativos com tipo mensalista, por nome (RN-36). */
+    public List<MensalistaAtivo> mensalistasAtivos() {
+        return jdbc.sql("""
+                        select id, nome, posicao_padrao from jogador
+                         where ativo and tipo = 'mensalista'
+                         order by nome_chave, id
+                        """)
+                .query((rs, n) ->
+                        new MensalistaAtivo(rs.getLong("id"), rs.getString("nome"), rs.getString("posicao_padrao")))
+                .list();
+    }
+
+    /** Mensalidades do mês de referência, em qualquer situação, inclusive dispensada ou isenta (INV-20). */
+    public List<MensalidadeExistente> mensalidadesDoMes(LocalDate mesReferencia) {
+        return jdbc.sql("""
+                        select c.id, c.jogador_id, j.nome, c.situacao, c.isenta
+                          from cobranca c
+                          join jogador j on j.id = c.jogador_id
+                         where c.tipo = 'mensalidade' and c.mes_referencia = :mes
+                         order by j.nome_chave, c.id
+                        """)
+                .param("mes", mesReferencia)
+                .query((rs, n) -> new MensalidadeExistente(
+                        rs.getLong("id"),
+                        rs.getLong("jogador_id"),
+                        rs.getString("nome"),
+                        rs.getString("situacao"),
+                        rs.getBoolean("isenta")))
+                .list();
+    }
+
+    /**
+     * Insere a mensalidade se o jogador ainda não tem uma no mês (INV-20). Com outra geração concorrente, o índice
+     * único parcial decide: a segunda inserção não faz nada e devolve {@code false}, sem erro.
+     */
+    public boolean inserirMensalidade(NovaMensalidade mensalidade, OffsetDateTime geradaEm) {
+        return jdbc.sql("""
+                        insert into cobranca (jogador_id, tipo, mes_referencia, valor_cheio_centavos,
+                                              beneficio_percentual, beneficio_contribuicao, valor_centavos,
+                                              vencimento, configuracao_id, situacao, gerada_em)
+                        values (:jogador, 'mensalidade', :mes, :cheio, :percentual, :contribuicao, :valor,
+                                :vencimento, :configuracao, :situacao, :geradaEm)
+                        on conflict (jogador_id, mes_referencia) where tipo = 'mensalidade' do nothing
+                        """)
+                        .param("jogador", mensalidade.jogadorId())
+                        .param("mes", mensalidade.mesReferencia())
+                        .param("cheio", mensalidade.valorCheioCentavos())
+                        .param("percentual", mensalidade.beneficioPercentual())
+                        .param("contribuicao", mensalidade.beneficioContribuicao())
+                        .param("valor", mensalidade.valorCentavos())
+                        .param("vencimento", mensalidade.vencimento())
+                        .param("configuracao", mensalidade.configuracaoId())
+                        .param("situacao", mensalidade.situacao())
+                        .param("geradaEm", geradaEm)
+                        .update()
+                == 1;
     }
 
     /** Benefício de cada jogador pedido que tem um (INV-51: no máximo um). */
