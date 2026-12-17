@@ -10,6 +10,7 @@ import { TelaJogos } from "../telas/t06-jogos/TelaJogos.tsx";
 import { TelaJogo } from "../telas/t08-jogo/TelaJogo.tsx";
 import { TelaLista } from "../telas/t09-lista-do-jogo/TelaLista.tsx";
 import { TelaResumoLista } from "../telas/t10-resumo-lista/TelaResumoLista.tsx";
+import { TelaValores } from "../telas/t11-valores/TelaValores.tsx";
 import { Layout } from "./Layout.tsx";
 import { TelaPendente } from "./TelaPendente.tsx";
 
@@ -29,7 +30,7 @@ export const roteador = createBrowserRouter([
       { path: "jogadores/:id/presencas", element: <TelaPendente titulo="Presenças" /> },
       { path: "configuracoes/locais", element: <TelaLocais /> },
       { path: "configuracoes/locais/:id", element: <TelaLocal /> },
-      { path: "configuracoes/valores", element: <TelaPendente titulo="Valores e dias de jogo" /> },
+      { path: "configuracoes/valores", element: <TelaValores /> },
       { path: "jogos", element: <TelaJogos /> },
       { path: "jogos/:id", element: <TelaJogo /> },
       { path: "jogos/:id/lista", element: <TelaLista /> },
