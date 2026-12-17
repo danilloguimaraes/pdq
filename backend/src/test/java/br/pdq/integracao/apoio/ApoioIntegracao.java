@@ -5,8 +5,10 @@ import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options
 import com.github.tomakehurst.wiremock.WireMockServer;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.boot.webmvc.test.autoconfigure.MockMvcBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.DynamicPropertyRegistrar;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
@@ -28,6 +30,16 @@ public class ApoioIntegracao {
     @Bean(initMethod = "start", destroyMethod = "stop")
     WireMockServer provedorLlm() {
         return new WireMockServer(options().bindAddress("127.0.0.1").dynamicPort());
+    }
+
+    /**
+     * Pedidos do MockMvc saem com {@code Host: localhost:8080}, o endereço de uso aceito pelo filtro de {@code Host}
+     * (ADR-07, RNF-03). Um pedido que traga o próprio {@code Host} mantém o seu.
+     */
+    @Bean
+    MockMvcBuilderCustomizer hostDeUsoNoMockMvc() {
+        return construtor ->
+                construtor.defaultRequest(MockMvcRequestBuilders.get("/").header("Host", "localhost:8080"));
     }
 
     @Bean
