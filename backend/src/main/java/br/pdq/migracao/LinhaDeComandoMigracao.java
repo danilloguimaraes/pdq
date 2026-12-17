@@ -40,13 +40,14 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.ConfigurableApplicationContext;
 
 /**
- * C-13: {@code pdq migracao preparar|carregar} (CT-CLI-02, CT-CLI-03; UC-15). A exportação é aberta só para leitura e o
+ * C-13: {@code pdq migracao preparar|carregar|conferir} (CT-CLI-02 a CT-CLI-04; UC-15, UC-16). A exportação é aberta só para leitura e o
  * SHA-256 é impresso antes e depois (RN-64, CA-103). Nada é gravado no banco pela preparação; a carga grava tudo ou
  * nada (RN-69) e termina com a conferência (UC-16, {@link #conferir}).
  *
  * <p>Saídas da preparação: 0 revisão gravada; 2 problemas na exportação (E2 a E4); 3 banco não vazio (E1); 4 arquivo
  * não encontrado ou ilegível. Saídas da carga: 0 carga feita; 2 exportação ou revisão inválida (E5); 3 banco não vazio;
- * 4 arquivo ilegível; 5 erro na gravação (E6). Uso errado sai com 2; banco inacessível com 1.
+ * 4 arquivo ilegível; 5 erro na gravação (E6). Saídas da conferência (CT-CLI-04, UC-16): 0 CONFERE; 1 DIVERGE; 4
+ * arquivo não encontrado ou ilegível, sem relatório. Uso errado sai com 2; banco inacessível com 1.
  */
 public final class LinhaDeComandoMigracao {
 
@@ -60,8 +61,11 @@ public final class LinhaDeComandoMigracao {
     public static final int DIVERGE = 1;
 
     private static final String USO = "Uso: pdq migracao preparar --exportacao <arquivo.csv> [--saida <pasta>]\n"
-            + "     pdq migracao carregar --exportacao <arquivo.csv> --revisao <revisao.csv> [--saida <pasta>]";
+            + "     pdq migracao carregar --exportacao <arquivo.csv> --revisao <revisao.csv> [--saida <pasta>]\n"
+            + "     pdq migracao conferir --exportacao <arquivo.csv> [--saida <pasta>]";
     private static final String NADA_GRAVADO = "Nada foi gravado.";
+    private static final String AVISO_SEM_RELATORIO =
+            "Arquivo exportado não encontrado ou ilegível. Relatório não gerado.";
     private static final DateTimeFormatter CARIMBO = DateTimeFormatter.ofPattern("uuuuMMdd-HHmmss");
 
     /** Arquivo lido por inteiro, com o SHA-256 dos bytes. */
@@ -109,6 +113,7 @@ public final class LinhaDeComandoMigracao {
         return switch (acao) {
             case "preparar" -> preparar(opcoes);
             case "carregar" -> carregar(opcoes);
+            case "conferir" -> conferir(opcoes);
             default -> {
                 erro.println("Ação desconhecida: " + acao);
                 erro.println(USO);
@@ -270,22 +275,50 @@ public final class LinhaDeComandoMigracao {
     // ------------------------------------------------------------------------------------------
 
     /**
+     * {@code pdq migracao conferir --exportacao <arquivo.csv> [--saida <pasta>]} (UC-16). O arquivo é conferido antes
+     * de abrir o banco: inexistente ou ilegível sai com 4 e não gera relatório (E1). Só lê (RN-72).
+     */
+    int conferir(Opcoes opcoes) {
+        if (opcoes.exportacao() == null) {
+            erro.println("Informe a exportação com --exportacao <arquivo.csv>.");
+            erro.println(USO);
+            return DADO_INVALIDO;
+        }
+        try {
+            ler(opcoes.exportacao(), "Arquivo exportado");
+        } catch (ArquivoIlegivel e) {
+            erro.println(AVISO_SEM_RELATORIO);
+            return ARQUIVO_ILEGIVEL;
+        }
+        try (ConfigurableApplicationContext ctx = contexto.get()) {
+            return conferir(opcoes.exportacao(), pastaDeSaida(opcoes, ctx), ctx);
+        } catch (IOException e) {
+            erro.println("Não foi possível gravar o relatório na pasta de saída (" + e.getMessage() + ").");
+            return ERRO_INESPERADO;
+        } catch (RuntimeException e) {
+            erro.println(
+                    "Não foi possível concluir a conferência (" + e.getClass().getSimpleName() + ").");
+            return ERRO_INESPERADO;
+        }
+    }
+
+    /**
      * Confere a migração com a exportação e grava {@code conferencia-historico-<aaaammdd-hhmmss>.txt} na pasta. Saída
      * 0 CONFERE, 1 DIVERGE, 4 arquivo não encontrado ou ilegível (sem relatório). Só lê (RN-72). A carga chama este
-     * método ao terminar; o subcomando {@code pdq migracao conferir} (UC-16) só precisa ler as opções e chamá-lo.
+     * método ao terminar; o subcomando {@code pdq migracao conferir} também.
      */
     int conferir(String caminhoDaExportacao, Path pasta, ConfigurableApplicationContext ctx) throws IOException {
         Arquivo exportacao;
         try {
             exportacao = ler(caminhoDaExportacao, "Arquivo exportado");
         } catch (ArquivoIlegivel e) {
-            erro.println("Arquivo exportado não encontrado ou ilegível. Relatório não gerado.");
+            erro.println(AVISO_SEM_RELATORIO);
             return ARQUIVO_ILEGIVEL;
         }
         LeitorDaExportacao.Leitura leitura = LeitorDaExportacao.ler(exportacao.texto());
         if (leitura.temProblema()) {
             leitura.problemas().forEach(p -> erro.println(p.replace(" Nada foi gravado.", "")));
-            erro.println("Arquivo exportado não encontrado ou ilegível. Relatório não gerado.");
+            erro.println(AVISO_SEM_RELATORIO);
             return ARQUIVO_ILEGIVEL;
         }
         Conferencia.Resultado resultado = ctx.getBean(ServicoDeMigracao.class).conferir(leitura.exportacao());
