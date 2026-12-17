@@ -15,6 +15,9 @@ import { dataCurta } from "../../util/datas.ts";
 import { reais } from "../../util/dinheiro.ts";
 import { porPartidas } from "../../util/partidas.ts";
 import { chaveDeNome } from "../../util/textos.ts";
+import { ProvedorDeAcoesDaTela } from "../../componentes/ProvedorDeAcoesDaTela.tsx";
+import { BotaoPagarEmDinheiro } from "../d01-pagamento/BotaoPagarEmDinheiro.tsx";
+import { TEXTOS_PAGAMENTO } from "../d01-pagamento/textos.ts";
 import { mesDaReferencia, textoDoJogo } from "./referencia.ts";
 import { TEXTOS_COBRANCAS as T } from "./textos.ts";
 
@@ -36,7 +39,7 @@ function Referencia({ cobranca }: { cobranca: CobrancaEmAberto }) {
   );
 }
 
-function LinhaDaCobranca({ cobranca }: { cobranca: CobrancaEmAberto }) {
+function LinhaDaCobranca({ cobranca, jogador }: { cobranca: CobrancaEmAberto; jogador: string }) {
   return (
     <tr className={cobranca.vencida ? "vencida" : undefined}>
       <td>{T.tipos[cobranca.tipo]}</td>
@@ -62,6 +65,11 @@ function LinhaDaCobranca({ cobranca }: { cobranca: CobrancaEmAberto }) {
           </>
         )}
       </td>
+      <td>
+        <div className="acoes">
+          <BotaoPagarEmDinheiro cobranca={cobranca} jogador={jogador} />
+        </div>
+      </td>
     </tr>
   );
 }
@@ -84,6 +92,9 @@ function Tabela({ grupos, total }: { grupos: GrupoDoJogador[]; total: number }) 
               {T.colunaSaldo}
             </th>
             <th scope="col">{T.colunaVencimento}</th>
+            <th scope="col">
+              <span className="so-leitor">{TEXTOS_PAGAMENTO.colunaAcoes}</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -95,6 +106,7 @@ function Tabela({ grupos, total }: { grupos: GrupoDoJogador[]; total: number }) 
           <tr>
             <td colSpan={4}>{T.totalGeral}</td>
             <td className="valor">{reais(total)}</td>
+            <td></td>
             <td></td>
           </tr>
         </tfoot>
@@ -112,9 +124,10 @@ function GrupoDaTabela({ grupo }: { grupo: GrupoDoJogador }) {
         </th>
         <th className="valor">{reais(grupo.totalSaldoCentavos)}</th>
         <th></th>
+        <th></th>
       </tr>
       {grupo.cobrancas.map((cobranca) => (
-        <LinhaDaCobranca key={cobranca.id} cobranca={cobranca} />
+        <LinhaDaCobranca key={cobranca.id} cobranca={cobranca} jogador={grupo.jogador.nome} />
       ))}
     </>
   );
@@ -239,7 +252,7 @@ export function TelaCobrancas() {
           />
         </div>
       </form>
-      {conteudo}
+      <ProvedorDeAcoesDaTela>{conteudo}</ProvedorDeAcoesDaTela>
     </>
   );
 }

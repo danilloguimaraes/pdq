@@ -15,6 +15,10 @@ import { useSessao } from "../../app/sessao.ts";
 import { dataCurta } from "../../util/datas.ts";
 import { reais } from "../../util/dinheiro.ts";
 import { porPartidas } from "../../util/partidas.ts";
+import { ProvedorDeAcoesDaTela } from "../../componentes/ProvedorDeAcoesDaTela.tsx";
+import { BotaoPagarEmDinheiro } from "../d01-pagamento/BotaoPagarEmDinheiro.tsx";
+import { TEXTOS_PAGAMENTO } from "../d01-pagamento/textos.ts";
+import { ExcluirPagamento } from "./ExcluirPagamento.tsx";
 import { mesDaReferencia, textoDoJogo } from "../t13-cobrancas/referencia.ts";
 import {
   TEXTOS_COBRANCAS as TC,
@@ -44,7 +48,15 @@ function tituloDaCobranca(cobranca: CobrancaDoJogador): string {
   return `${TC.tipos[cobranca.tipo]} · ${detalhe}`;
 }
 
-function TituloDoCartao({ cobranca, hoje }: { cobranca: CobrancaDoJogador; hoje: string | null }) {
+function TituloDoCartao({
+  cobranca,
+  hoje,
+  jogador,
+}: {
+  cobranca: CobrancaDoJogador;
+  hoje: string | null;
+  jogador: string;
+}) {
   const situacao = situacaoNaTela(cobranca);
   const vencida = situacao === "aberta" && hoje !== null && cobranca.vencimento < hoje;
   const { jogo } = cobranca.referencia;
@@ -65,6 +77,11 @@ function TituloDoCartao({ cobranca, hoje }: { cobranca: CobrancaDoJogador; hoje:
           </>
         )}
       </span>
+      {situacao === "aberta" && (
+        <span className="acoes">
+          <BotaoPagarEmDinheiro cobranca={cobranca} jogador={jogador} />
+        </span>
+      )}
     </h2>
   );
 }
@@ -166,6 +183,9 @@ function Pagamentos({ cobranca, titulo }: { cobranca: CobrancaDoJogador; titulo:
           <th scope="col">{T.colunaForma}</th>
           <th scope="col">{T.colunaEntrada}</th>
           <th scope="col">{T.colunaObservacao}</th>
+          <th scope="col">
+            <span className="so-leitor">{TEXTOS_PAGAMENTO.colunaAcoes}</span>
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -176,6 +196,9 @@ function Pagamentos({ cobranca, titulo }: { cobranca: CobrancaDoJogador; titulo:
             <td>{T.formas[pagamento.forma]}</td>
             <td>{entradaDoPagamento(pagamento)}</td>
             <td>{pagamento.observacao ?? ""}</td>
+            <td className="valor">
+              <ExcluirPagamento cobranca={cobranca} pagamento={pagamento} />
+            </td>
           </tr>
         ))}
       </tbody>
@@ -186,14 +209,16 @@ function Pagamentos({ cobranca, titulo }: { cobranca: CobrancaDoJogador; titulo:
 function CartaoDaCobranca({
   cobranca,
   hoje,
+  jogador,
 }: {
   cobranca: CobrancaDoJogador;
   hoje: string | null;
+  jogador: string;
 }) {
   const titulo = tituloDaCobranca(cobranca);
   return (
     <section className="cartao" aria-label={titulo}>
-      <TituloDoCartao cobranca={cobranca} hoje={hoje} />
+      <TituloDoCartao cobranca={cobranca} hoje={hoje} jogador={jogador} />
       <ValorEmDestaque cobranca={cobranca} />
       <Dados cobranca={cobranca} />
       <Pagamentos cobranca={cobranca} titulo={titulo} />
@@ -322,7 +347,12 @@ export function TelaCobrancasDoJogador() {
           </div>
         ) : (
           visiveis.map((cobranca) => (
-            <CartaoDaCobranca key={cobranca.id} cobranca={cobranca} hoje={hoje} />
+            <CartaoDaCobranca
+              key={cobranca.id}
+              cobranca={cobranca}
+              hoje={hoje}
+              jogador={dados.nome}
+            />
           ))
         )}
       </>
@@ -347,7 +377,7 @@ export function TelaCobrancasDoJogador() {
         </div>
       </div>
       <BeneficioAtual jogador={dados} />
-      {conteudo}
+      <ProvedorDeAcoesDaTela>{conteudo}</ProvedorDeAcoesDaTela>
     </>
   );
 }

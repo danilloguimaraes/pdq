@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -59,6 +60,14 @@ public class RepositorioDeCobrancas {
             LocalDate vencimento,
             long configuracaoId,
             String situacao) {}
+
+    /** Cobrança travada para receber ou perder pagamento (UC-09), com a soma dos pagamentos. */
+    public record CobrancaParaPagamento(
+            long id, String situacao, long valorCentavos, boolean isenta, long pagoCentavos) {}
+
+    /** Pagamento gravado. */
+    public record PagamentoGravado(
+            long id, long cobrancaId, LocalDate data, long valorCentavos, String forma, String observacao) {}
 
     private final JdbcClient jdbc;
 
@@ -219,6 +228,82 @@ public class RepositorioDeCobrancas {
                 .param("id", cobrancaId)
                 .param("motivo", motivo)
                 .param("dia", dia)
+                .update();
+    }
+
+    /**
+     * Trava a cobrança com {@code for update} até o fim da transação (INV-26) e soma os pagamentos dela. Vazio quando a
+     * cobrança não existe.
+     */
+    public Optional<CobrancaParaPagamento> travarParaPagamento(long cobrancaId) {
+        return jdbc.sql("""
+                        select id, situacao, valor_centavos, isenta from cobranca where id = :id for update
+                        """)
+                .param("id", cobrancaId)
+                .query((rs, n) -> new CobrancaParaPagamento(
+                        rs.getLong("id"),
+                        rs.getString("situacao"),
+                        rs.getLong("valor_centavos"),
+                        rs.getBoolean("isenta"),
+                        0))
+                .optional()
+                .map(c -> new CobrancaParaPagamento(
+                        c.id(), c.situacao(), c.valorCentavos(), c.isenta(), somaDosPagamentos(c.id())));
+    }
+
+    private long somaDosPagamentos(long cobrancaId) {
+        return jdbc.sql("select coalesce(sum(valor_centavos), 0) from pagamento where cobranca_id = :cobranca")
+                .param("cobranca", cobrancaId)
+                .query(Long.class)
+                .single();
+    }
+
+    /** Pagamento em dinheiro, sem entrada do extrato (RN-41, INV-28). */
+    public PagamentoGravado inserirPagamentoEmDinheiro(
+            long cobrancaId, LocalDate data, long valorCentavos, String observacao) {
+        long id = jdbc.sql("""
+                        insert into pagamento (cobranca_id, data, valor_centavos, forma, extrato_entrada_id, observacao)
+                        values (:cobranca, :data, :valor, 'dinheiro', null, :observacao)
+                        returning id
+                        """)
+                .param("cobranca", cobrancaId)
+                .param("data", data)
+                .param("valor", valorCentavos)
+                .param("observacao", observacao)
+                .query(Long.class)
+                .single();
+        return new PagamentoGravado(id, cobrancaId, data, valorCentavos, "dinheiro", observacao);
+    }
+
+    /** Pagamento da cobrança; vazio quando não existe ou é de outra cobrança. */
+    public Optional<PagamentoGravado> pagamentoDaCobranca(long cobrancaId, long pagamentoId) {
+        return jdbc.sql("""
+                        select id, cobranca_id, data, valor_centavos, forma, observacao
+                          from pagamento where id = :id and cobranca_id = :cobranca
+                        """)
+                .param("id", pagamentoId)
+                .param("cobranca", cobrancaId)
+                .query((rs, n) -> new PagamentoGravado(
+                        rs.getLong("id"),
+                        rs.getLong("cobranca_id"),
+                        rs.getObject("data", LocalDate.class),
+                        rs.getLong("valor_centavos"),
+                        rs.getString("forma"),
+                        rs.getString("observacao")))
+                .optional();
+    }
+
+    public void excluirPagamento(long pagamentoId) {
+        jdbc.sql("delete from pagamento where id = :id")
+                .param("id", pagamentoId)
+                .update();
+    }
+
+    /** Situação nova da cobrança depois de pagamento (RN-42, INV-26). Não toca a dispensa. */
+    public void mudarSituacao(long cobrancaId, String situacao) {
+        jdbc.sql("update cobranca set situacao = :situacao where id = :id")
+                .param("situacao", situacao)
+                .param("id", cobrancaId)
                 .update();
     }
 }
