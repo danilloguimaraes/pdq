@@ -1,14 +1,17 @@
-// T-02 Início (UC-01 passo 4, UC-04; protótipo t02-inicio.html). Abrir jogo (D-04), aviso sem dias de jogo e o
-// bloco de jogos abertos, cada bloco com a sua chamada. Os blocos de cobranças, pendências e extratos entram com as
-// fatias dos seus casos de uso (UC-11, UC-13, UC-10).
+// T-02 Início (UC-01 passo 4, UC-04, UC-11; protótipo t02-inicio.html). Abrir jogo (D-04), aviso sem dias de jogo e
+// os blocos de jogos abertos e de cobranças em aberto (CT-API-26), cada bloco com a sua chamada, para que a falha de
+// um não derrube o outro. Os blocos de pendências e extratos entram com as fatias dos seus casos de uso (UC-13, UC-10).
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
+import { buscarResumo, CHAVE_RESUMO } from "../../api/cobrancas.ts";
 import { CHAVE_DIAS_DE_JOGO, CHAVE_JOGOS, listarDiasDeJogo, listarJogos } from "../../api/jogos.ts";
 import { useSessao } from "../../app/sessao.ts";
 import { dataComDiaDaSemana } from "../../util/datas.ts";
+import { reais } from "../../util/dinheiro.ts";
 import { DialogoJogo } from "../d04-abrir-jogo/DialogoJogo.tsx";
 import { TEXTOS_JOGOS as TJ } from "../d04-abrir-jogo/textos.ts";
+import { TEXTOS_COBRANCAS_NO_INICIO as TC } from "../t13-cobrancas/textos.ts";
 
 const T = {
   titulo: "Início",
@@ -62,6 +65,74 @@ function JogosAbertos() {
   );
 }
 
+function CobrancasEmAberto() {
+  const consulta = useQuery({ queryKey: CHAVE_RESUMO, queryFn: buscarResumo, gcTime: 0 });
+
+  let conteudo;
+  if (consulta.isPending) {
+    conteudo = (
+      <>
+        <span
+          className="esqueleto"
+          style={{ width: "40%", height: "28px" }}
+          aria-busy="true"
+        ></span>
+        <span className="esqueleto" style={{ width: "55%" }}></span>
+      </>
+    );
+  } else if (consulta.isError) {
+    conteudo = (
+      <>
+        <p className="msg-campo" role="alert">
+          {TC.erro}
+        </p>
+        <button
+          className="btn sec peq"
+          type="button"
+          onClick={() => {
+            void consulta.refetch();
+          }}
+        >
+          {TC.tentarDeNovo}
+        </button>
+      </>
+    );
+  } else if (consulta.data.quantidade === 0) {
+    conteudo = <p className="fraco">{TC.vazio}</p>;
+  } else {
+    const { totalCentavos, quantidade, vencidas } = consulta.data;
+    conteudo = (
+      <>
+        <p className="numero-grande">{reais(totalCentavos)}</p>
+        <p className="fraco">
+          {TC.quantidade(quantidade)}
+          {vencidas > 0 && (
+            <>
+              {" · "}
+              <span className="etq erro">{TC.vencidas(vencidas)}</span>
+            </>
+          )}
+        </p>
+      </>
+    );
+  }
+
+  return (
+    <section
+      className={consulta.isError ? "cartao erro" : "cartao"}
+      aria-labelledby="inicio-cobrancas"
+    >
+      <h2 id="inicio-cobrancas">
+        {TC.titulo}{" "}
+        <Link className="btn link" to="/cobrancas">
+          {TC.verTodas}
+        </Link>
+      </h2>
+      {conteudo}
+    </section>
+  );
+}
+
 export function TelaInicio() {
   const { data: sessao } = useSessao();
   const [abrindo, setAbrindo] = useState(false);
@@ -92,6 +163,7 @@ export function TelaInicio() {
       )}
       <div className="grade-2">
         <JogosAbertos />
+        <CobrancasEmAberto />
       </div>
       {abrindo && (
         <DialogoJogo

@@ -12,6 +12,8 @@ import { TelaLista } from "../telas/t09-lista-do-jogo/TelaLista.tsx";
 import { TelaResumoLista } from "../telas/t10-resumo-lista/TelaResumoLista.tsx";
 import { TelaValores } from "../telas/t11-valores/TelaValores.tsx";
 import { TelaMensalidades } from "../telas/t12-mensalidades/TelaMensalidades.tsx";
+import { TelaCobrancas } from "../telas/t13-cobrancas/TelaCobrancas.tsx";
+import { TelaCobrancasDoJogador } from "../telas/t15-cobrancas-jogador/TelaCobrancasDoJogador.tsx";
 import { Layout } from "./Layout.tsx";
 import { TelaPendente } from "./TelaPendente.tsx";
 
@@ -27,7 +29,7 @@ export const roteador = createBrowserRouter([
       { path: "jogadores", element: <TelaJogadores /> },
       { path: "jogadores/novo", element: <TelaNovoJogador /> },
       { path: "jogadores/:id", element: <TelaJogador /> },
-      { path: "jogadores/:id/cobrancas", element: <TelaPendente titulo="Cobranças do jogador" /> },
+      { path: "jogadores/:id/cobrancas", element: <TelaCobrancasDoJogador /> },
       { path: "jogadores/:id/presencas", element: <TelaPendente titulo="Presenças" /> },
       { path: "configuracoes/locais", element: <TelaLocais /> },
       { path: "configuracoes/locais/:id", element: <TelaLocal /> },
@@ -37,7 +39,7 @@ export const roteador = createBrowserRouter([
       { path: "jogos/:id/lista", element: <TelaLista /> },
       { path: "jogos/:id/lista/resumo", element: <TelaResumoLista /> },
       { path: "mensalidades", element: <TelaMensalidades /> },
-      { path: "cobrancas", element: <TelaPendente titulo="Cobranças em aberto" /> },
+      { path: "cobrancas", element: <TelaCobrancas /> },
       { path: "extratos", element: <TelaPendente titulo="Extratos" /> },
       {
         path: "extratos/:id/conciliacao",

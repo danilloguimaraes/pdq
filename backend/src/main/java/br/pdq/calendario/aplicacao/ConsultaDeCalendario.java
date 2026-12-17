@@ -10,6 +10,10 @@ import br.pdq.calendario.dominio.PartidasDoMes.JogoDoMes;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -71,6 +75,31 @@ public class ConsultaDeCalendario {
                                 : jogoDaPartida(porId.get(p.jogo().id()), p.partidaAvulsa())))
                 .toList();
         return new Partidas(partidas.n(), itens, partidas.semDiasDeJogo());
+    }
+
+    /**
+     * N de cada mês pedido (RN-81, INV-50), com o {@code hoje} do relógio. Duas leituras, independentes do número de
+     * meses: os jogos entre o primeiro e o último mês e as configurações de dias de jogo (RNF-13). Nada é gravado.
+     */
+    @Transactional(readOnly = true)
+    public Map<YearMonth, Integer> nDosMeses(Collection<YearMonth> meses) {
+        Map<YearMonth, Integer> porMes = new HashMap<>();
+        if (meses.isEmpty()) {
+            return porMes;
+        }
+        YearMonth primeiro = Collections.min(meses);
+        YearMonth ultimo = Collections.max(meses);
+        List<JogoDoMes> doPeriodo = jogos.entre(primeiro.atDay(1), ultimo.atEndOfMonth()).stream()
+                .map(j -> new JogoDoMes(j.id(), j.data(), j.doSistema(), j.contaNasPartidas()))
+                .toList();
+        CalendarioDeJogos calendario = calendario();
+        LocalDate hoje = LocalDate.now(relogio);
+        for (YearMonth mes : new HashSet<>(meses)) {
+            porMes.put(
+                    mes,
+                    PartidasDoMes.calcular(mes, hoje, calendario, doPeriodo).n());
+        }
+        return porMes;
     }
 
     private static JogoDaPartida jogoDaPartida(JogoLido jogo, boolean partidaAvulsa) {
