@@ -5,7 +5,7 @@ interface Propriedades {
   rotulo: string;
   valor: string;
   aoMudar: (valor: string) => void;
-  tipo?: "text" | "tel" | "email" | "search";
+  tipo?: "text" | "tel" | "email" | "search" | "url";
   ajuda?: string | undefined;
   erro?: string | null | undefined;
   autoComplete?: string;

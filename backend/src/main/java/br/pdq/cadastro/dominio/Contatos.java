@@ -16,11 +16,11 @@ public record Contatos(
     public static final String TEXTO_LONGO = "texto_longo";
     public static final Contatos NENHUM = new Contatos(null, null, null, null, null, null);
 
-    private static final int LIMITE_EMAIL = 254;
+    static final int LIMITE_EMAIL = 254;
     private static final Pattern TELEFONE = Pattern.compile("^[0-9]{10,11}$");
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
-    private static final Pattern INSTAGRAM_USUARIO = Pattern.compile("^@?([A-Za-z0-9._]{1,30})$");
-    private static final Pattern INSTAGRAM_ENDERECO =
+    static final Pattern INSTAGRAM_USUARIO = Pattern.compile("^@?([A-Za-z0-9._]{1,30})$");
+    static final Pattern INSTAGRAM_ENDERECO =
             Pattern.compile("^(?i:(https?://)?(www\\.)?instagram\\.com/)([A-Za-z0-9._]{1,30})/?$");
     private static final Pattern LINKEDIN_USUARIO = Pattern.compile("^([A-Za-z0-9-]{1,100})$");
     private static final Pattern LINKEDIN_ENDERECO =
@@ -103,9 +103,9 @@ public record Contatos(
                 : new Contato(facebook, "facebook.com/" + facebook, "https://www.facebook.com/" + facebook);
     }
 
-    // ---------- regras de formato ----------
+    // ---------- regras de formato (também usadas pelos contatos do local) ----------
 
-    private static String normalizar(
+    static String normalizar(
             String texto, String campo, String codigo, Function<String, Resultado> regra, List<FalhaDeCampo> falhas) {
         if (texto == null || texto.isBlank()) {
             return null;
@@ -122,7 +122,7 @@ public record Contatos(
     }
 
     /** Valor normalizado; nulo quando inválido. {@code codigo} só para recusa diferente da de formato. */
-    private record Resultado(String valor, String codigo) {
+    record Resultado(String valor, String codigo) {
         static Resultado ok(String valor) {
             return new Resultado(valor, null);
         }
@@ -132,7 +132,7 @@ public record Contatos(
         }
     }
 
-    private static Resultado numero(String texto) {
+    static Resultado numero(String texto) {
         String digitos = texto.replaceAll("[\\s()\\-]", "");
         if (digitos.startsWith("+55")) {
             digitos = digitos.substring(3);
@@ -140,14 +140,14 @@ public record Contatos(
         return TELEFONE.matcher(digitos).matches() ? Resultado.ok(digitos) : Resultado.invalido();
     }
 
-    private static Resultado email(String texto) {
+    static Resultado email(String texto) {
         if (texto.length() > LIMITE_EMAIL) {
             return new Resultado(null, TEXTO_LONGO);
         }
         return EMAIL.matcher(texto).matches() ? Resultado.ok(texto) : Resultado.invalido();
     }
 
-    private static Resultado usuario(String texto, Pattern soUsuario, Pattern endereco) {
+    static Resultado usuario(String texto, Pattern soUsuario, Pattern endereco) {
         Matcher m = soUsuario.matcher(texto);
         if (m.matches()) {
             return Resultado.ok(m.group(1));
@@ -159,7 +159,7 @@ public record Contatos(
         return Resultado.invalido();
     }
 
-    private static String numeroFormatado(String digitos) {
+    static String numeroFormatado(String digitos) {
         String ddd = digitos.substring(0, 2);
         String resto = digitos.substring(2);
         int corte = resto.length() - 4;

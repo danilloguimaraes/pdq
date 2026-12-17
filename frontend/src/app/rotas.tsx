@@ -4,6 +4,8 @@ import { TelaInicio } from "../telas/t02-inicio/TelaInicio.tsx";
 import { TelaJogadores } from "../telas/t03-jogadores/TelaJogadores.tsx";
 import { TelaJogador } from "../telas/t04-jogador/TelaJogador.tsx";
 import { TelaNovoJogador } from "../telas/t04-jogador/TelaNovoJogador.tsx";
+import { TelaLocais } from "../telas/t05-locais/TelaLocais.tsx";
+import { TelaLocal } from "../telas/t05b-local/TelaLocal.tsx";
 import { Layout } from "./Layout.tsx";
 import { TelaPendente } from "./TelaPendente.tsx";
 
@@ -21,8 +23,8 @@ export const roteador = createBrowserRouter([
       { path: "jogadores/:id", element: <TelaJogador /> },
       { path: "jogadores/:id/cobrancas", element: <TelaPendente titulo="Cobranças do jogador" /> },
       { path: "jogadores/:id/presencas", element: <TelaPendente titulo="Presenças" /> },
-      { path: "configuracoes/locais", element: <TelaPendente titulo="Locais" /> },
-      { path: "configuracoes/locais/:id", element: <TelaPendente titulo="Local" /> },
+      { path: "configuracoes/locais", element: <TelaLocais /> },
+      { path: "configuracoes/locais/:id", element: <TelaLocal /> },
       { path: "configuracoes/valores", element: <TelaPendente titulo="Valores e dias de jogo" /> },
       { path: "jogos", element: <TelaPendente titulo="Jogos" /> },
       { path: "jogos/:id", element: <TelaPendente titulo="Jogo" /> },
