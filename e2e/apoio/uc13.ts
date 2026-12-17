@@ -192,7 +192,7 @@ export function linhaDeDestino(dialogo: Locator, jogador: string, jogo: string):
   return dialogo
     .getByRole("row")
     .filter({ hasText: descricaoDeDestino(jogador, jogo) })
-    .filter({ has: dialogo.getByLabel(TEXTOS.d03Parte, { exact: true }) });
+    .filter({ has: dialogo.page().getByLabel(TEXTOS.d03Parte, { exact: true }) });
 }
 
 /**
