@@ -27,7 +27,7 @@ Retenção:
 | Por quantidade: manter as 30 mais recentes | Simples. | Com a estação desligada em parte dos dias, 30 arquivos cobrem mais de 30 dias e a foto apagada continua nas cópias além do prazo. |
 
 ## Decisão
-- `infra/compose.yml`: serviço `banco`, `postgres:18`, volume `pdq-dados`, `127.0.0.1:5433:5432`, `restart: unless-stopped`, `env_file: ~/.config/pdq/pdq.env`.
+- `infra/compose.yml`: serviço `banco`, `postgres:18`, volume `pdq-dados`, `127.0.0.1:5434:5432`, `restart: unless-stopped`, `env_file: ~/.config/pdq/pdq.env`.
 - Aplicação: `bin/pdq servidor` (perfil `uso`), unidade `infra/systemd/pdq.service` (`systemd --user`).
 - Segredos: `~/.config/pdq/pdq.env` (0600) com `PDQ_BANCO_SENHA` e `PDQ_LLM_CHAVE`. O repositório traz só `infra/pdq.env.exemplo` sem valores.
 - Cópia: `bin/pdq-backup` roda `docker compose exec -T banco pg_dump -Fc` para `~/.local/share/pdq/backups/pdq-AAAAMMDD-HHMMSS.dump` (pasta 0700). Timer diário às 21h com `Persistent=true`.

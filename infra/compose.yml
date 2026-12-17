@@ -11,7 +11,7 @@ services:
       POSTGRES_USER: ${PDQ_BANCO_USUARIO:-pdq}
       POSTGRES_PASSWORD: ${PDQ_BANCO_SENHA:?defina PDQ_BANCO_SENHA em ~/.config/pdq/pdq.env}
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:${PDQ_BANCO_PORTA:-5434}:5432"
     volumes:
       - pdq-dados:/var/lib/postgresql
       - ./initdb:/docker-entrypoint-initdb.d:ro

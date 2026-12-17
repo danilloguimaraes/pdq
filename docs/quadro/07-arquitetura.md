@@ -228,7 +228,7 @@ O limite de 100 caracteres de LinkedIn e Facebook é técnico (premissa desta vo
 - **Sessão:** cookie `PDQSESSAO` `HttpOnly`, `SameSite=Strict`, caminho `/`. Expira após 8 h sem requisição, medida pelo relógio da aplicação (P-14, ADR-07). Logout invalida a sessão e a SPA limpa cache e rascunhos.
 - **Autorização:** usuário único. Toda rota `/api/**` exige sessão, salvo as de entrada (RNF-02), inclusive as de foto (RNF-20). Teste de integração percorre todas as rotas registradas.
 - **CSRF:** token em cookie `XSRF-TOKEN` e cabeçalho `X-XSRF-TOKEN` em toda operação que muda estado, inclusive envio de foto.
-- **Acesso só local (RNF-03):** servidor escuta em `127.0.0.1:8080`. Postgres publica só em `127.0.0.1:5433`. Filtro recusa cabeçalho `Host` diferente de `localhost:8080` e `127.0.0.1:8080` (421), contra DNS rebinding.
+- **Acesso só local (RNF-03):** servidor escuta em `127.0.0.1:8080`. Postgres publica só em `127.0.0.1:5434`. Filtro recusa cabeçalho `Host` diferente de `localhost:8080` e `127.0.0.1:8080` (421), contra DNS rebinding.
 - **Cache:** respostas `/api` com `Cache-Control: no-store` (CA-05), fotos incluídas: nada de foto fica no cache de disco do navegador depois do logout.
 - **Cabeçalhos (ADR-07):** `Content-Security-Policy: default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'` (nenhuma imagem ou script de fora; `blob:` só para a prévia local da foto escolhida). `Referrer-Policy: no-referrer`. `X-Content-Type-Options: nosniff`.
 - **Dados sensíveis:** nomes, valores, extratos, fotos e contatos ficam só no Postgres da estação e nas cópias em `~/.local/share/pdq/` (permissão 0700). Log sem nome de jogador, texto de lista, conteúdo de extrato, imagem, contato nem corpo de chamada ao LLM; só ids, tempos, contagens, tamanhos e códigos de erro.
@@ -242,7 +242,7 @@ O limite de 100 caracteres de LinkedIn e Facebook é técnico (premissa desta vo
 |---|---|---|
 | RNF-01 | Argon2id via Spring Security. Teste de integração lê a tabela `usuario` e confere formato `$argon2id$`, login certo e errado. | ADR-07 |
 | RNF-02 | Spring Security nega toda rota `/api/**` sem sessão (401). Catálogo `contratos/catalogo-rotas.json` + teste que compara com as rotas registradas e chama cada uma sem sessão. | ADR-07, ADR-10 |
-| RNF-03 | `server.address=127.0.0.1`, Postgres em `127.0.0.1:5433`, filtro de `Host`. CT-A142 tenta a partir de um contêiner na rede Docker. | ADR-07, ADR-08 |
+| RNF-03 | `server.address=127.0.0.1`, Postgres em `127.0.0.1:5434`, filtro de `Host`. CT-A142 tenta a partir de um contêiner na rede Docker. | ADR-07, ADR-08 |
 | RNF-04 | Porta `ServicoLlm` recebe só texto ou bytes do arquivo. Casamento de nomes local, sem LLM. Anthropic API sem uso para treino por padrão e retenção de até 30 dias. Teste com WireMock confere o corpo. | ADR-04, ADR-06 |
 | RNF-05 | Segredos em `~/.config/pdq/pdq.env` lido por variável de ambiente. `secretlint` no lint. | ADR-08 |
 | RNF-06 | `pg_dump -Fc` diário por `systemd --user` timer (`Persistent=true`). As fotos estão no banco e entram na mesma cópia. `bin/pdq-backup verificar` restaura em banco descartável, compara contagens de todas as tabelas e a soma de verificação das fotos. Teste de integração faz cópia e restauração com fotos. | ADR-08, ADR-11 |
@@ -265,14 +265,14 @@ O limite de 100 caracteres de LinkedIn e Facebook é técnico (premissa desta vo
 - **Onde roda:** estação Linux do organizador. Informado pelo orquestrador: JDK 17 (via SDKMAN) e Node 24 instalados. A fatia base instala o Java 21 Temurin pelo SDKMAN, no usuário, sem trocá-lo como padrão (`sdk install java <identificador 21-tem>`, identificador conferido com `sdk list java` e gravado em `.sdkmanrc`). Premissa não verificada: Docker Engine com Compose v2.
 - **Java 21 nos comandos:** `bin/java21 <comando>` define `JAVA_HOME` e `PATH` e executa o comando. Ordem de busca: `PDQ_JAVA_HOME`; depois `${SDKMAN_DIR:-~/.sdkman}/candidates/java/<versão de .sdkmanrc>`. Confere que `java -version` é 21; senão sai com 1 e a mensagem "Java 21 não encontrado. Rode: sdk env install". `bin/pdq`, `bin/pdq-backup` e as unidades `systemd` usam a mesma busca.
 - **Node 24:** `.nvmrc` com `24`, `engines.node` `^24` e `engine-strict=true` em `.npmrc`. Node de outra linha faz o `npm ci` falhar no começo do gate.
-- **Banco de uso:** `infra/compose.yml`, serviço `banco`, imagem `postgres:18`, volume nomeado `pdq-dados`, porta `127.0.0.1:5433:5432`, `restart: unless-stopped`, senha vinda de `~/.config/pdq/pdq.env`.
+- **Banco de uso:** `infra/compose.yml`, serviço `banco`, imagem `postgres:18`, volume nomeado `pdq-dados`, porta `127.0.0.1:5434:5432`, `restart: unless-stopped`, senha vinda de `~/.config/pdq/pdq.env`.
 - **Aplicação:** `bin/pdq servidor` roda `java -jar backend/target/pdq.jar` com perfil `uso`, pelo JDK 21. `infra/systemd/pdq.service` (unidade `--user`) sobe a aplicação no login. Endereço: `http://localhost:8080`.
 - **Envio de arquivos:** `spring.servlet.multipart.max-file-size=10MB` (extrato; a foto tem 5 MB conferidos na aplicação), `max-request-size=52MB` (até 10 fotos de 5 MB), `file-size-threshold=11MB` (nenhuma parte vai para arquivo temporário em disco; ADR-11).
 - **Primeira subida:** Flyway cria o esquema. `bin/pdq usuario criar --login <login>` cria o usuário. Depois, a migração (UC-15) e a primeira configuração de dias de jogo (UC-07; a migração não cria).
 - **Cópia:** `infra/systemd/pdq-backup.service` + `pdq-backup.timer` (diário, 21h, `Persistent=true`). Arquivos em `~/.local/share/pdq/backups/`, retenção de 30 dias por idade (ADR-08).
 - **Saídas da migração:** `~/.local/share/pdq/migracao/` por padrão (contêm nomes; fora do Git).
 - **Ambientes:**
-  - `uso`: estação, banco `pdq` na porta 5433, LLM real.
+  - `uso`: estação, banco `pdq` na porta 5434, LLM real.
   - `desenvolvimento`: `bin/java21 ./mvnw spring-boot:run` + `npm run dev -w frontend` (Vite com proxy para 8080), banco de desenvolvimento no mesmo Compose com outro nome (`pdq_dev`), LLM falso ou real por configuração.
   - `integracao`: Testcontainers (Postgres 18 descartável) + WireMock, dentro do Maven. Perfil `integracao` com limites do LLM de 2 s (lista) e 3 s (extrato).
   - `aceitacao`: `e2e/ambiente/compose.yml` (Postgres 18 em `127.0.0.1:55432`, `tmpfs`), LLM falso em `127.0.0.1:18081` (controle em 18082), aplicação de aceitação (`suporte-aceitacao/target/pdq-aceitacao.jar`) em `127.0.0.1:18080`, com limites do LLM de 5 s (lista) e 10 s (extrato).

@@ -8,7 +8,7 @@ spring:
     # Sem usuário em memória gerado pelo framework: usuários só na tabela usuario (RN-03, ADR-07).
     exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
   datasource:
-    url: ${PDQ_BANCO_URL:jdbc:postgresql://127.0.0.1:5433/pdq}
+    url: ${PDQ_BANCO_URL:jdbc:postgresql://127.0.0.1:5434/pdq}
     username: ${PDQ_BANCO_USUARIO:pdq}
     password: ${PDQ_BANCO_SENHA:}
   flyway:

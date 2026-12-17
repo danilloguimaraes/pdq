@@ -1,4 +1,4 @@
 # Perfil de desenvolvimento: banco pdq_dev no mesmo Compose (infra/compose.yml).
 spring:
   datasource:
-    url: ${PDQ_BANCO_URL:jdbc:postgresql://127.0.0.1:5433/pdq_dev}
+    url: ${PDQ_BANCO_URL:jdbc:postgresql://127.0.0.1:5434/pdq_dev}
