@@ -1,0 +1,9 @@
+# Perfil da aplicação de aceitação (ADR-10). Banco, porta e LLM falso vêm de e2e/ambiente/subir.ts.
+server:
+  address: 127.0.0.1
+  port: 18080
+pdq:
+  llm:
+    url-base: ${PDQ_LLM_URL_BASE:http://127.0.0.1:18081}
+    limite-lista: ${PDQ_LLM_LIMITE_LISTA:5s}
+    limite-extrato: ${PDQ_LLM_LIMITE_EXTRATO:10s}

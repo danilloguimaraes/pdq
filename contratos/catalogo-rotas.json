@@ -1,0 +1,973 @@
+{
+  "descricao": "Catálogo de telas da SPA e operações da API (07, Contratos; RNF-02, RNF-20). Fonte única de CT-A004, CT-A005 e CT-I001 a CT-I004. As rotas /__teste/* ficam fora.",
+  "convencoes": {
+    "rota": "Padrão de rota como registrado no servidor ({id}) ou na SPA (:id).",
+    "exemplo": "Caminho concreto para chamar a rota, com parâmetros de consulta quando há.",
+    "respostaSemSessao": "Status esperado sem sessão; null quando não se aplica (entrada).",
+    "corpos": "Corpos de exemplo. multipart: partes com nome; arquivo relativo a e2e/dados/ ou backend/src/test/resources/."
+  },
+  "telas": [
+    {
+      "tela": "T-01",
+      "rota": "/entrar",
+      "exemplo": "/entrar?retorno=%2F"
+    },
+    {
+      "tela": "T-02",
+      "rota": "/",
+      "exemplo": "/"
+    },
+    {
+      "tela": "T-03",
+      "rota": "/jogadores",
+      "exemplo": "/jogadores"
+    },
+    {
+      "tela": "T-03",
+      "rota": "/jogadores",
+      "exemplo": "/jogadores?comBeneficio=1"
+    },
+    {
+      "tela": "T-04",
+      "rota": "/jogadores/novo",
+      "exemplo": "/jogadores/novo"
+    },
+    {
+      "tela": "T-04",
+      "rota": "/jogadores/:id",
+      "exemplo": "/jogadores/1"
+    },
+    {
+      "tela": "T-05",
+      "rota": "/configuracoes/locais",
+      "exemplo": "/configuracoes/locais"
+    },
+    {
+      "tela": "T-05b",
+      "rota": "/configuracoes/locais/:id",
+      "exemplo": "/configuracoes/locais/1"
+    },
+    {
+      "tela": "T-06",
+      "rota": "/jogos",
+      "exemplo": "/jogos"
+    },
+    {
+      "tela": "T-08",
+      "rota": "/jogos/:id",
+      "exemplo": "/jogos/1"
+    },
+    {
+      "tela": "T-09",
+      "rota": "/jogos/:id/lista",
+      "exemplo": "/jogos/1/lista"
+    },
+    {
+      "tela": "T-10",
+      "rota": "/jogos/:id/lista/resumo",
+      "exemplo": "/jogos/1/lista/resumo"
+    },
+    {
+      "tela": "T-11",
+      "rota": "/configuracoes/valores",
+      "exemplo": "/configuracoes/valores"
+    },
+    {
+      "tela": "T-12",
+      "rota": "/mensalidades",
+      "exemplo": "/mensalidades"
+    },
+    {
+      "tela": "T-13",
+      "rota": "/cobrancas",
+      "exemplo": "/cobrancas"
+    },
+    {
+      "tela": "T-15",
+      "rota": "/jogadores/:id/cobrancas",
+      "exemplo": "/jogadores/1/cobrancas"
+    },
+    {
+      "tela": "T-16",
+      "rota": "/extratos",
+      "exemplo": "/extratos"
+    },
+    {
+      "tela": "T-17",
+      "rota": "/extratos/:id/conciliacao",
+      "exemplo": "/extratos/1/conciliacao"
+    },
+    {
+      "tela": "T-17",
+      "rota": "/extratos/:id/conciliacao",
+      "exemplo": "/extratos/1/conciliacao?pendentes=1"
+    },
+    {
+      "tela": "T-18",
+      "rota": "/extratos/:id/conciliacao/resumo",
+      "exemplo": "/extratos/1/conciliacao/resumo"
+    },
+    {
+      "tela": "T-19",
+      "rota": "/pendencias",
+      "exemplo": "/pendencias"
+    },
+    {
+      "tela": "T-20",
+      "rota": "/presencas",
+      "exemplo": "/presencas"
+    },
+    {
+      "tela": "T-20",
+      "rota": "/jogadores/:id/presencas",
+      "exemplo": "/jogadores/1/presencas"
+    }
+  ],
+  "operacoes": [
+    {
+      "contrato": "CT-API-01",
+      "metodo": "POST",
+      "rota": "/api/sessao",
+      "exemplo": "/api/sessao",
+      "respostaSemSessao": null,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "login": "organizador",
+            "senha": "senha-de-exemplo-123"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-02",
+      "metodo": "GET",
+      "rota": "/api/sessao",
+      "exemplo": "/api/sessao",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-03",
+      "metodo": "DELETE",
+      "rota": "/api/sessao",
+      "exemplo": "/api/sessao",
+      "respostaSemSessao": 204,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-04",
+      "metodo": "GET",
+      "rota": "/api/jogadores",
+      "exemplo": "/api/jogadores?busca=&situacao=ativos",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-05",
+      "metodo": "GET",
+      "rota": "/api/jogadores/{id}",
+      "exemplo": "/api/jogadores/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-06",
+      "metodo": "POST",
+      "rota": "/api/jogadores",
+      "exemplo": "/api/jogadores",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "nome": "Jogador Teste",
+            "tipo": "avulso",
+            "posicaoPadrao": null,
+            "convidanteId": null,
+            "apelidos": [],
+            "contatos": null,
+            "confirmar": false
+          }
+        },
+        {
+          "tipo": "multipart",
+          "partes": [
+            {
+              "nome": "dados",
+              "tipoMime": "application/json",
+              "exemplo": {
+                "nome": "Jogador Teste",
+                "tipo": "avulso",
+                "posicaoPadrao": null,
+                "convidanteId": null,
+                "apelidos": [],
+                "contatos": null,
+                "confirmar": false
+              }
+            },
+            {
+              "nome": "foto",
+              "arquivo": "imagens/exemplo.png",
+              "tipoMime": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-07",
+      "metodo": "PUT",
+      "rota": "/api/jogadores/{id}",
+      "exemplo": "/api/jogadores/1",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "nome": "Jogador Teste",
+            "tipo": "avulso",
+            "posicaoPadrao": null,
+            "convidanteId": null,
+            "confirmar": false
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-08",
+      "metodo": "POST",
+      "rota": "/api/jogadores/{id}/apelidos",
+      "exemplo": "/api/jogadores/1/apelidos",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "texto": "Apelido"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-09",
+      "metodo": "DELETE",
+      "rota": "/api/jogadores/{id}/apelidos/{apelidoId}",
+      "exemplo": "/api/jogadores/1/apelidos/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-10",
+      "metodo": "PUT",
+      "rota": "/api/jogadores/{id}/situacao",
+      "exemplo": "/api/jogadores/1/situacao",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "ativo": false
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-11",
+      "metodo": "DELETE",
+      "rota": "/api/jogadores/{id}",
+      "exemplo": "/api/jogadores/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-12",
+      "metodo": "GET",
+      "rota": "/api/locais",
+      "exemplo": "/api/locais",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-12",
+      "metodo": "POST",
+      "rota": "/api/locais",
+      "exemplo": "/api/locais",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "nome": "Arena Teste"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-12",
+      "metodo": "PUT",
+      "rota": "/api/locais/{id}",
+      "exemplo": "/api/locais/1",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "nome": "Arena Teste"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-12",
+      "metodo": "DELETE",
+      "rota": "/api/locais/{id}",
+      "exemplo": "/api/locais/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-13",
+      "metodo": "GET",
+      "rota": "/api/jogos",
+      "exemplo": "/api/jogos",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-14",
+      "metodo": "POST",
+      "rota": "/api/jogos",
+      "exemplo": "/api/jogos",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "data": "2026-12-17",
+            "localId": 1,
+            "contaNasPartidas": true,
+            "confirmar": false
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-15",
+      "metodo": "GET",
+      "rota": "/api/jogos/{id}",
+      "exemplo": "/api/jogos/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-16",
+      "metodo": "PUT",
+      "rota": "/api/jogos/{id}",
+      "exemplo": "/api/jogos/1",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "data": "2026-12-17",
+            "localId": 1,
+            "confirmar": false
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-17",
+      "metodo": "DELETE",
+      "rota": "/api/jogos/{id}",
+      "exemplo": "/api/jogos/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-18",
+      "metodo": "POST",
+      "rota": "/api/jogos/{id}/estruturacao",
+      "exemplo": "/api/jogos/1/estruturacao",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "texto": "01 - Naaldi"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-19",
+      "metodo": "POST",
+      "rota": "/api/casamentos",
+      "exemplo": "/api/casamentos",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "nomes": ["Naaldi"]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-20",
+      "metodo": "POST",
+      "rota": "/api/jogos/{id}/lista/previa",
+      "exemplo": "/api/jogos/1/lista/previa",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "texto": "01 - Naaldi",
+            "versaoAtualId": null,
+            "itens": [
+              {
+                "indice": 0,
+                "secao": "linha",
+                "numero": 1,
+                "nomeComoEscrito": "Naaldi",
+                "anotacao": null,
+                "situacao": "presente",
+                "jogador": {
+                  "id": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-21",
+      "metodo": "POST",
+      "rota": "/api/jogos/{id}/lista",
+      "exemplo": "/api/jogos/1/lista",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "texto": "01 - Naaldi",
+            "versaoAtualId": null,
+            "itens": [
+              {
+                "indice": 0,
+                "secao": "linha",
+                "numero": 1,
+                "nomeComoEscrito": "Naaldi",
+                "anotacao": null,
+                "situacao": "presente",
+                "jogador": {
+                  "id": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-22",
+      "metodo": "GET",
+      "rota": "/api/configuracoes-valor",
+      "exemplo": "/api/configuracoes-valor",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-22",
+      "metodo": "POST",
+      "rota": "/api/configuracoes-valor",
+      "exemplo": "/api/configuracoes-valor",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "tipo": "avulso",
+            "vigenteDesde": "2027-01-01",
+            "valorCentavos": 3000,
+            "diaVencimento": null
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-22",
+      "metodo": "PUT",
+      "rota": "/api/configuracoes-valor/{id}",
+      "exemplo": "/api/configuracoes-valor/1",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "tipo": "avulso",
+            "vigenteDesde": "2027-01-01",
+            "valorCentavos": 3000,
+            "diaVencimento": null
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-22",
+      "metodo": "DELETE",
+      "rota": "/api/configuracoes-valor/{id}",
+      "exemplo": "/api/configuracoes-valor/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-23",
+      "metodo": "GET",
+      "rota": "/api/mensalidades/previa",
+      "exemplo": "/api/mensalidades/previa?mes=2026-12",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-24",
+      "metodo": "POST",
+      "rota": "/api/mensalidades",
+      "exemplo": "/api/mensalidades",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "mes": "2026-12"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-25",
+      "metodo": "GET",
+      "rota": "/api/cobrancas/em-aberto",
+      "exemplo": "/api/cobrancas/em-aberto",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-26",
+      "metodo": "GET",
+      "rota": "/api/cobrancas/em-aberto/resumo",
+      "exemplo": "/api/cobrancas/em-aberto/resumo",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-27",
+      "metodo": "GET",
+      "rota": "/api/jogadores/{id}/cobrancas",
+      "exemplo": "/api/jogadores/1/cobrancas",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-28",
+      "metodo": "POST",
+      "rota": "/api/cobrancas/{id}/pagamentos",
+      "exemplo": "/api/cobrancas/1/pagamentos",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "data": "2026-12-16",
+            "valorCentavos": 2500,
+            "observacao": null
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-29",
+      "metodo": "DELETE",
+      "rota": "/api/cobrancas/{id}/pagamentos/{pagamentoId}",
+      "exemplo": "/api/cobrancas/1/pagamentos/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-30",
+      "metodo": "POST",
+      "rota": "/api/cobrancas/{id}/dispensa",
+      "exemplo": "/api/cobrancas/1/dispensa",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "motivo": "jogo cancelado"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-31",
+      "metodo": "GET",
+      "rota": "/api/pendencias",
+      "exemplo": "/api/pendencias?incluirResolvidas=false",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-31",
+      "metodo": "GET",
+      "rota": "/api/pendencias/contagem",
+      "exemplo": "/api/pendencias/contagem",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-32",
+      "metodo": "POST",
+      "rota": "/api/pendencias/{id}/resolucao",
+      "exemplo": "/api/pendencias/1/resolucao",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "resolucao": "manter",
+            "motivo": null,
+            "destinos": []
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-33",
+      "metodo": "GET",
+      "rota": "/api/extratos",
+      "exemplo": "/api/extratos",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-34",
+      "metodo": "POST",
+      "rota": "/api/extratos",
+      "exemplo": "/api/extratos",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "multipart",
+          "partes": [
+            {
+              "nome": "arquivo",
+              "arquivo": "extratos/exemplo.pdf",
+              "tipoMime": "application/pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-35",
+      "metodo": "GET",
+      "rota": "/api/extratos/{id}/arquivo",
+      "exemplo": "/api/extratos/1/arquivo",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-36",
+      "metodo": "POST",
+      "rota": "/api/extratos/{id}/leitura",
+      "exemplo": "/api/extratos/1/leitura",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-37",
+      "metodo": "GET",
+      "rota": "/api/extratos/{id}/conferencia",
+      "exemplo": "/api/extratos/1/conferencia?somentePendentes=false",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-38",
+      "metodo": "POST",
+      "rota": "/api/extratos/{id}/conciliacao/previa",
+      "exemplo": "/api/extratos/1/conciliacao/previa",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "entradas": [
+              {
+                "chave": "chave-exemplo",
+                "entradaId": null,
+                "decisao": "ignorar",
+                "corrigida": null,
+                "jogadorPagadorId": null,
+                "partes": [],
+                "motivoIgnorada": "exemplo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-39",
+      "metodo": "POST",
+      "rota": "/api/extratos/{id}/conciliacao",
+      "exemplo": "/api/extratos/1/conciliacao",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "entradas": [
+              {
+                "chave": "chave-exemplo",
+                "entradaId": null,
+                "decisao": "ignorar",
+                "corrigida": null,
+                "jogadorPagadorId": null,
+                "partes": [],
+                "motivoIgnorada": "exemplo"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-40",
+      "metodo": "GET",
+      "rota": "/api/jogadores/{id}/presencas",
+      "exemplo": "/api/jogadores/1/presencas",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-41",
+      "metodo": "PUT",
+      "rota": "/api/jogadores/{id}/foto",
+      "exemplo": "/api/jogadores/1/foto",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "multipart",
+          "partes": [
+            {
+              "nome": "arquivo",
+              "arquivo": "imagens/exemplo.png",
+              "tipoMime": "image/png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-42",
+      "metodo": "GET",
+      "rota": "/api/jogadores/{id}/foto",
+      "exemplo": "/api/jogadores/1/foto?tamanho=miniatura&v=1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-43",
+      "metodo": "DELETE",
+      "rota": "/api/jogadores/{id}/foto",
+      "exemplo": "/api/jogadores/1/foto",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-44",
+      "metodo": "PUT",
+      "rota": "/api/jogadores/{id}/contatos",
+      "exemplo": "/api/jogadores/1/contatos",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "telefone": null,
+            "email": null,
+            "whatsapp": null,
+            "instagram": null,
+            "linkedin": null,
+            "facebook": null
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-45",
+      "metodo": "GET",
+      "rota": "/api/locais/{id}",
+      "exemplo": "/api/locais/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-46",
+      "metodo": "PUT",
+      "rota": "/api/locais/{id}/perfil",
+      "exemplo": "/api/locais/1/perfil",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "nome": "Fair Play",
+            "endereco": null,
+            "contatos": {
+              "telefone": null,
+              "whatsapp": null,
+              "email": null,
+              "site": null,
+              "instagram": null
+            },
+            "observacoes": null
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-47",
+      "metodo": "POST",
+      "rota": "/api/locais/{id}/fotos",
+      "exemplo": "/api/locais/1/fotos",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "multipart",
+          "partes": [
+            {
+              "nome": "arquivos",
+              "arquivo": "imagens/exemplo.png",
+              "tipoMime": "image/png"
+            },
+            {
+              "nome": "legendas",
+              "tipoMime": "text/plain",
+              "exemplo": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-48",
+      "metodo": "GET",
+      "rota": "/api/locais/{id}/fotos/{fotoId}",
+      "exemplo": "/api/locais/1/fotos/1?tamanho=exibicao",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-49",
+      "metodo": "DELETE",
+      "rota": "/api/locais/{id}/fotos/{fotoId}",
+      "exemplo": "/api/locais/1/fotos/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-50",
+      "metodo": "PUT",
+      "rota": "/api/jogadores/{id}/beneficio",
+      "exemplo": "/api/jogadores/1/beneficio",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "percentual": 50,
+            "contribuicao": "Leva as bolas"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-51",
+      "metodo": "DELETE",
+      "rota": "/api/jogadores/{id}/beneficio",
+      "exemplo": "/api/jogadores/1/beneficio",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-52",
+      "metodo": "GET",
+      "rota": "/api/dias-de-jogo",
+      "exemplo": "/api/dias-de-jogo",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-52",
+      "metodo": "POST",
+      "rota": "/api/dias-de-jogo",
+      "exemplo": "/api/dias-de-jogo",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "vigenteDesde": "2027-01-01",
+            "dias": ["quinta"]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-52",
+      "metodo": "PUT",
+      "rota": "/api/dias-de-jogo/{id}",
+      "exemplo": "/api/dias-de-jogo/1",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "vigenteDesde": "2027-01-01",
+            "dias": ["quinta"]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-52",
+      "metodo": "DELETE",
+      "rota": "/api/dias-de-jogo/{id}",
+      "exemplo": "/api/dias-de-jogo/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-53",
+      "metodo": "PUT",
+      "rota": "/api/jogos/{id}/conta-nas-partidas",
+      "exemplo": "/api/jogos/1/conta-nas-partidas",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "contaNasPartidas": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Unidade systemd --user da aplicação (ADR-08).
+# Instalar: ln -s "$PWD/infra/systemd/pdq.service" ~/.config/systemd/user/ && systemctl --user enable --now pdq
+# WorkingDirectory deve apontar para a cópia do repositório na estação.
+[Unit]
+Description=pdq
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/workspace/danillo/pdq
+EnvironmentFile=%h/.config/pdq/pdq.env
+Environment=SPRING_PROFILES_ACTIVE=uso
+ExecStart=%h/workspace/danillo/pdq/bin/pdq servidor
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

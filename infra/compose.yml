@@ -1,0 +1,25 @@
+# Postgres 18 de uso e de desenvolvimento (ADR-08). Porta só em 127.0.0.1 (RNF-03).
+# Uso: docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml up -d
+# A senha vem de PDQ_BANCO_SENHA nesse arquivo; modelo em infra/pdq.env.exemplo.
+name: pdq
+services:
+  banco:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pdq
+      POSTGRES_USER: ${PDQ_BANCO_USUARIO:-pdq}
+      POSTGRES_PASSWORD: ${PDQ_BANCO_SENHA:?defina PDQ_BANCO_SENHA em ~/.config/pdq/pdq.env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pdq-dados:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d pdq"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pdq-dados:
+    name: pdq-dados

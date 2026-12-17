@@ -1,0 +1,39 @@
+# Dependências e saídas de build
+node_modules/
+target/
+dist/
+frontend/dist/
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+.mvn/wrapper/maven-wrapper.jar
+
+# Editores e sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Segredos e dados (RNF-05, RNF-20): nada de dado real no repositório
+*.env
+.env
+.env.*
+!*.env.exemplo
+dados/
+!e2e/dados/
+*.dump
+*.csv
+!backend/src/test/resources/**/*.csv
+!e2e/dados/**/*.csv
+
+# Imagens: só as sintéticas das pastas de teste (RNF-20)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.JPG
+*.JPEG
+*.PNG
+*.WEBP
+!backend/src/test/resources/imagens/**
+!e2e/dados/imagens/**

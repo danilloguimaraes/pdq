@@ -1,0 +1,7 @@
+# Perfil de integração (ADR-10, P-28): limites curtos do LLM. O banco vem do Testcontainers
+# (@ServiceConnection) e a URL do provedor aponta para o WireMock (ApoioIntegracao).
+pdq:
+  llm:
+    chave: chave-de-teste-integracao
+    limite-lista: 2s
+    limite-extrato: 3s

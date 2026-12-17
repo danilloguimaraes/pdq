@@ -1,0 +1,4 @@
+# Perfil de uso na estação (07, Implantação). Acesso só local (RNF-03).
+server:
+  address: 127.0.0.1
+  port: 8080

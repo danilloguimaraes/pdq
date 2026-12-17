@@ -1,0 +1,12 @@
+node_modules
+package-lock.json
+dist
+target
+backend
+suporte-aceitacao
+docs
+infra
+.mvn
+e2e/test-results
+e2e/playwright-report
+*.md

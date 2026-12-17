@@ -1,0 +1,18 @@
+# Postgres 18 da aceitação (ADR-10): só em 127.0.0.1, dados em tmpfs, separado do banco de uso.
+name: pdq-aceitacao
+services:
+  banco:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: pdq_teste
+      POSTGRES_USER: pdq_teste
+      POSTGRES_PASSWORD: pdq_teste
+    ports:
+      - "127.0.0.1:${PDQ_E2E_BANCO_PORTA:-55442}:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pdq_teste -d pdq_teste"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Ponto de entrada do pdq na estação.
+# Uso: bin/pdq servidor | usuario <ação> ... | migracao <ação> ...
+# Roda backend/target/pdq.jar com o JDK 21 (bin/java21) e o perfil "uso",
+# salvo quando SPRING_PROFILES_ACTIVE já vem definido.
+# Se PDQ_BANCO_URL não estiver definida, lê ${PDQ_ENV:-~/.config/pdq/pdq.env}.
+set -euo pipefail
+
+raiz="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+jar="${PDQ_JAR:-$raiz/backend/target/pdq.jar}"
+
+if [ "$#" -eq 0 ]; then
+  echo "uso: bin/pdq servidor | usuario <ação> ... | migracao <ação> ..." >&2
+  exit 2
+fi
+
+if [ -z "${PDQ_BANCO_URL:-}" ]; then
+  arquivo_env="${PDQ_ENV:-$HOME/.config/pdq/pdq.env}"
+  if [ -f "$arquivo_env" ]; then
+    set -a
+    # shellcheck disable=SC1090
+    . "$arquivo_env"
+    set +a
+  fi
+fi
+
+if [ ! -f "$jar" ]; then
+  echo "Arquivo $jar não encontrado. Rode: bin/java21 ./mvnw -B package -DskipTests" >&2
+  exit 1
+fi
+
+export SPRING_PROFILES_ACTIVE="${SPRING_PROFILES_ACTIVE:-uso}"
+exec "$raiz/bin/java21" java -jar "$jar" "$@"

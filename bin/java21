@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Executa um comando com o JDK 21 do projeto.
+# Busca: PDQ_JAVA_HOME; depois ${SDKMAN_DIR:-~/.sdkman}/candidates/java/<versão de .sdkmanrc>.
+# Uso: bin/java21 <comando> [argumentos...]
+set -euo pipefail
+
+raiz="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+achar_jdk() {
+  if [ -n "${PDQ_JAVA_HOME:-}" ]; then
+    printf '%s' "$PDQ_JAVA_HOME"
+    return
+  fi
+  local versao=""
+  if [ -f "$raiz/.sdkmanrc" ]; then
+    versao="$(sed -n 's/^java=//p' "$raiz/.sdkmanrc" | tr -d '[:space:]')"
+  fi
+  [ -n "$versao" ] || return 0
+  printf '%s' "${SDKMAN_DIR:-$HOME/.sdkman}/candidates/java/$versao"
+}
+
+jdk="$(achar_jdk)"
+if [ -z "$jdk" ] || [ ! -x "$jdk/bin/java" ]; then
+  echo "Java 21 não encontrado. Rode: sdk env install" >&2
+  exit 1
+fi
+
+versao_java="$("$jdk/bin/java" -XshowSettings:properties -version 2>&1 | sed -n 's/^ *java.specification.version = //p')"
+if [ "$versao_java" != "21" ]; then
+  echo "Java 21 não encontrado. Rode: sdk env install" >&2
+  exit 1
+fi
+
+export JAVA_HOME="$jdk"
+export PATH="$JAVA_HOME/bin:$PATH"
+
+if [ "$#" -eq 0 ]; then
+  exec "$JAVA_HOME/bin/java" -version
+fi
+exec "$@"
