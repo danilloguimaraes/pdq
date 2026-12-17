@@ -1276,3 +1276,17 @@ details.grupo-recolhivel > .conteudo {
   background: var(--cor-primaria-clara);
   outline: none;
 }
+
+/* T-20: jogadores encontrados na busca, abaixo do campo Jogador. */
+.campo .sugestoes {
+  margin: var(--esp-2) 0 0;
+  padding: var(--esp-2) var(--esp-3);
+}
+.campo .sugestoes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.campo .sugestoes li + li {
+  margin-top: var(--esp-1);
+}

@@ -14,6 +14,7 @@ import { TelaValores } from "../telas/t11-valores/TelaValores.tsx";
 import { TelaMensalidades } from "../telas/t12-mensalidades/TelaMensalidades.tsx";
 import { TelaCobrancas } from "../telas/t13-cobrancas/TelaCobrancas.tsx";
 import { TelaCobrancasDoJogador } from "../telas/t15-cobrancas-jogador/TelaCobrancasDoJogador.tsx";
+import { TelaPresencas } from "../telas/t20-presencas/TelaPresencas.tsx";
 import { Layout } from "./Layout.tsx";
 import { TelaPendente } from "./TelaPendente.tsx";
 
@@ -30,7 +31,7 @@ export const roteador = createBrowserRouter([
       { path: "jogadores/novo", element: <TelaNovoJogador /> },
       { path: "jogadores/:id", element: <TelaJogador /> },
       { path: "jogadores/:id/cobrancas", element: <TelaCobrancasDoJogador /> },
-      { path: "jogadores/:id/presencas", element: <TelaPendente titulo="Presenças" /> },
+      { path: "jogadores/:id/presencas", element: <TelaPresencas /> },
       { path: "configuracoes/locais", element: <TelaLocais /> },
       { path: "configuracoes/locais/:id", element: <TelaLocal /> },
       { path: "configuracoes/valores", element: <TelaValores /> },
@@ -50,7 +51,7 @@ export const roteador = createBrowserRouter([
         element: <TelaPendente titulo="Resumo da conciliação" />,
       },
       { path: "pendencias", element: <TelaPendente titulo="Pendências" /> },
-      { path: "presencas", element: <TelaPendente titulo="Presenças" /> },
+      { path: "presencas", element: <TelaPresencas /> },
       { path: "*", element: <TelaPendente titulo="Página não encontrada" /> },
     ],
   },
