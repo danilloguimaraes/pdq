@@ -40,8 +40,9 @@ Revisão:
 | `convidante_linha` | linha do convidante na exportação | sim |
 | `convidante_nome` | nome proposto do convidante, para leitura | sim |
 | `sinalizacao` | `convidante_nao_encontrado`, `convidante_ambiguo`, `separacao_a_confirmar` (texto com mais de uma parte e sem palavra de convite, como "DAVI - GREGORY"), `gk_com_posicao_l`, separados por vírgula, ou vazio | não |
+| `origem` | de onde o jogador foi captado (RN-86): `Appito` quando o texto traz "APPITO" (a palavra sai do nome), senão vazio. Última coluna e opcional na leitura: arquivo sem ela vale como sem origem; vazio = sem origem | sim |
 
-Na carga, o convidante é resolvido por `convidante_linha`; se vazia e `convidante_nome` preenchido, pela chave de nome entre os nomes da revisão, e precisa dar exatamente um. Erros de E5 apontam a linha e o motivo: `convidante_inexistente`, `convidante_ambiguo`, `nome_vazio`, `linha_inexistente`, `linha_repetida`, `posicao_invalida`.
+Na carga, o convidante é resolvido por `convidante_linha`; se vazia e `convidante_nome` preenchido, pela chave de nome entre os nomes da revisão, e precisa dar exatamente um. Erros de E5 apontam a linha e o motivo: `convidante_inexistente`, `convidante_ambiguo`, `nome_vazio`, `linha_inexistente`, `linha_repetida`, `posicao_invalida`, `origem_longa` (origem acima de 100 caracteres depois de aparar). A carga grava a origem aparada em `jogador.origem`.
 
 **Jogos migrados:** origem `migracao`, situação `conferido`, `conta_nas_partidas` nulo (conta sempre no N, INV-49, INV-50), nunca partida avulsa (INV-48).
 
