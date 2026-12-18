@@ -28,12 +28,20 @@ public final class ValidacaoDaRevisao {
     public static final String POSICAO_INVALIDA = "posicao_invalida";
     /** Linha de jogador da exportação que não está na revisão: sem ela o jogador e as marcas ficariam de fora. */
     public static final String LINHA_AUSENTE = "linha_ausente";
+    /** Origem acima do máximo da coluna {@code jogador.origem} (07, Modelo de dados). */
+    public static final String ORIGEM_LONGA = "origem_longa";
+
+    static final int ORIGEM_MAXIMO = 100;
 
     private static final Pattern ESPACOS = Pattern.compile("\\s+");
     private static final Pattern NUMERO = Pattern.compile("\\d{1,9}");
 
-    /** Posição padrão do jogador (07, Modelo de dados): {@code goleiro}, {@code linha} ou nula. */
-    public record JogadorRevisado(LinhaDeJogador daAba, String nome, String posicaoPadrao, Integer convidanteLinha) {}
+    /**
+     * Posição padrão do jogador (07, Modelo de dados): {@code goleiro}, {@code linha} ou nula. {@code origem}: aparada,
+     * nula quando vazia.
+     */
+    public record JogadorRevisado(
+            LinhaDeJogador daAba, String nome, String posicaoPadrao, Integer convidanteLinha, String origem) {}
 
     /** Erro de E5: linha (texto da coluna {@code linha}) e motivo. */
     public record Erro(String linha, String motivo) {
@@ -125,7 +133,16 @@ public final class ValidacaoDaRevisao {
                     convidante = achados.get(0);
                 }
             }
-            jogadores.add(new JogadorRevisado(exportacao.naLinha(numero).orElseThrow(), nome, posicao, convidante));
+            String origem = ESPACOS.matcher(linha.origem()).replaceAll(" ").strip();
+            if (origem.length() > ORIGEM_MAXIMO) {
+                erros.add(new Erro(String.valueOf(numero), ORIGEM_LONGA));
+            }
+            jogadores.add(new JogadorRevisado(
+                    exportacao.naLinha(numero).orElseThrow(),
+                    nome,
+                    posicao,
+                    convidante,
+                    origem.isEmpty() ? null : origem));
         }
         if (!erros.isEmpty()) {
             List<Erro> ordenados = new ArrayList<>(erros);

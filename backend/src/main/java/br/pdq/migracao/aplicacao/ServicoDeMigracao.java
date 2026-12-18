@@ -70,11 +70,11 @@ public class ServicoDeMigracao {
             localPorChave.put(e.getKey(), repositorio.inserirLocal(nome, e.getKey()));
         }
 
-        // Jogadores, todos avulsos e ativos (RN-67), e o primeiro apelido.
+        // Jogadores, todos avulsos e ativos (RN-67), com a origem da revisão, e o primeiro apelido.
         Map<Integer, Long> jogadorDaLinha = new HashMap<>();
         for (JogadorRevisado jogador : jogadores) {
-            long id =
-                    repositorio.inserirJogador(jogador.nome(), ChaveDeNome.de(jogador.nome()), jogador.posicaoPadrao());
+            long id = repositorio.inserirJogador(
+                    jogador.nome(), ChaveDeNome.de(jogador.nome()), jogador.posicaoPadrao(), jogador.origem());
             jogadorDaLinha.put(jogador.daAba().linha(), id);
             String texto = jogador.daAba().texto();
             repositorio.inserirApelido(id, texto, ChaveDeNome.de(texto));

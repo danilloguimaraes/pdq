@@ -84,4 +84,21 @@ class SeparacaoDeNomesTest {
         assertThat(linhas).extracting(LinhaDaRevisao::sinalizacao).containsOnly("");
         assertThat(linhas).extracting(LinhaDaRevisao::convidanteLinha).containsOnly("");
     }
+
+    @Test
+    void appitoNoTextoPropoeAOrigemAppito() {
+        List<LinhaDaRevisao> linhas = propor(
+                "GUSTAVO RODRIGUES (APPITO)", "JOSUE - APPITO", "rodrigo appito", "LUCAS - AMIGO JOSUE - APPITO");
+
+        assertThat(linhas).extracting(LinhaDaRevisao::origem).containsOnly(SeparacaoDeNomes.ORIGEM_APPITO);
+        assertThat(linhas.get(3).nome()).isEqualTo("Lucas");
+        assertThat(linhas.get(3).convidanteLinha()).isEqualTo("7");
+    }
+
+    @Test
+    void textoSemAppitoFicaSemOrigem() {
+        List<LinhaDaRevisao> linhas = propor("ANDRE TOME", "JARDEL - GK - AMIGO ANDRE TOME GK", "PAPITO", "APPITOS");
+
+        assertThat(linhas).extracting(LinhaDaRevisao::origem).containsOnly("");
+    }
 }

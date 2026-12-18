@@ -64,12 +64,13 @@ public class RepositorioDaMigracao {
                 .single();
     }
 
-    public long inserirJogador(String nome, String chave, String posicaoPadrao) {
+    public long inserirJogador(String nome, String chave, String posicaoPadrao, String origem) {
         return jdbc.sql("""
-                        insert into jogador (nome, nome_chave, tipo, posicao_padrao, ativo)
-                        values (:nome, :chave, 'avulso', :posicao, true)
+                        insert into jogador (nome, nome_chave, tipo, posicao_padrao, ativo, origem)
+                        values (:nome, :chave, 'avulso', :posicao, true, :origem)
                         returning id
                         """)
+                .param("origem", origem)
                 .param("nome", nome)
                 .param("chave", chave)
                 .param("posicao", posicaoPadrao)

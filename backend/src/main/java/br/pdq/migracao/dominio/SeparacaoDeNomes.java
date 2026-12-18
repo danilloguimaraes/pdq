@@ -40,17 +40,25 @@ public final class SeparacaoDeNomes {
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
 
     /**
-     * "APPITO" só indica de onde o jogador foi captado (decisão do Danillo): sai do nome e não é convidante. O texto
-     * original continua guardado como apelido de origem migração.
+     * "APPITO" só indica de onde o jogador foi captado (decisão do Danillo): sai do nome, não é convidante e vira a
+     * origem {@link #ORIGEM_APPITO}. O texto original continua guardado como apelido de origem migração.
      */
     private static final Pattern ORIGEM_DE_CAPTACAO = Pattern.compile(
             "(?<![\\p{L}\\p{N}])appito(?![\\p{L}\\p{N}])", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+    /** Origem proposta quando o texto traz "APPITO". */
+    public static final String ORIGEM_APPITO = "Appito";
 
     private static final Pattern ESPACOS = Pattern.compile("\\s+");
     private static final Set<String> PARTICULAS = Set.of("de", "da", "do", "das", "dos", "e");
 
     /** Partes achadas no texto, antes de procurar o convidante entre os outros jogadores. */
     record Partes(String nome, String convidante, boolean goleiro, List<String> extras) {}
+
+    /** Origem de captação proposta pelo texto: "Appito" quando ele traz a palavra, vazia sem ela. */
+    static String origem(String texto) {
+        return ORIGEM_DE_CAPTACAO.matcher(texto).find() ? ORIGEM_APPITO : "";
+    }
 
     private SeparacaoDeNomes() {}
 
@@ -104,7 +112,8 @@ public final class SeparacaoDeNomes {
                     posicao,
                     convidanteLinha,
                     convidanteNome,
-                    String.join(",", sinalizacoes)));
+                    String.join(",", sinalizacoes),
+                    origem(jogador.texto())));
         }
         return linhas;
     }

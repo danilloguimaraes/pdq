@@ -7,7 +7,8 @@ import java.util.Locale;
 /**
  * Arquivo de revisão (S-02, ADR-09): {@code ;}, UTF-8 com BOM, uma linha por jogador da aba, colunas de
  * {@link LinhaDaRevisao#COLUNAS}. Na leitura, as colunas são achadas pelo cabeçalho e o separador pelo conteúdo, porque
- * o editor de planilha pode regravar com vírgula.
+ * o editor de planilha pode regravar com vírgula. Coluna opcional ausente ({@code texto_original}, {@code sinalizacao},
+ * {@code origem}) vale como vazia.
  */
 public final class ArquivoDeRevisao {
 
@@ -63,7 +64,8 @@ public final class ArquivoDeRevisao {
                     campo(registro, cabecalho, "posicao"),
                     campo(registro, cabecalho, "convidante_linha"),
                     campo(registro, cabecalho, "convidante_nome"),
-                    campo(registro, cabecalho, "sinalizacao")));
+                    campo(registro, cabecalho, "sinalizacao"),
+                    campo(registro, cabecalho, "origem")));
         }
         return new Leitura(linhas, null);
     }
