@@ -45,6 +45,7 @@ export function TelaNovoJogador() {
     tipo: "avulso",
     posicaoPadrao: null,
     convidante: null,
+    origem: "",
   });
   const [foto, setFoto] = useState<File | null>(null);
   const [contatos, setContatos] = useState<TextosDeContatos>(CONTATOS_VAZIOS);
@@ -69,6 +70,7 @@ export function TelaNovoJogador() {
       tipo: dados.tipo,
       posicaoPadrao: dados.posicaoPadrao,
       convidanteId: dados.convidante?.id ?? null,
+      origem: dados.origem,
       apelidos,
       contatos: temContato ? contatos : null,
       confirmar,
@@ -140,6 +142,7 @@ export function TelaNovoJogador() {
             aoMudar={setDados}
             erroNome={erros.nome}
             erroConvidante={erros.convidante}
+            erroOrigem={erros.origem}
           />
           <CampoDeArquivo
             rotulo={T.foto}

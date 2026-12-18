@@ -6,6 +6,7 @@ import { CONTATO_INVALIDO, TEXTOS_JOGADOR as T } from "./textos.ts";
 export interface ErrosDoFormulario {
   nome?: string;
   convidante?: string;
+  origem?: string;
   apelido?: string;
   foto?: string;
   contatos: Partial<Record<CampoDeContato, string>>;
@@ -48,6 +49,9 @@ export function errosDeCampo(erro: unknown): ErrosDoFormulario | null {
     } else if (campo === "convidanteId") {
       erros.convidante =
         codigo === "convidante_proprio" ? T.convidanteIgual : T.convidanteInexistente;
+      algum = true;
+    } else if (campo === "origem") {
+      erros.origem = T.origemLonga;
       algum = true;
     } else if (campo.startsWith("apelidos")) {
       erros.apelido = T.apelidoRepetido;

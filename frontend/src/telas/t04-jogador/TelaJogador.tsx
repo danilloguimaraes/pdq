@@ -44,6 +44,7 @@ function valoresDe(jogador: Jogador): ValoresDosDados {
     tipo: jogador.tipo,
     posicaoPadrao: jogador.posicaoPadrao,
     convidante: jogador.convidante,
+    origem: jogador.origem ?? "",
   };
 }
 
@@ -76,6 +77,7 @@ function CartaoDados({
         tipo: valores.tipo,
         posicaoPadrao: valores.posicaoPadrao,
         convidanteId: valores.convidante?.id ?? null,
+        origem: valores.origem,
         confirmar,
       });
       setConfirmarNome(false);
@@ -117,6 +119,7 @@ function CartaoDados({
         aoMudar={setValores}
         erroNome={erros.nome}
         erroConvidante={erros.convidante}
+        erroOrigem={erros.origem}
       />
       {valores.tipo !== jogador.tipo && (
         <div className="msg info" role="status">
@@ -329,6 +332,7 @@ function Perfil({ jogador }: { jogador: Jogador }) {
               {" · "}
               {textoDoTipo(jogador.tipo)} · {textoDaPosicao(jogador.posicaoPadrao)}
             </p>
+            {jogador.origem !== null && <p className="sub">{T.origemNaFicha(jogador.origem)}</p>}
             <div className="acoes" style={{ marginTop: "4px" }}>
               <button
                 className="btn link peq"

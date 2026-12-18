@@ -1,4 +1,4 @@
-// Campos do cartão Dados de T-04 (cadastro e edição): nome, tipo, posição padrão e convidante (RN-04 a RN-07).
+// Campos do cartão Dados de T-04 (cadastro e edição): nome, tipo, posição padrão, convidante (RN-04 a RN-07) e origem.
 import { useId } from "react";
 import type { Posicao, Referencia, TipoDeJogador } from "../../api/jogadores.ts";
 import { CampoDeTexto } from "../../componentes/CampoDeTexto.tsx";
@@ -10,6 +10,8 @@ export interface ValoresDosDados {
   tipo: TipoDeJogador;
   posicaoPadrao: Posicao | null;
   convidante: Referencia | null;
+  /** Texto livre e opcional; vazio = sem origem. */
+  origem: string;
 }
 
 interface Propriedades {
@@ -17,6 +19,7 @@ interface Propriedades {
   aoMudar: (valores: ValoresDosDados) => void;
   erroNome?: string | undefined;
   erroConvidante?: string | undefined;
+  erroOrigem?: string | undefined;
   cadastro: boolean;
 }
 
@@ -25,6 +28,7 @@ export function CamposDeDados({
   aoMudar,
   erroNome,
   erroConvidante,
+  erroOrigem,
   cadastro,
 }: Propriedades) {
   const idPosicao = useId();
@@ -88,6 +92,15 @@ export function CamposDeDados({
         erro={erroConvidante}
         aoEscolher={(convidante) => {
           aoMudar({ ...valores, convidante });
+        }}
+      />
+      <CampoDeTexto
+        rotulo={T.origemDoJogador}
+        valor={valores.origem}
+        ajuda={T.ajudaOrigem}
+        erro={erroOrigem}
+        aoMudar={(origem) => {
+          aoMudar({ ...valores, origem });
         }}
       />
     </>

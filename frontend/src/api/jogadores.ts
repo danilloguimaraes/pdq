@@ -65,6 +65,8 @@ export interface JogadorNaLista {
   posicaoPadrao: Posicao | null;
   convidante: Referencia | null;
   ativo: boolean;
+  /** De onde o jogador foi captado (ex.: Appito); nula quando não há. */
+  origem: string | null;
   apelidos: Apelido[];
   beneficio: BeneficioNaLista | null;
 }
@@ -86,6 +88,7 @@ export interface Jogador {
   posicaoPadrao: Posicao | null;
   convidante: Referencia | null;
   ativo: boolean;
+  origem: string | null;
   apelidos: Apelido[];
   beneficio: Beneficio | null;
   contatos: ContatosNaTela;
@@ -102,6 +105,8 @@ export interface DadosDoJogador {
   tipo: TipoDeJogador;
   posicaoPadrao: Posicao | null;
   convidanteId: number | null;
+  /** Aparada pela API; vazia ou nula apaga. */
+  origem: string | null;
   confirmar: boolean;
 }
 
