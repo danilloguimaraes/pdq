@@ -40,7 +40,8 @@ class DadosPessoaisJogadorIT extends BaseJogadorIntegracao {
             "contato_instagram",
             "contato_linkedin",
             "contato_facebook",
-            "criado_em");
+            "criado_em",
+            "origem");
 
     private static final List<String> COLUNAS_JOGADOR_FOTO = List.of(
             "id",

@@ -29,19 +29,32 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.exc.MismatchedInputException;
 
 /** Jogadores e apelidos (UC-02): CT-API-04 a CT-API-11 e CT-API-44. A foto fica em {@link ControladorDeFotoDoJogador}. */
 @RestController
 @RequestMapping("/api/jogadores")
 class ControladorDeJogadores {
 
-    /** Corpo de CT-API-06 e CT-API-07. Campos fora do contrato são ignorados (ex.: foto e contatos no PUT). */
+    /**
+     * Corpo de CT-API-06 e CT-API-07. Campos fora do contrato são ignorados (ex.: foto e contatos no PUT). {@code origem}
+     * é opcional: ausente no PUT mantém a gravada; nula ou vazia apaga.
+     */
     @JsonIgnoreProperties(ignoreUnknown = true)
     record PedidoDoJogador(
             String nome,
             String tipo,
             String posicaoPadrao,
             Long convidanteId,
+
+            @JsonDeserialize(using = LeitorDeTextoInformado.class)
+            TextoInformado origem,
+
             List<String> apelidos,
             PedidoDeContatos contatos,
             Boolean confirmar) {
@@ -52,9 +65,36 @@ class ControladorDeJogadores {
                     tipo,
                     posicaoPadrao,
                     convidanteId,
+                    origem == null ? null : origem.valor(),
+                    origem != null,
                     comApelidosEContatos ? apelidos : null,
                     comApelidosEContatos && contatos != null ? contatos.textos() : null,
                     confirmar);
+        }
+    }
+
+    /** Texto que veio no corpo, mesmo nulo; o campo ausente fica {@code null} no pedido. */
+    record TextoInformado(String valor) {}
+
+    /** Lê texto ou {@code null}; outro tipo é formato inválido (400). */
+    static final class LeitorDeTextoInformado extends ValueDeserializer<TextoInformado> {
+
+        @Override
+        public TextoInformado deserialize(JsonParser p, DeserializationContext ctxt) {
+            if (p.currentToken() == JsonToken.VALUE_STRING) {
+                return new TextoInformado(p.getString());
+            }
+            throw MismatchedInputException.from(p, TextoInformado.class, "Esperado um texto.");
+        }
+
+        @Override
+        public TextoInformado getNullValue(DeserializationContext ctxt) {
+            return new TextoInformado(null);
+        }
+
+        @Override
+        public Object getAbsentValue(DeserializationContext ctxt) {
+            return null;
         }
     }
 

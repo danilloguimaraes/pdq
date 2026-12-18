@@ -42,7 +42,7 @@ public final class VistasDeJogador {
         }
     }
 
-    /** Item de CT-API-04. Contatos não aparecem na lista. */
+    /** Item de CT-API-04. Contatos não aparecem na lista. {@code origem}: de onde o jogador foi captado, ou nula. */
     public record JogadorNaLista(
             long id,
             String nome,
@@ -52,6 +52,7 @@ public final class VistasDeJogador {
             String posicaoPadrao,
             Referencia convidante,
             boolean ativo,
+            String origem,
             List<Apelido> apelidos,
             BeneficioNaLista beneficio) {}
 
@@ -65,6 +66,7 @@ public final class VistasDeJogador {
             String posicaoPadrao,
             Referencia convidante,
             boolean ativo,
+            String origem,
             List<Apelido> apelidos,
             Beneficio beneficio,
             ContatosNaTela contatos) {}
@@ -102,6 +104,7 @@ public final class VistasDeJogador {
                 l.posicaoPadrao(),
                 convidante(l),
                 l.ativo(),
+                l.origem(),
                 apelidos(l.id(), apelidos),
                 l.beneficioPercentual() == null
                         ? null
@@ -118,6 +121,7 @@ public final class VistasDeJogador {
                 l.posicaoPadrao(),
                 convidante(l),
                 l.ativo(),
+                l.origem(),
                 apelidos(l.id(), apelidos),
                 l.beneficioPercentual() == null
                         ? null

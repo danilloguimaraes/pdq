@@ -40,12 +40,20 @@ public class ServicoDeJogadores {
     private static final String CORRIJA = "Corrija os campos marcados. Nada foi salvo.";
     private static final String ORIGEM_CADASTRO = "cadastro";
 
-    /** Dados do formulário de T-04 (CT-API-06 e CT-API-07). {@code apelidos} e {@code contatos} só no cadastro. */
+    /** Máximo da origem depois de aparada (07, Modelo de dados). */
+    public static final int ORIGEM_MAXIMO = 100;
+
+    /**
+     * Dados do formulário de T-04 (CT-API-06 e CT-API-07). {@code apelidos} e {@code contatos} só no cadastro.
+     * {@code origemInformada} falso (campo ausente) mantém a origem gravada na alteração.
+     */
     public record DadosDoJogador(
             String nome,
             String tipo,
             String posicaoPadrao,
             Long convidanteId,
+            String origem,
+            boolean origemInformada,
             List<String> apelidos,
             TextosDeContatos contatos,
             Boolean confirmar) {}
@@ -67,7 +75,8 @@ public class ServicoDeJogadores {
 
     public record ContatosDefinidos(ContatosNaTela contatos) {}
 
-    private record DadosValidos(String nome, String nomeChave, String tipo, String posicaoPadrao, Long convidanteId) {}
+    private record DadosValidos(
+            String nome, String nomeChave, String tipo, String posicaoPadrao, Long convidanteId, String origem) {}
 
     private final RepositorioDeJogadores jogadores;
     private final RepositorioDeFotosDeJogador fotos;
@@ -133,6 +142,7 @@ public class ServicoDeJogadores {
                     validos.tipo(),
                     validos.posicaoPadrao(),
                     validos.convidanteId(),
+                    validos.origem(),
                     gravar);
             for (String apelido : apelidos) {
                 jogadores.inserirApelido(novo, apelido, ChaveDeNome.de(apelido), ORIGEM_CADASTRO);
@@ -145,7 +155,7 @@ public class ServicoDeJogadores {
         return new Cadastro(consulta.ver(id), avisos);
     }
 
-    /** CT-API-07: só nome, tipo, posição padrão e convidante. Mudar o tipo não toca cobrança (RN-05). */
+    /** CT-API-07: só nome, tipo, posição padrão, convidante e origem. Mudar o tipo não toca cobrança (RN-05). */
     public Jogador alterar(long id, DadosDoJogador dados) {
         exigirJogador(id);
         List<Problema.Campo> campos = new ArrayList<>();
@@ -160,7 +170,9 @@ public class ServicoDeJogadores {
                 validos.nomeChave(),
                 validos.tipo(),
                 validos.posicaoPadrao(),
-                validos.convidanteId()));
+                validos.convidanteId(),
+                dados.origemInformada(),
+                validos.origem()));
         if (alterados == 0) {
             throw naoEncontrado();
         }
@@ -287,7 +299,13 @@ public class ServicoDeJogadores {
                 campos.add(new Problema.Campo("convidanteId", "convidante_inexistente"));
             }
         }
-        return new DadosValidos(nome, nomeChave, tipo, posicao, convidante);
+        String origem = dados.origem() == null || dados.origem().isBlank()
+                ? null
+                : dados.origem().strip();
+        if (origem != null && origem.length() > ORIGEM_MAXIMO) {
+            campos.add(new Problema.Campo("origem", Contatos.TEXTO_LONGO));
+        }
+        return new DadosValidos(nome, nomeChave, tipo, posicao, convidante, origem);
     }
 
     private static List<String> apelidosDoCadastro(List<String> textos, List<Problema.Campo> campos) {

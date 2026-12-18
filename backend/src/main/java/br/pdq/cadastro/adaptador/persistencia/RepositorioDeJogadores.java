@@ -27,6 +27,7 @@ public class RepositorioDeJogadores {
             Long convidanteId,
             String convidanteNome,
             boolean ativo,
+            String origem,
             Contatos contatos,
             Long fotoVersao,
             Integer fotoLargura,
@@ -41,7 +42,7 @@ public class RepositorioDeJogadores {
     public record Dono(long id, String nome) {}
 
     private static final String SELECAO = """
-            select j.id, j.nome, j.tipo, j.posicao_padrao, j.ativo, j.convidante_id, c.nome as convidante_nome,
+            select j.id, j.nome, j.tipo, j.posicao_padrao, j.ativo, j.origem, j.convidante_id, c.nome as convidante_nome,
                    j.contato_telefone, j.contato_email, j.contato_whatsapp, j.contato_instagram,
                    j.contato_linkedin, j.contato_facebook,
                    f.id as foto_id, f.largura as foto_largura, f.altura as foto_altura,
@@ -173,14 +174,27 @@ public class RepositorioDeJogadores {
 
     public long inserir(
             String nome, String nomeChave, String tipo, String posicaoPadrao, Long convidanteId, Contatos c) {
+        return inserir(nome, nomeChave, tipo, posicaoPadrao, convidanteId, null, c);
+    }
+
+    /** @param origem de onde o jogador foi captado, já aparada; nula quando não há */
+    public long inserir(
+            String nome,
+            String nomeChave,
+            String tipo,
+            String posicaoPadrao,
+            Long convidanteId,
+            String origem,
+            Contatos c) {
         return jdbc.sql("""
-                        insert into jogador (nome, nome_chave, tipo, posicao_padrao, convidante_id, ativo,
+                        insert into jogador (nome, nome_chave, tipo, posicao_padrao, convidante_id, ativo, origem,
                                              contato_telefone, contato_email, contato_whatsapp, contato_instagram,
                                              contato_linkedin, contato_facebook)
-                        values (:nome, :chave, :tipo, :posicao, :convidante, true,
+                        values (:nome, :chave, :tipo, :posicao, :convidante, true, :origem,
                                 :telefone, :email, :whatsapp, :instagram, :linkedin, :facebook)
                         returning id
                         """)
+                .param("origem", origem)
                 .param("nome", nome)
                 .param("chave", nomeChave)
                 .param("tipo", tipo)
@@ -196,14 +210,28 @@ public class RepositorioDeJogadores {
                 .single();
     }
 
+    /**
+     * Grava os dados de CT-API-07. Com {@code alterarOrigem} falso a origem fica como está (cliente que não envia o
+     * campo).
+     */
     public int alterarDados(
-            long id, String nome, String nomeChave, String tipo, String posicaoPadrao, Long convidanteId) {
+            long id,
+            String nome,
+            String nomeChave,
+            String tipo,
+            String posicaoPadrao,
+            Long convidanteId,
+            boolean alterarOrigem,
+            String origem) {
         return jdbc.sql("""
                         update jogador set nome = :nome, nome_chave = :chave, tipo = :tipo,
-                                           posicao_padrao = :posicao, convidante_id = :convidante
+                                           posicao_padrao = :posicao, convidante_id = :convidante,
+                                           origem = case when :alterarOrigem then cast(:origem as text) else origem end
                          where id = :id
                         """)
                 .param("id", id)
+                .param("alterarOrigem", alterarOrigem)
+                .param("origem", origem)
                 .param("nome", nome)
                 .param("chave", nomeChave)
                 .param("tipo", tipo)
@@ -282,6 +310,7 @@ public class RepositorioDeJogadores {
                 rs.getObject("convidante_id", Long.class),
                 rs.getString("convidante_nome"),
                 rs.getBoolean("ativo"),
+                rs.getString("origem"),
                 contatos,
                 rs.getObject("foto_id", Long.class),
                 rs.getObject("foto_largura", Integer.class),
