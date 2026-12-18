@@ -1,6 +1,8 @@
-# Postgres 18 de uso e de desenvolvimento (ADR-08). Porta só em 127.0.0.1 (RNF-03).
-# Uso: docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml up -d
-# A senha vem de PDQ_BANCO_SENHA nesse arquivo; modelo em infra/pdq.env.exemplo.
+# Banco (Postgres 18, ADR-08) e aplicação pdq. Portas só em 127.0.0.1 (RNF-03).
+# Só o banco (desenvolvimento): docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml up -d banco
+# Banco e aplicação (uso):      docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml up -d --build
+# Comandos (usuário, migração): docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml run --rm app usuario criar --login <login>
+# Senha e chave vêm de ~/.config/pdq/pdq.env; modelo em infra/pdq.env.exemplo.
 name: pdq
 services:
   banco:
@@ -20,6 +22,32 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+  app:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    image: pdq:local
+    restart: unless-stopped
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      PDQ_BANCO_URL: jdbc:postgresql://banco:5432/pdq
+      PDQ_BANCO_USUARIO: ${PDQ_BANCO_USUARIO:-pdq}
+      PDQ_BANCO_SENHA: ${PDQ_BANCO_SENHA}
+      PDQ_LLM_CHAVE: ${PDQ_LLM_CHAVE:-}
+      PDQ_LLM_MODELO: ${PDQ_LLM_MODELO:-claude-sonnet-5-5}
+      PDQ_FUSO: ${PDQ_FUSO:-America/Sao_Paulo}
+      PDQ_HOSTS_PERMITIDOS: localhost:${PDQ_APP_PORTA:-8080},127.0.0.1:${PDQ_APP_PORTA:-8080}
+      TZ: ${PDQ_FUSO:-America/Sao_Paulo}
+    ports:
+      - "127.0.0.1:${PDQ_APP_PORTA:-8080}:8080"
+    volumes:
+      - pdq-arquivos:/dados
+      # Pasta da migração do Histórico: a exportação e a revisão entram e os relatórios saem por aqui.
+      - ${PDQ_MIGRACAO_PASTA:-../../pdq-migracao}:/migracao
 volumes:
   pdq-dados:
     name: pdq-dados
+  pdq-arquivos:
+    name: pdq-arquivos
