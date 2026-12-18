@@ -12,8 +12,10 @@ import java.util.regex.Pattern;
 /**
  * Proposta de separação do nome composto da coluna JOGADORES (RN-67, CA-99): nome sem convidante e sem "GK",
  * convidante ligado a outro jogador da própria aba e posição goleiro quando o nome traz "GK". Convidante não
- * encontrado na aba fica vazio e sinalizado; "GK" no nome com POSICAO L é sinalizado. A proposta é revisada pelo
- * organizador antes da carga.
+ * encontrado na aba fica vazio e sinalizado, e o que casa com mais de um jogador também; "GK" no nome com POSICAO L é
+ * sinalizado. Texto com mais de uma parte e sem palavra de convite ("DAVI - GREGORY", "TAUA (LAION)") fica com a
+ * primeira parte como nome, o convidante proposto quando o resto é um jogador da aba, e sempre sinalizado: toda dúvida
+ * vai para a revisão do organizador antes da carga.
  *
  * <p>Exemplos: "JARDEL - GK - AMIGO GUILHERME GK" → nome "Jardel", convidante "Guilherme", posição G;
  * "PATRICK (CONVIDADO ANDRE ABEL)" → nome "Patrick", convidante "Andre Abel". O nome do convidante vai como está no
@@ -23,6 +25,8 @@ public final class SeparacaoDeNomes {
 
     public static final String CONVIDANTE_NAO_ENCONTRADO = "convidante_nao_encontrado";
     public static final String GK_COM_POSICAO_L = "gk_com_posicao_l";
+    public static final String CONVIDANTE_AMBIGUO = "convidante_ambiguo";
+    public static final String SEPARACAO_A_CONFIRMAR = "separacao_a_confirmar";
 
     private static final Pattern GK = Pattern.compile("(?<![\\p{L}\\p{N}])[Gg][Kk](?![\\p{L}\\p{N}])");
     private static final Pattern PARENTESES = Pattern.compile("\\(([^)]*)\\)");
@@ -30,11 +34,23 @@ public final class SeparacaoDeNomes {
     private static final Pattern CONVITE = Pattern.compile(
             "^(?:convidad[oa]s?|convite|amig[oa]s?)(?:\\s+(?:de|do|da|dos|das))?\\s+(.+)$",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** Palavra de convite no meio do texto, sem traço nem parênteses: "YURI AMIGO BRUNO LACERDA". */
+    private static final Pattern CONVITE_NO_MEIO = Pattern.compile(
+            "^(.+?)\\s+((?:convidad[oa]s?|convite|amig[oa]s?)\\s+.+)$",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+    /**
+     * "APPITO" só indica de onde o jogador foi captado (decisão do Danillo): sai do nome e não é convidante. O texto
+     * original continua guardado como apelido de origem migração.
+     */
+    private static final Pattern ORIGEM_DE_CAPTACAO = Pattern.compile(
+            "(?<![\\p{L}\\p{N}])appito(?![\\p{L}\\p{N}])", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
     private static final Pattern ESPACOS = Pattern.compile("\\s+");
     private static final Set<String> PARTICULAS = Set.of("de", "da", "do", "das", "dos", "e");
 
     /** Partes achadas no texto, antes de procurar o convidante entre os outros jogadores. */
-    record Partes(String nome, String convidante, boolean goleiro) {}
+    record Partes(String nome, String convidante, boolean goleiro, List<String> extras) {}
 
     private SeparacaoDeNomes() {}
 
@@ -58,8 +74,20 @@ public final class SeparacaoDeNomes {
                     convidanteLinha = String.valueOf(jogadores.get(achado).linha());
                     convidanteNome = p.convidante();
                 } else {
-                    sinalizacoes.add(CONVIDANTE_NAO_ENCONTRADO);
+                    sinalizacoes.add(achado == -2 ? CONVIDANTE_AMBIGUO : CONVIDANTE_NAO_ENCONTRADO);
                 }
+            } else if (!p.extras().isEmpty()) {
+                // "NOME - FULANO" ou "NOME (FULANO)" sem palavra de convite: o resto pode ser o convidante ou parte do
+                // nome. Propõe o convidante quando o resto é exatamente um jogador da aba e sempre pede confirmação.
+                for (String extra : p.extras()) {
+                    int achado = convidante(extra, i, partes);
+                    if (achado >= 0) {
+                        convidanteLinha = String.valueOf(jogadores.get(achado).linha());
+                        convidanteNome = extra;
+                        break;
+                    }
+                }
+                sinalizacoes.add(SEPARACAO_A_CONFIRMAR);
             }
             String posicao = jogador.posicao();
             if (p.goleiro()) {
@@ -96,6 +124,17 @@ public final class SeparacaoDeNomes {
             segmentos.add(s);
         }
         segmentos.addAll(dentro);
+        List<String> divididos = new ArrayList<>();
+        for (String segmento : segmentos) {
+            Matcher noMeio = CONVITE_NO_MEIO.matcher(segmento.strip());
+            if (noMeio.matches()) {
+                divididos.add(noMeio.group(1));
+                divididos.add(noMeio.group(2));
+            } else {
+                divididos.add(segmento);
+            }
+        }
+        segmentos = divididos;
 
         boolean goleiro = false;
         List<String> nome = new ArrayList<>();
@@ -105,7 +144,8 @@ public final class SeparacaoDeNomes {
             if (gk.find()) {
                 goleiro = true;
             }
-            String limpo = limpar(GK.matcher(segmento).replaceAll(" "));
+            String semGk = GK.matcher(segmento).replaceAll(" ");
+            String limpo = limpar(ORIGEM_DE_CAPTACAO.matcher(semGk).replaceAll(" "));
             if (limpo.isEmpty()) {
                 continue;
             }
@@ -118,25 +158,28 @@ public final class SeparacaoDeNomes {
                 nome.add(capitalizar(limpo));
             }
         }
-        String nomeFinal = String.join(" - ", nome);
-        if (nomeFinal.isEmpty()) {
-            nomeFinal = capitalizar(limpar(texto));
+        if (nome.isEmpty()) {
+            return new Partes(capitalizar(limpar(texto)), convidante, goleiro, List.of());
         }
-        return new Partes(nomeFinal, convidante, goleiro);
+        if (!convidante.isEmpty()) {
+            return new Partes(String.join(" - ", nome), convidante, goleiro, List.of());
+        }
+        return new Partes(nome.get(0), convidante, goleiro, List.copyOf(nome.subList(1, nome.size())));
     }
 
     /**
      * Índice do jogador da aba que é o convidante: mesma chave de nome (ADR-06) e, sem isso, o único nome que começa
-     * pelo nome do convidante ("Guilherme" acha "Guilherme Souza"). -1 quando não acha exatamente um.
+     * pelo nome do convidante ("Guilherme" acha "Guilherme Souza"). -1 quando não acha nenhum; -2 quando acha mais de um.
      */
     private static int convidante(String nomeDoConvidante, int proprio, List<Partes> partes) {
         String chave = ChaveDeNome.de(nomeDoConvidante);
         int exato = unico(partes, proprio, chave, false);
-        if (exato != -1) {
-            return exato < -1 ? -1 : exato;
-        }
         int prefixo = unico(partes, proprio, chave, true);
-        return prefixo < 0 ? -1 : prefixo;
+        if (exato == -1) {
+            return prefixo;
+        }
+        // "Bruno" igual a um jogador e começo de outros ("Bruno Lacerda"): é dúvida, não escolha.
+        return prefixo == -1 ? exato : -2;
     }
 
     /** Índice do único que casa; -1 se nenhum; -2 se mais de um. */

@@ -39,7 +39,7 @@ Revisão:
 | `posicao` | `G`, `L` ou vazio | sim |
 | `convidante_linha` | linha do convidante na exportação | sim |
 | `convidante_nome` | nome proposto do convidante, para leitura | sim |
-| `sinalizacao` | `convidante_nao_encontrado`, `gk_com_posicao_l` ou vazio | não |
+| `sinalizacao` | `convidante_nao_encontrado`, `convidante_ambiguo`, `separacao_a_confirmar` (texto com mais de uma parte e sem palavra de convite, como "DAVI - GREGORY"), `gk_com_posicao_l`, separados por vírgula, ou vazio | não |
 
 Na carga, o convidante é resolvido por `convidante_linha`; se vazia e `convidante_nome` preenchido, pela chave de nome entre os nomes da revisão, e precisa dar exatamente um. Erros de E5 apontam a linha e o motivo: `convidante_inexistente`, `convidante_ambiguo`, `nome_vazio`, `linha_inexistente`, `linha_repetida`, `posicao_invalida`.
 
