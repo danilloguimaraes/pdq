@@ -258,3 +258,14 @@ export const CONTATOS_CT_A167: ContatosGravados = {
   linkedin: null,
   facebook: "carlos.alberto.exemplo",
 };
+
+/** Coluna origem do jogador (de onde foi captado), ou null. */
+export async function origemGravada(jogadorId: number): Promise<string | null> {
+  return comBanco(async (cliente) => {
+    const resultado = await cliente.query<{ origem: string | null }>(
+      "select origem from jogador where id = $1",
+      [jogadorId],
+    );
+    return resultado.rows[0]?.origem ?? null;
+  });
+}

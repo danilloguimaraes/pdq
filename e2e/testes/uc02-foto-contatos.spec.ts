@@ -149,7 +149,7 @@ test("CT-A163 CA-122 cadastra Carlos Alberto sem foto e sem contatos e mostra as
   await entrarComoOrganizador(page);
   await abrirCadastro(page);
 
-  // RNF-17: só os campos de N-02 e N-33; Foto e contatos opcionais.
+  // RNF-17: só os campos de N-02 e N-33, mais a Origem pedida pelo organizador; Foto e contatos opcionais.
   const rotulos = await page.locator("main").evaluate((main) =>
     [...main.querySelectorAll("input:not([type=hidden]), select, textarea")]
       .map((campo) => {
@@ -165,6 +165,7 @@ test("CT-A163 CA-122 cadastra Carlos Alberto sem foto e sem contatos e mostra as
       "Mensalista",
       "Posição padrão",
       "Convidado por",
+      "Origem",
       "Foto",
       "Telefone",
       "E-mail",
