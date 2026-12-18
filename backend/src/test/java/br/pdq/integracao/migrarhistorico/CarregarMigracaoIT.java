@@ -41,7 +41,10 @@ class CarregarMigracaoIT extends MigracaoHistoricoBase {
     @DisplayName("CT-I103 carga grava locais, jogadores, jogos e presenças da aba, sem cobrança nem dias de jogo")
     void ctI103CarregarGravaTudo() {
         Path exportacao = ExportacaoSintetica.base().gravar(pasta.resolve("exportacao.csv"));
-        Path revisao = RevisaoCsv.gravar(RevisaoCsv.aprovadaDaBase(), pasta.resolve("revisao.csv"));
+        // ADR-09: o organizador preencheu a origem do Zé na coluna opcional origem (aparada na carga).
+        Path revisao = RevisaoCsv.gravar(
+                RevisaoCsv.alterar(RevisaoCsv.aprovadaDaBase(), LINHA_ZE, l -> l.comOrigem(" Appito ")),
+                pasta.resolve("revisao.csv"));
         String hashAntes = sha256(exportacao);
         // ADR-09: configuração de valor já criada não impede a carga.
         inserirConfiguracaoAvulso();
@@ -55,6 +58,11 @@ class CarregarMigracaoIT extends MigracaoHistoricoBase {
         assertThat(contar("select count(*) from jogador")).isEqualTo(JOGADORES);
         assertThat(contar("select count(*) from jogador where tipo = 'avulso' and ativo"))
                 .isEqualTo(JOGADORES);
+        assertThat(jdbc.sql("select nome from jogador where origem = 'Appito'")
+                        .query(String.class)
+                        .list())
+                .as("origem da revisão gravada só no jogador que a tem")
+                .containsExactly("Zé");
         assertThat(contar("select count(*) from jogo")).isEqualTo(JOGOS);
         assertThat(contar("select count(*) from presenca where situacao = 'presente'"))
                 .isEqualTo(PRESENTES);

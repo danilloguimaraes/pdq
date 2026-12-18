@@ -27,11 +27,20 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Arquivo de revisão de ADR-09 (S-02): {@code ;}, UTF-8 com BOM, uma linha por jogador da aba. */
+/**
+ * Arquivo de revisão de ADR-09 (S-02): {@code ;}, UTF-8 com BOM, uma linha por jogador da aba. A coluna
+ * {@code origem} é opcional: {@link #gravar} só a escreve quando alguma linha tem origem, para que os demais casos
+ * provem que a revisão sem ela continua válida.
+ */
 final class RevisaoCsv {
 
     static final List<String> COLUNAS =
             List.of("linha", "texto_original", "nome", "posicao", "convidante_linha", "convidante_nome", "sinalizacao");
+
+    /** Colunas que a preparação escreve: as de {@link #COLUNAS} mais {@code origem}, por último. */
+    static final List<String> COLUNAS_DA_PROPOSTA = java.util.stream.Stream.concat(
+                    COLUNAS.stream(), java.util.stream.Stream.of("origem"))
+            .toList();
 
     static final byte[] BOM = {(byte) 0xEF, (byte) 0xBB, (byte) 0xBF};
 
@@ -42,26 +51,32 @@ final class RevisaoCsv {
             String posicao,
             String convidanteLinha,
             String convidanteNome,
-            String sinalizacao) {
+            String sinalizacao,
+            String origem) {
 
         List<String> campos() {
             return List.of(linha, textoOriginal, nome, posicao, convidanteLinha, convidanteNome, sinalizacao);
         }
 
         Linha comNome(String novo) {
-            return new Linha(linha, textoOriginal, novo, posicao, convidanteLinha, convidanteNome, sinalizacao);
+            return new Linha(linha, textoOriginal, novo, posicao, convidanteLinha, convidanteNome, sinalizacao, origem);
         }
 
         Linha comPosicao(String nova) {
-            return new Linha(linha, textoOriginal, nome, nova, convidanteLinha, convidanteNome, sinalizacao);
+            return new Linha(linha, textoOriginal, nome, nova, convidanteLinha, convidanteNome, sinalizacao, origem);
         }
 
         Linha comConvidante(String novaLinha, String novoNome) {
-            return new Linha(linha, textoOriginal, nome, posicao, novaLinha, novoNome, sinalizacao);
+            return new Linha(linha, textoOriginal, nome, posicao, novaLinha, novoNome, sinalizacao, origem);
         }
 
         Linha comNumero(String novaLinha) {
-            return new Linha(novaLinha, textoOriginal, nome, posicao, convidanteLinha, convidanteNome, sinalizacao);
+            return new Linha(
+                    novaLinha, textoOriginal, nome, posicao, convidanteLinha, convidanteNome, sinalizacao, origem);
+        }
+
+        Linha comOrigem(String nova) {
+            return new Linha(linha, textoOriginal, nome, posicao, convidanteLinha, convidanteNome, sinalizacao, nova);
         }
     }
 
@@ -90,7 +105,8 @@ final class RevisaoCsv {
             String convidanteLinha,
             String convidanteNome,
             String sinalizacao) {
-        return new Linha(String.valueOf(numero), texto, nome, posicao, convidanteLinha, convidanteNome, sinalizacao);
+        return new Linha(
+                String.valueOf(numero), texto, nome, posicao, convidanteLinha, convidanteNome, sinalizacao, "");
     }
 
     /** Troca a linha de número {@code numero} pelo resultado de {@code alteracao}. */
@@ -103,10 +119,15 @@ final class RevisaoCsv {
     }
 
     static Path gravar(List<Linha> linhas, Path arquivo) {
-        StringBuilder csv = new StringBuilder(String.join(";", COLUNAS)).append("\n");
+        boolean comOrigem = linhas.stream().anyMatch(l -> !l.origem().isEmpty());
+        StringBuilder csv = new StringBuilder(String.join(";", comOrigem ? COLUNAS_DA_PROPOSTA : COLUNAS)).append("\n");
         for (Linha l : linhas) {
             List<String> campos = new ArrayList<>();
-            for (String campo : l.campos()) {
+            List<String> valores = new ArrayList<>(l.campos());
+            if (comOrigem) {
+                valores.add(l.origem());
+            }
+            for (String campo : valores) {
                 campos.add(
                         campo.contains(";") || campo.contains("\"")
                                 ? "\"" + campo.replace("\"", "\"\"") + "\""

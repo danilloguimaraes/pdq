@@ -79,7 +79,7 @@ class PrepararMigracaoIT extends MigracaoHistoricoBase {
 
             RevisaoCsv.Lida lida = RevisaoCsv.ler(revisao);
             assertThat(lida.comBom()).as(caso + ": UTF-8 com BOM").isTrue();
-            assertThat(lida.cabecalho()).as(caso).containsExactlyElementsOf(RevisaoCsv.COLUNAS);
+            assertThat(lida.cabecalho()).as(caso).containsExactlyElementsOf(RevisaoCsv.COLUNAS_DA_PROPOSTA);
             assertThat(lida.porLinha().keySet())
                     .as(caso + ": uma linha por jogador da aba")
                     .containsExactly(
@@ -139,7 +139,8 @@ class PrepararMigracaoIT extends MigracaoHistoricoBase {
                             .containsEntry("posicao", "")
                             .containsEntry("convidante_linha", "")
                             .containsEntry("convidante_nome", "")
-                            .containsEntry("sinalizacao", ""));
+                            .containsEntry("sinalizacao", "")
+                            .containsEntry("origem", ""));
             confere(
                     lida,
                     LINHA_JOGADOR_TESTE,
