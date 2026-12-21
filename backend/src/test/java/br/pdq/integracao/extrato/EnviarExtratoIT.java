@@ -1,9 +1,9 @@
 package br.pdq.integracao.extrato;
 
+import static br.pdq.integracao.apoio.ApoioAcesso.user;
 import static br.pdq.integracao.extrato.ApoioExtrato.DEZ_10;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 import br.pdq.integracao.extrato.ArquivosDeExtrato.Tipo;
 import br.pdq.integracao.extrato.ProvedorLlmFalsoExtrato.Leitura;

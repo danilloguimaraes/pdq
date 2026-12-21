@@ -29,7 +29,8 @@ server:
       cookie:
         name: PDQSESSAO
         http-only: true
-        same-site: strict
+        # Lax: a volta do Google ao PDQ é uma navegação entre sites e precisa levar o cookie da sessão.
+        same-site: lax
         path: /
 
 pdq:
@@ -38,6 +39,10 @@ pdq:
     hosts-permitidos: ${PDQ_HOSTS_PERMITIDOS:localhost:8080,127.0.0.1:8080}
   fuso: ${PDQ_FUSO:America/Sao_Paulo}
   dados: ${PDQ_DADOS:${user.home}/.local/share/pdq}
+  google:
+    # Credenciais OAuth do Google ("Entrar com Google"). Sem elas o login fica indisponível.
+    client-id: ${PDQ_GOOGLE_CLIENT_ID:}
+    client-secret: ${PDQ_GOOGLE_CLIENT_SECRET:}
   sessao:
     inatividade: ${PDQ_SESSAO_INATIVIDADE:8h}
   llm:

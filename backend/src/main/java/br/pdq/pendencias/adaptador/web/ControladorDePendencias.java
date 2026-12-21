@@ -1,5 +1,7 @@
 package br.pdq.pendencias.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.comum.web.InteiroEstrito;
 import br.pdq.pendencias.aplicacao.ServicoDeResolucao;
 import br.pdq.pendencias.aplicacao.ServicoDeResolucao.DestinoPedido;
@@ -38,6 +40,7 @@ class ControladorDePendencias {
     }
 
     @PostMapping("/api/pendencias/{id}/resolucao")
+    @Exige(Permissao.PENDENCIAS_GERIR)
     Resolucao resolver(@PathVariable long id, @RequestBody PedidoDeResolucao pedido) {
         List<DestinoPedido> destinos = pedido.destinos() == null
                 ? List.of()

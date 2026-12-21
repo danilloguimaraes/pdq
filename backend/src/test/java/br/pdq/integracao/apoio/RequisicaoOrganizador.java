@@ -1,7 +1,7 @@
 package br.pdq.integracao.apoio;
 
+import static br.pdq.integracao.apoio.ApoioAcesso.user;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 

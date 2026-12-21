@@ -4,7 +4,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { comBanco } from "./banco.ts";
 import { roteirizar } from "./llm-falso.ts";
-import { senhaDeTeste } from "./suporte.ts";
+import { abrirSessaoDeTeste } from "./suporte.ts";
 
 /** "Hoje" dos CTs com duas listas, de 10/12 e 17/12/2026 (08, CT-A031, CT-A150, CT-A157). */
 export const AGORA_DUAS_LISTAS = "2026-12-18T10:00:00-03:00";
@@ -207,9 +207,7 @@ export async function entrar(page: Page): Promise<void> {
   liberarSaidaSemGravar(page);
   await page.context().clearCookies();
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

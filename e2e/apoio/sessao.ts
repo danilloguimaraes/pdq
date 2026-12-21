@@ -1,12 +1,10 @@
 // Entrada, saída, menu e relógio da sessão (UC-01, ADR-07), pela interface.
 import { expect, type Locator, type Page } from "@playwright/test";
-import { ajustarRelogio, lerRelogio, senhaDeTeste } from "./suporte.ts";
+import { abrirSessaoDeTeste, ajustarRelogio, lerRelogio } from "./suporte.ts";
 import { TEXTOS } from "./textos.ts";
 
 export interface TelaDeEntrada {
   titulo: Locator;
-  usuario: Locator;
-  senha: Locator;
   entrar: Locator;
 }
 
@@ -14,8 +12,6 @@ export interface TelaDeEntrada {
 export function telaDeEntrada(page: Page): TelaDeEntrada {
   return {
     titulo: page.getByRole("heading", { name: TEXTOS.t01.titulo, exact: true }),
-    usuario: page.getByLabel(TEXTOS.t01.usuario, { exact: true }),
-    senha: page.getByLabel(TEXTOS.t01.senha, { exact: true }),
     entrar: page.getByRole("button", { name: TEXTOS.t01.entrar, exact: true }),
   };
 }
@@ -24,15 +20,6 @@ export function telaDeEntrada(page: Page): TelaDeEntrada {
 export async function esperarTelaDeEntrada(page: Page): Promise<void> {
   await expect(page).toHaveURL((url) => url.pathname === "/entrar");
   await expect(telaDeEntrada(page).titulo).toBeVisible();
-}
-
-/** Preenche usuário e senha em T-01 e pede para entrar. Não confere o resultado. */
-export async function informarCredenciais(page: Page, login: string, senha: string): Promise<void> {
-  const tela = telaDeEntrada(page);
-  await expect(tela.titulo).toBeVisible();
-  await tela.usuario.fill(login);
-  await tela.senha.fill(senha);
-  await tela.entrar.click();
 }
 
 /**
@@ -46,11 +33,11 @@ export async function esperarTelaAutenticada(page: Page): Promise<void> {
   await page.waitForLoadState("networkidle");
 }
 
-/** Abre o sistema, entra como "organizador" e espera T-02 carregar. */
+/** Abre o sistema, entra como "organizador" (sessão aberta como a volta do Google a abre) e espera T-02 carregar. */
 export async function entrarComoOrganizador(page: Page): Promise<void> {
   await page.goto("/");
   await esperarTelaDeEntrada(page);
-  await informarCredenciais(page, "organizador", senhaDeTeste());
+  await abrirSessaoDeTeste(page);
   await expect(page).toHaveURL((url) => url.pathname === "/");
   await expect(page.getByRole("heading", { name: TEXTOS.t02.titulo, exact: true })).toBeVisible();
   await esperarTelaAutenticada(page);
@@ -58,7 +45,7 @@ export async function entrarComoOrganizador(page: Page): Promise<void> {
 
 /** Entra de novo a partir de T-01 já aberta (ex.: depois da sessão expirada) e espera a tela de retorno. */
 export async function entrarDeNovo(page: Page): Promise<void> {
-  await informarCredenciais(page, "organizador", senhaDeTeste());
+  await abrirSessaoDeTeste(page);
   await esperarTelaAutenticada(page);
 }
 

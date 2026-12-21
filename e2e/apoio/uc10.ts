@@ -12,7 +12,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { RAIZ_DO_REPOSITORIO } from "../ambiente/config.ts";
 import { comBanco } from "./banco.ts";
 import { chamadas, roteirizar } from "./llm-falso.ts";
-import { senhaDeTeste } from "./suporte.ts";
+import { abrirSessaoDeTeste } from "./suporte.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Textos (05-ux.md, seção Textos)
@@ -351,9 +351,7 @@ export function liberarSaidaSemGravar(page: Page): void {
 export async function entrar(page: Page): Promise<void> {
   liberarSaidaSemGravar(page);
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

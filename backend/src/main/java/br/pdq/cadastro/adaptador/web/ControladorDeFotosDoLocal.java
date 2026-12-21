@@ -1,5 +1,8 @@
 package br.pdq.cadastro.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.config.ExigeNoLocal;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.cadastro.adaptador.persistencia.RepositorioDeFotosDeLocal;
 import br.pdq.cadastro.aplicacao.ConsultaDeJogadores.Tamanho;
 import br.pdq.cadastro.aplicacao.ConsultaDeLocais;
@@ -48,6 +51,7 @@ class ControladorDeFotosDoLocal {
      * para que vírgula ou parte vazia não mudem a contagem.
      */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @ExigeNoLocal(Permissao.LOCAL_PERFIL_EDITAR)
     @ResponseStatus(HttpStatus.CREATED)
     FotosAdicionadas adicionar(
             @PathVariable long id,
@@ -63,6 +67,7 @@ class ControladorDeFotosDoLocal {
 
     /** {@code v} só separa versões no navegador; o servidor ignora o valor, mas exige que seja número. */
     @GetMapping("/{fotoId}")
+    @Exige(Permissao.LOCAIS_CONSULTAR)
     ResponseEntity<byte[]> abrir(
             @PathVariable long id,
             @PathVariable long fotoId,
@@ -88,6 +93,7 @@ class ControladorDeFotosDoLocal {
     }
 
     @DeleteMapping("/{fotoId}")
+    @ExigeNoLocal(Permissao.LOCAL_PERFIL_EDITAR)
     ResponseEntity<Void> remover(@PathVariable long id, @PathVariable long fotoId) {
         servico.removerFoto(id, fotoId);
         return ResponseEntity.noContent().build();

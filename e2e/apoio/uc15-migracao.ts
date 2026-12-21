@@ -15,9 +15,11 @@ import { DIA_DA_SEMANA } from "./massa-base.ts";
 import {
   AGORA_PADRAO,
   ajustarRelogio,
+  abrirSessaoDeTeste,
   criarUsuario,
+  EMAIL_ANTIGO,
+  EMAIL_ORGANIZADOR,
   limparBanco,
-  senhaDeTeste,
 } from "./suporte.ts";
 
 // ---------------------------------------------------------------------------------------------
@@ -533,9 +535,8 @@ export async function prepararBancoVazio(): Promise<void> {
   await limparBanco();
   await ajustarRelogio(AGORA_PADRAO);
   await reiniciarLlmFalso();
-  const senha = senhaDeTeste();
-  await criarUsuario("organizador", senha, true);
-  await criarUsuario("antigo", senha, false);
+  await criarUsuario(EMAIL_ORGANIZADOR, ["organizador"], true);
+  await criarUsuario(EMAIL_ANTIGO, ["organizador"], false);
   await comBanco(async (cliente) => {
     await cliente.query(
       "insert into configuracao_valor (tipo, valor_centavos, dia_vencimento, vigente_desde)" +
@@ -641,9 +642,7 @@ export async function entrar(page: Page): Promise<void> {
     void (dialogo.type() === "beforeunload" ? dialogo.accept() : dialogo.dismiss());
   });
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

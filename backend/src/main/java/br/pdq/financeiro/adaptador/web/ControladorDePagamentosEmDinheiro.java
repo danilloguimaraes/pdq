@@ -1,5 +1,7 @@
 package br.pdq.financeiro.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.comum.web.InteiroEstrito;
 import br.pdq.financeiro.aplicacao.ServicoDePagamentosEmDinheiro;
 import br.pdq.financeiro.aplicacao.ServicoDePagamentosEmDinheiro.PagamentoExcluido;
@@ -38,12 +40,14 @@ class ControladorDePagamentosEmDinheiro {
     }
 
     @PostMapping
+    @Exige(Permissao.COBRANCAS_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     PagamentoRegistrado pagar(@PathVariable long id, @RequestBody PedidoDePagamento pedido) {
         return servico.pagar(id, pedido.data(), pedido.valorCentavos(), pedido.observacao());
     }
 
     @DeleteMapping("/{pagamentoId}")
+    @Exige(Permissao.COBRANCAS_GERIR)
     PagamentoExcluido excluir(@PathVariable long id, @PathVariable long pagamentoId) {
         return servico.excluir(id, pagamentoId);
     }

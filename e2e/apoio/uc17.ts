@@ -5,7 +5,7 @@
 // vai direto ao banco de aceitação, no estado que esses UCs deixam.
 import { expect, type Locator, type Page } from "@playwright/test";
 import { comBanco } from "./banco.ts";
-import { senhaDeTeste } from "./suporte.ts";
+import { abrirSessaoDeTeste } from "./suporte.ts";
 
 /** "Hoje" dos CTs de benefício (08, Relógio: CA-153 e CA-155 usam 17/12/2026). */
 export const AGORA_BENEFICIO = "2026-12-17T10:00:00-03:00";
@@ -110,9 +110,7 @@ export function mensagem(page: Page | Locator, texto: string | RegExp): Locator 
 /** Entra em T-01 como "organizador" com a senha de teste. */
 export async function entrar(page: Page): Promise<void> {
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

@@ -23,6 +23,9 @@ final class EstadoDoBanco {
                 .list();
         Map<String, Long> contagens = new LinkedHashMap<>();
         for (String tabela : tabelas) {
+            if (br.pdq.integracao.apoio.ContagemTabelas.ACESSO.contains(tabela)) {
+                continue;
+            }
             contagens.put(
                     tabela,
                     jdbc.sql("select count(*) from " + tabela).query(Long.class).single());

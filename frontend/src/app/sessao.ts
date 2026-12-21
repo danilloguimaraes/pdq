@@ -3,7 +3,12 @@ import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { ErroDaApi, requisitar } from "../api/cliente.ts";
 
 export interface Sessao {
-  login: string;
+  email: string;
+  nome: string | null;
+  /** Códigos dos papéis: administrador, organizador, atleta, administrador_de_locais. */
+  papeis: string[];
+  /** Permissões que os papéis dão (RBAC); a API confere de novo em cada chamada. */
+  permissoes: string[];
   /** "Hoje" do relógio da aplicação, aaaa-mm-dd. A SPA usa este valor para datas sugeridas. */
   hoje: string;
   expiraPorInatividadeEm: string;
@@ -33,11 +38,23 @@ export function useSessao() {
   });
 }
 
-/** Erro da API que significa "sem sessão": 401 sessao_ausente ou sessao_expirada (07, Convenções). */
-export function erroDeSessao(erro: unknown): "sessao_ausente" | "sessao_expirada" | null {
+/** Esconde da interface o que o usuário não pode usar. Quem de fato recusa é a API (403). */
+export function usePermissao(permissao: string): boolean {
+  const sessao = useSessao();
+  return sessao.data?.permissoes.includes(permissao) ?? false;
+}
+
+/** Erro da API que significa "sem sessão": 401 sessao_ausente, sessao_expirada ou acesso_encerrado (07, Convenções). */
+export function erroDeSessao(
+  erro: unknown,
+): "sessao_ausente" | "sessao_expirada" | "acesso_encerrado" | null {
   if (erro instanceof ErroDaApi && erro.problema.status === 401) {
     const codigo = erro.problema.codigo;
-    if (codigo === "sessao_ausente" || codigo === "sessao_expirada") {
+    if (
+      codigo === "sessao_ausente" ||
+      codigo === "sessao_expirada" ||
+      codigo === "acesso_encerrado"
+    ) {
       return codigo;
     }
   }
@@ -86,6 +103,6 @@ export function aoPerderSessao(
   clienteDeConsultas.clear();
   void roteador.navigate(enderecoDaEntrada(pathname + search), {
     replace: true,
-    state: { expirou: codigo === "sessao_expirada" },
+    state: { expirou: codigo === "sessao_expirada" || codigo === "acesso_encerrado" },
   });
 }

@@ -16,7 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 /**
  * Expiração por inatividade (ADR-07, P-14): compara o último acesso da sessão com o relógio da aplicação. Passou do
  * limite, invalida a sessão e responde 401 {@code sessao_expirada}; senão, renova o último acesso. Só olha
- * {@code /api}. Entrar e sair continuam mesmo com a sessão vencida.
+ * {@code /api}. Sair continua mesmo com a sessão vencida.
  */
 class FiltroDeInatividade extends OncePerRequestFilter {
 
@@ -56,8 +56,7 @@ class FiltroDeInatividade extends OncePerRequestFilter {
     }
 
     private static boolean entradaOuSaida(HttpServletRequest pedido) {
-        return caminho(pedido).equals("/api/sessao")
-                && (pedido.getMethod().equals("POST") || pedido.getMethod().equals("DELETE"));
+        return caminho(pedido).equals("/api/sessao") && pedido.getMethod().equals("DELETE");
     }
 
     private static String caminho(HttpServletRequest pedido) {

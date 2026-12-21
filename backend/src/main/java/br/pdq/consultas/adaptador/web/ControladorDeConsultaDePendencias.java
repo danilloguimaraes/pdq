@@ -1,5 +1,7 @@
 package br.pdq.consultas.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.consultas.aplicacao.ConsultaDePendencias;
 import br.pdq.consultas.aplicacao.ConsultaDePendencias.Contagem;
 import br.pdq.consultas.aplicacao.ConsultaDePendencias.Pendencia;
@@ -19,11 +21,13 @@ class ControladorDeConsultaDePendencias {
     }
 
     @GetMapping("/api/pendencias")
+    @Exige(Permissao.PENDENCIAS_GERIR)
     List<Pendencia> listar(@RequestParam(required = false) String incluirResolvidas) {
         return consulta.listar(incluirResolvidas);
     }
 
     @GetMapping("/api/pendencias/contagem")
+    @Exige(Permissao.PENDENCIAS_GERIR)
     Contagem contagem() {
         return consulta.contagem();
     }

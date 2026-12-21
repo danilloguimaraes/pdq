@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 import { RAIZ_DO_REPOSITORIO } from "../ambiente/config.ts";
 import { comBanco } from "./banco.ts";
-import { senhaDeTeste } from "./suporte.ts";
+import { abrirSessaoDeTeste } from "./suporte.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Entrada (T-01)
@@ -14,9 +14,7 @@ import { senhaDeTeste } from "./suporte.ts";
 /** Entra pela T-01 com o usuário "organizador" da massa base. */
 export async function entrarComoOrganizador(page: Page): Promise<void> {
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

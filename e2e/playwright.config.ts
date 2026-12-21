@@ -1,10 +1,6 @@
 // Aceitação n2n (ADR-10): Chromium, ambiente subido por ambiente/subir.ts.
-import { randomBytes } from "node:crypto";
 import { defineConfig, devices } from "@playwright/test";
 import { APLICACAO } from "./ambiente/config.ts";
-
-// Senha dos usuários de teste: gerada a cada execução, nunca no repositório (08, Massa base).
-process.env.PDQ_E2E_SENHA ??= `e2e-${randomBytes(18).toString("base64url")}`;
 
 export default defineConfig({
   testDir: "testes",

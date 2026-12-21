@@ -3,7 +3,7 @@
 // conferidos pela lista, recolagem) vai direto ao banco de aceitação, no estado que esses UCs deixam.
 import { expect, type Locator, type Page } from "@playwright/test";
 import { comBanco } from "./banco.ts";
-import { senhaDeTeste } from "./suporte.ts";
+import { abrirSessaoDeTeste } from "./suporte.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Textos (05-ux.md, seção Textos)
@@ -61,9 +61,7 @@ export const TEXTOS = {
 /** Entra em T-01 como "organizador" com a senha de teste. */
 export async function entrar(page: Page): Promise<void> {
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

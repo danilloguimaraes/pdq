@@ -1,5 +1,7 @@
 package br.pdq.consultas.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.consultas.aplicacao.ConsultaDePresencas;
 import br.pdq.consultas.aplicacao.VistasDePresencas.PresencasDoJogador;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,6 +20,7 @@ class ControladorDePresencas {
     }
 
     @GetMapping("/api/jogadores/{id}/presencas")
+    @Exige(Permissao.JOGADORES_CONSULTAR)
     PresencasDoJogador doJogador(
             @PathVariable long id,
             @RequestParam(required = false) String de,

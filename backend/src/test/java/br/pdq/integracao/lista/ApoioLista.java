@@ -72,7 +72,7 @@ final class ApoioLista {
      * @return id do local "Fair Play"
      */
     long massaBase() {
-        jdbc.sql("insert into usuario (login, hash_senha, ativo) values ('organizador', '$argon2id$v=19$teste', true)")
+        jdbc.sql("insert into usuario (email, ativo) values ('organizador', true)")
                 .update();
         long fairPlay = local("Fair Play");
         configuracaoValor("avulso", 2500, null, DEZ_01);
@@ -371,6 +371,9 @@ final class ApoioLista {
     Map<String, Long> contagens() {
         Map<String, Long> contagens = new TreeMap<>();
         for (String tabela : tabelas()) {
+            if (br.pdq.integracao.apoio.ContagemTabelas.ACESSO.contains(tabela)) {
+                continue;
+            }
             contagens.put(
                     tabela,
                     jdbc.sql("select count(*) from \"" + tabela + "\"")

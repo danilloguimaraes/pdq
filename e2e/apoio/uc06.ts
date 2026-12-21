@@ -5,7 +5,7 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { comBanco } from "./banco.ts";
 import { roteirizar } from "./llm-falso.ts";
-import { senhaDeTeste } from "./suporte.ts";
+import { abrirSessaoDeTeste } from "./suporte.ts";
 
 /** "Hoje" padrão do plano (16/12/2026), no formato das telas. */
 export const HOJE = "16/12/2026";
@@ -74,9 +74,7 @@ export function acao(escopo: Page | Locator, nome: string | RegExp): Locator {
 /** Entra em T-01 como "organizador" com a senha de teste. */
 export async function entrar(page: Page): Promise<void> {
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

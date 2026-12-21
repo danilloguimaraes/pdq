@@ -1,5 +1,7 @@
 package br.pdq.cadastro.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.cadastro.aplicacao.ServicoDeBeneficio;
 import br.pdq.cadastro.aplicacao.ServicoDeBeneficio.BeneficioGravado;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -61,11 +63,13 @@ class ControladorDeBeneficio {
     }
 
     @PutMapping
+    @Exige(Permissao.JOGADORES_GERIR)
     BeneficioGravado gravar(@PathVariable long id, @RequestBody PedidoDeBeneficio pedido) {
         return servico.gravar(id, pedido.percentualInteiro(), pedido.contribuicao());
     }
 
     @DeleteMapping
+    @Exige(Permissao.JOGADORES_GERIR)
     ResponseEntity<Void> revogar(@PathVariable long id) {
         servico.revogar(id);
         return ResponseEntity.noContent().build();

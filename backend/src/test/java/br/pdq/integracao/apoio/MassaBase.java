@@ -1,17 +1,13 @@
 package br.pdq.integracao.apoio;
 
-import java.security.SecureRandom;
 import java.util.stream.Collectors;
 import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 
 /**
  * Banco limpo e massa base dos testes de integração (08, Dados de teste). Grava direto por SQL, sem passar pelo
  * código de produção, para que o teste de um contrato não dependa dos outros.
  *
- * <p>Usuários: o plano prevê criá-los pelo serviço de CT-CLI-01. Esse serviço ainda não existe; aqui o hash é feito
- * com o mesmo {@link Argon2PasswordEncoder} de ADR-07. A criação pela linha de comando real é provada em CT-I010 e
- * CT-I099.
+ * <p>Usuários: gravados por SQL. A criação pela linha de comando real é provada em CT-I010 e CT-I099.
  */
 public final class MassaBase {
 
@@ -36,19 +32,7 @@ public final class MassaBase {
     /** Assinatura PNG: nenhum corpo de resposta sem sessão contém bytes de imagem. */
     public static final byte[] ASSINATURA_PNG = {(byte) 0x89, 'P', 'N', 'G'};
 
-    private static final Argon2PasswordEncoder CODIFICADOR = Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8();
-    private static final SecureRandom ALEATORIO = new SecureRandom();
-
     private MassaBase() {}
-
-    /** Senha de teste gerada na execução, com 24 caracteres (mínimo de CT-CLI-01: 15). Nunca no repositório. */
-    public static String senhaDeTeste() {
-        String letras = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        return ALEATORIO
-                .ints(24, 0, letras.length())
-                .mapToObj(i -> String.valueOf(letras.charAt(i)))
-                .collect(Collectors.joining());
-    }
 
     /** Apaga as linhas de todas as tabelas, menos o histórico do Flyway, e reinicia as sequências. */
     public static void limpar(JdbcClient jdbc) {
@@ -57,18 +41,31 @@ public final class MassaBase {
         jdbc.sql("truncate table " + tabelas + " restart identity cascade").update();
     }
 
-    public static void criarUsuario(JdbcClient jdbc, String login, String senha, boolean ativo) {
-        jdbc.sql("insert into usuario (login, hash_senha, ativo) values (:login, :hash, :ativo)")
-                .param("login", login)
-                .param("hash", CODIFICADOR.encode(senha))
+    public static void criarUsuario(JdbcClient jdbc, String email, boolean ativo) {
+        jdbc.sql("insert into usuario (email, ativo) values (:email, :ativo)")
+                .param("email", email)
                 .param("ativo", ativo)
                 .update();
     }
 
-    /** "organizador" ativo e "antigo" inativo, os dois com a senha dada. */
-    public static void criarUsuarios(JdbcClient jdbc, String senha) {
-        criarUsuario(jdbc, ORGANIZADOR, senha, true);
-        criarUsuario(jdbc, ANTIGO, senha, false);
+    /**
+     * "organizador" (ativo, com todos os papéis e todos os jogos e locais, inclusive os criados depois) e "antigo"
+     * (inativo). O e-mail é só o nome: o login com Google não entra nestes testes.
+     */
+    public static void criarUsuarios(JdbcClient jdbc) {
+        ApoioAcesso.garantirUsuarioComTudo(jdbc, ORGANIZADOR);
+        jdbc.sql("create or replace function atribuir_ao_organizador_de_teste() returns trigger language plpgsql as $$"
+                        + " begin if tg_table_name = 'jogo' then"
+                        + " insert into jogo_organizador select id, new.id from usuario where email = 'organizador';"
+                        + " else insert into local_administrador select id, new.id from usuario"
+                        + " where email = 'organizador'; end if; return new; end $$")
+                .update();
+        for (String tabela : new String[] {"jogo", "local"}) {
+            jdbc.sql("create or replace trigger " + tabela + "_atribuir_teste after insert on " + tabela
+                            + " for each row execute function atribuir_ao_organizador_de_teste()")
+                    .update();
+        }
+        criarUsuario(jdbc, ANTIGO, false);
     }
 
     /**

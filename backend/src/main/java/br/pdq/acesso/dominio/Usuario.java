@@ -1,4 +1,11 @@
 package br.pdq.acesso.dominio;
 
-/** Usuário do sistema (04, Usuário). A senha só existe como hash Argon2id (RNF-01). */
-public record Usuario(long id, String login, String hashSenha, boolean ativo) {}
+import java.util.Set;
+
+/** Usuário do sistema (04, Usuário), identificado pelo e-mail da conta Google. Não guarda senha. */
+public record Usuario(long id, String email, String nome, String googleSub, boolean ativo, Set<Papel> papeis) {
+
+    public Set<Permissao> permissoes() {
+        return Papel.permissoesDe(papeis);
+    }
+}

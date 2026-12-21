@@ -1,17 +1,15 @@
 package br.pdq.integracao.apoio;
 
-import java.security.SecureRandom;
-import java.util.Base64;
+import br.pdq.acesso.dominio.Papel;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
 
 /**
  * Sessão do organizador no servidor real (porta aleatória), obtida pelo login de CT-API-01. O usuário é gravado
- * direto no banco de teste com hash Argon2id (ADR-07) e senha gerada na execução, nunca no repositório.
+ * direto no banco de teste e a sessão aberta pela rota de teste {@code /__teste/entrar}.
  *
  * <p>Premissa: alguma resposta anterior ao login ({@code GET /api/sessao} ou {@code GET /}) entrega o cookie
  * {@code XSRF-TOKEN}, como a SPA precisa para enviar {@code POST /api/sessao}.
@@ -26,23 +24,18 @@ public final class SessaoReal {
     }
 
     public static SessaoReal entrar(JdbcTemplate jdbc, int porta) {
-        String senha = senhaGerada();
-        jdbc.update(
-                "insert into usuario (login, hash_senha, ativo) values (?, ?, true)",
-                RequisicaoOrganizador.LOGIN,
-                Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8().encode(senha));
-        SessaoReal sessao = new SessaoReal(new ClienteHttpBruto(porta));
-        sessao.pedir("GET", "/api/sessao", Map.of(), null);
-        if (!sessao.cookies.containsKey("XSRF-TOKEN")) {
-            sessao.pedir("GET", "/", Map.of(), null);
+        jdbc.update("insert into usuario (email, ativo) values (?, true)", RequisicaoOrganizador.LOGIN);
+        Long id =
+                jdbc.queryForObject("select id from usuario where email = ?", Long.class, RequisicaoOrganizador.LOGIN);
+        for (Papel papel : Papel.values()) {
+            jdbc.update("insert into usuario_papel (usuario_id, papel) values (?, ?)", id, papel.codigo());
         }
-        String corpo = "{\"login\":\"" + RequisicaoOrganizador.LOGIN + "\",\"senha\":\"" + senha + "\"}";
-        ClienteHttpBruto.Resposta login = sessao.pedir(
-                "POST",
-                "/api/sessao",
-                Map.of("Content-Type", "application/json"),
-                corpo.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-        if (login.status() != 200) {
+        jdbc.update("insert into jogo_organizador select ?, id from jogo", id);
+        jdbc.update("insert into local_administrador select ?, id from local", id);
+        SessaoReal sessao = new SessaoReal(new ClienteHttpBruto(porta));
+        ClienteHttpBruto.Resposta login =
+                sessao.pedir("GET", "/__teste/entrar?email=" + RequisicaoOrganizador.LOGIN, Map.of(), null);
+        if (login.status() != 204) {
             throw new IllegalStateException("Login de teste falhou com " + login.status() + ": " + login.corpoTexto());
         }
         if (!sessao.cookies.containsKey("XSRF-TOKEN")) {
@@ -84,11 +77,5 @@ public final class SessaoReal {
                 }
             }
         }
-    }
-
-    private static String senhaGerada() {
-        byte[] aleatorio = new byte[24];
-        new SecureRandom().nextBytes(aleatorio);
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(aleatorio);
     }
 }

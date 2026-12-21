@@ -1,15 +1,13 @@
 // Ações e localizadores de T-01, T-03 e T-04 usados pelos CTs do UC-02.
 // Os localizadores seguem os rótulos e papéis do protótipo (t03-jogadores.html, t04-jogador.html).
 import { expect, type Locator, type Page } from "@playwright/test";
-import { senhaDeTeste } from "./suporte.ts";
-import { TEXTOS_ENTRADA, TEXTOS_JOGADORES as T } from "./jogadores-textos.ts";
+import { abrirSessaoDeTeste } from "./suporte.ts";
+import { TEXTOS_JOGADORES as T } from "./jogadores-textos.ts";
 
 /** Entra em T-01 como "organizador" e espera sair da tela de entrada. */
 export async function entrarComoOrganizador(page: Page): Promise<void> {
   await page.goto("/entrar");
-  await page.getByLabel(TEXTOS_ENTRADA.usuario, { exact: true }).fill("organizador");
-  await page.getByLabel(TEXTOS_ENTRADA.senha, { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: TEXTOS_ENTRADA.entrar, exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

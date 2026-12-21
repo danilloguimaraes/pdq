@@ -93,12 +93,12 @@ public class ClienteApi {
         return pedido("DELETE", caminho).comCsrf().enviar();
     }
 
-    /** {@code POST /api/sessao} (CT-API-01) com o token CSRF. */
-    public Resposta entrar(String login, String senha) {
-        ObjectNode corpo = JSON.createObjectNode();
-        corpo.put("login", login);
-        corpo.put("senha", senha);
-        return postJson("/api/sessao", corpo);
+    /**
+     * Abre a sessão do usuário cadastrado pela rota de teste {@code GET /__teste/entrar} (só no perfil de integração):
+     * o resto do caminho do "Entrar com Google" é provado em {@code EntrarComGoogleIT} e {@code LoginComGoogleTest}.
+     */
+    public Resposta entrar(String email) {
+        return pedido("GET", "/__teste/entrar?email=" + email).enviar();
     }
 
     /** {@code DELETE /api/sessao} (CT-API-03) com o token CSRF. */

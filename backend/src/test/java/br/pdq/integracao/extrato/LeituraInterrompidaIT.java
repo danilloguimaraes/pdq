@@ -1,7 +1,7 @@
 package br.pdq.integracao.extrato;
 
+import static br.pdq.integracao.apoio.ApoioAcesso.user;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 import br.pdq.integracao.apoio.ApoioIntegracao;
 import com.jayway.jsonpath.JsonPath;
@@ -55,9 +55,9 @@ class LeituraInterrompidaIT {
                 flyway.migrate();
                 JdbcClient banco = JdbcClient.create(flyway.getConfiguration().getDataSource());
                 banco.sql("""
-                                insert into usuario (login, hash_senha, ativo)
-                                values ('organizador', '$argon2id$v=19$teste', true)
-                                on conflict (login) do nothing
+                                insert into usuario (email, ativo)
+                                values ('organizador', true)
+                                on conflict (email) do nothing
                                 """).update();
                 banco.sql("""
                                 insert into extrato_arquivo (sha256, conteudo, tipo_mime, tamanho_bytes)

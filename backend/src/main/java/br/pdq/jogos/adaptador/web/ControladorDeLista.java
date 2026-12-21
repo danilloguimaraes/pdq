@@ -1,5 +1,7 @@
 package br.pdq.jogos.adaptador.web;
 
+import br.pdq.acesso.config.ExigeNoJogo;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.comum.erros.RequisicaoInvalida;
 import br.pdq.jogos.aplicacao.ServicoDeLista;
 import br.pdq.jogos.aplicacao.ServicoDeLista.PedidoDeLista;
@@ -119,16 +121,19 @@ class ControladorDeLista {
     }
 
     @PostMapping("/estruturacao")
+    @ExigeNoJogo(Permissao.LISTA_GERIR)
     ListaEstruturadaNaTela estruturar(@PathVariable long id, @RequestBody PedidoDeEstruturacao pedido) {
         return servico.estruturar(id, pedido.texto());
     }
 
     @PostMapping("/lista/previa")
+    @ExigeNoJogo(Permissao.LISTA_GERIR)
     PreviaDaLista previa(@PathVariable long id, @RequestBody CorpoDaLista corpo) {
         return servico.previa(id, corpo.pedido());
     }
 
     @PostMapping("/lista")
+    @ExigeNoJogo(Permissao.LISTA_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     ListaConfirmada confirmar(@PathVariable long id, @RequestBody CorpoDaLista corpo) {
         return servico.confirmar(id, corpo.pedido());

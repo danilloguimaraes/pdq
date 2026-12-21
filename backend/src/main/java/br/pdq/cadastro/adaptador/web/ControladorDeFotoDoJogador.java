@@ -1,5 +1,7 @@
 package br.pdq.cadastro.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.cadastro.adaptador.persistencia.RepositorioDeFotosDeJogador;
 import br.pdq.cadastro.aplicacao.ConsultaDeJogadores;
 import br.pdq.cadastro.aplicacao.ConsultaDeJogadores.Tamanho;
@@ -38,12 +40,14 @@ class ControladorDeFotoDoJogador {
     }
 
     @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Exige(Permissao.JOGADORES_GERIR)
     FotoDefinida definir(@PathVariable long id, @RequestPart("arquivo") MultipartFile arquivo) {
         return servico.definirFoto(id, ControladorDeJogadores.bytes(arquivo));
     }
 
     /** {@code v} só separa versões no navegador; o servidor ignora o valor, mas exige que seja número. */
     @GetMapping
+    @Exige(Permissao.JOGADORES_CONSULTAR)
     ResponseEntity<byte[]> abrir(
             @PathVariable long id,
             @RequestParam(required = false) String tamanho,
@@ -68,6 +72,7 @@ class ControladorDeFotoDoJogador {
     }
 
     @DeleteMapping
+    @Exige(Permissao.JOGADORES_GERIR)
     ResponseEntity<Void> remover(@PathVariable long id) {
         servico.removerFoto(id);
         return ResponseEntity.noContent().build();
