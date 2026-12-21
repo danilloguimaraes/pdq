@@ -1,6 +1,5 @@
 import { createBrowserRouter } from "react-router";
 import { TelaEntrada } from "../telas/t01-entrada/TelaEntrada.tsx";
-import { TelaInicio } from "../telas/t02-inicio/TelaInicio.tsx";
 import { TelaJogadores } from "../telas/t03-jogadores/TelaJogadores.tsx";
 import { TelaJogador } from "../telas/t04-jogador/TelaJogador.tsx";
 import { TelaNovoJogador } from "../telas/t04-jogador/TelaNovoJogador.tsx";
@@ -19,6 +18,8 @@ import { TelaExtratos } from "../telas/t16-extratos/TelaExtratos.tsx";
 import { TelaPendencias } from "../telas/t19-pendencias/TelaPendencias.tsx";
 import { TelaPresencas } from "../telas/t20-presencas/TelaPresencas.tsx";
 import { TelaResumoConciliacao } from "../telas/t18-resumo-conciliacao/TelaResumoConciliacao.tsx";
+import { TelaUsuarios } from "../telas/t21-usuarios/TelaUsuarios.tsx";
+import { Inicio } from "./Inicio.tsx";
 import { Layout } from "./Layout.tsx";
 import { TelaPendente } from "./TelaPendente.tsx";
 
@@ -30,7 +31,7 @@ export const roteador = createBrowserRouter([
     path: "/",
     element: <Layout />,
     children: [
-      { index: true, element: <TelaInicio /> },
+      { index: true, element: <Inicio /> },
       { path: "jogadores", element: <TelaJogadores /> },
       { path: "jogadores/novo", element: <TelaNovoJogador /> },
       { path: "jogadores/:id", element: <TelaJogador /> },
@@ -50,6 +51,7 @@ export const roteador = createBrowserRouter([
       { path: "extratos/:id/conciliacao/resumo", element: <TelaResumoConciliacao /> },
       { path: "pendencias", element: <TelaPendencias /> },
       { path: "presencas", element: <TelaPresencas /> },
+      { path: "usuarios", element: <TelaUsuarios /> },
       { path: "*", element: <TelaPendente titulo="Página não encontrada" /> },
     ],
   },

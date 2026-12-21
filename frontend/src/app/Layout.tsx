@@ -5,7 +5,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { requisitar } from "../api/cliente.ts";
 import { ContadorDePendencias } from "../telas/t19-pendencias/ContadorDePendencias.tsx";
 import { limparRascunhos } from "./rascunhos.ts";
-import { erroDeSessao, useSessao } from "./sessao.ts";
+import { erroDeSessao, usePermissao, useSessao } from "./sessao.ts";
 
 const TEXTOS = {
   menu: "Menu principal",
@@ -20,6 +20,7 @@ const TEXTOS = {
   configuracoes: "Configurações",
   valores: "Valores e dias de jogo",
   locais: "Locais",
+  usuarios: "Usuários",
   sair: "Sair",
   falha: "Não foi possível concluir agora. Tente de novo.",
 } as const;
@@ -39,27 +40,44 @@ function Menu() {
     await navegar("/entrar", { replace: true });
   }
 
+  const jogos = usePermissao("JOGOS_CONSULTAR");
+  const jogadores = usePermissao("JOGADORES_CONSULTAR");
+  const cobrancas = usePermissao("COBRANCAS_CONSULTAR");
+  const mensalidades = usePermissao("COBRANCAS_GERIR");
+  const extratos = usePermissao("EXTRATOS_GERIR");
+  const pendencias = usePermissao("PENDENCIAS_GERIR");
+  const valores = usePermissao("CONFIGURACOES_GERIR");
+  const locais = usePermissao("LOCAIS_CONSULTAR");
+  const usuarios = usePermissao("USUARIOS_GERIR");
+
   return (
     <nav className="menu" aria-label={TEXTOS.menu}>
       <div className="marca">PDQ</div>
       <NavLink to="/" end>
         {TEXTOS.inicio}
       </NavLink>
-      <NavLink to="/jogos">{TEXTOS.jogos}</NavLink>
-      <NavLink to="/jogadores">{TEXTOS.jogadores}</NavLink>
-      <NavLink to="/presencas">{TEXTOS.presencas}</NavLink>
-      <NavLink to="/cobrancas">{TEXTOS.cobrancas}</NavLink>
-      <NavLink to="/mensalidades">{TEXTOS.mensalidades}</NavLink>
-      <NavLink to="/extratos">{TEXTOS.extratos}</NavLink>
-      <NavLink to="/pendencias">
-        {TEXTOS.pendencias}
-        <ContadorDePendencias />
-      </NavLink>
-      <span className="grupo">{TEXTOS.configuracoes}</span>
-      <div className="sub">
-        <NavLink to="/configuracoes/valores">{TEXTOS.valores}</NavLink>
-        <NavLink to="/configuracoes/locais">{TEXTOS.locais}</NavLink>
-      </div>
+      {jogos && <NavLink to="/jogos">{TEXTOS.jogos}</NavLink>}
+      {jogadores && <NavLink to="/jogadores">{TEXTOS.jogadores}</NavLink>}
+      {jogadores && <NavLink to="/presencas">{TEXTOS.presencas}</NavLink>}
+      {cobrancas && <NavLink to="/cobrancas">{TEXTOS.cobrancas}</NavLink>}
+      {mensalidades && <NavLink to="/mensalidades">{TEXTOS.mensalidades}</NavLink>}
+      {extratos && <NavLink to="/extratos">{TEXTOS.extratos}</NavLink>}
+      {pendencias && (
+        <NavLink to="/pendencias">
+          {TEXTOS.pendencias}
+          <ContadorDePendencias />
+        </NavLink>
+      )}
+      {(valores || locais) && (
+        <>
+          <span className="grupo">{TEXTOS.configuracoes}</span>
+          <div className="sub">
+            {valores && <NavLink to="/configuracoes/valores">{TEXTOS.valores}</NavLink>}
+            {locais && <NavLink to="/configuracoes/locais">{TEXTOS.locais}</NavLink>}
+          </div>
+        </>
+      )}
+      {usuarios && <NavLink to="/usuarios">{TEXTOS.usuarios}</NavLink>}
       <button
         className="sair"
         type="button"
