@@ -1,8 +1,8 @@
 # Banco (Postgres 18, ADR-08) e aplicação pdq. Portas só em 127.0.0.1 (RNF-03).
 # Só o banco (desenvolvimento): docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml up -d banco
 # Banco e aplicação (uso):      docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml up -d --build
-# Comandos (usuário, migração): docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml run --rm app usuario criar --login <login>
-# Senha e chave vêm de ~/.config/pdq/pdq.env; modelo em infra/pdq.env.exemplo.
+# Comandos (usuário, migração): docker compose --env-file ~/.config/pdq/pdq.env -f infra/compose.yml run --rm app usuario criar --email <email> --papel administrador
+# Senha do banco, credenciais do Google e chave do LLM vêm de ~/.config/pdq/pdq.env; modelo em infra/pdq.env.exemplo.
 name: pdq
 services:
   banco:
@@ -35,6 +35,8 @@ services:
       PDQ_BANCO_URL: jdbc:postgresql://banco:5432/pdq
       PDQ_BANCO_USUARIO: ${PDQ_BANCO_USUARIO:-pdq}
       PDQ_BANCO_SENHA: ${PDQ_BANCO_SENHA}
+      PDQ_GOOGLE_CLIENT_ID: ${PDQ_GOOGLE_CLIENT_ID:-}
+      PDQ_GOOGLE_CLIENT_SECRET: ${PDQ_GOOGLE_CLIENT_SECRET:-}
       PDQ_LLM_CHAVE: ${PDQ_LLM_CHAVE:-}
       PDQ_LLM_MODELO: ${PDQ_LLM_MODELO:-claude-sonnet-5-5}
       PDQ_FUSO: ${PDQ_FUSO:-America/Sao_Paulo}

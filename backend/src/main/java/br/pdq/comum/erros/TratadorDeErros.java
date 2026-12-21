@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -76,6 +77,13 @@ public class TratadorDeErros {
     @ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})
     ResponseEntity<Problema> naoEncontrado(Exception erro) {
         return Problema.de(404, "nao_encontrado", "Não encontrado.").resposta();
+    }
+
+    /** Permissão ou atribuição que falta, recusada pela autorização por método (RBAC). */
+    @ExceptionHandler(AccessDeniedException.class)
+    ResponseEntity<Problema> acessoNegado(AccessDeniedException erro) {
+        return Problema.de(403, "acesso_negado", "Seu perfil não permite esta operação.")
+                .resposta();
     }
 
     @ExceptionHandler(Exception.class)

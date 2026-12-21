@@ -1,5 +1,7 @@
 package br.pdq.cadastro.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.cadastro.aplicacao.ConsultaDeJogadores;
 import br.pdq.cadastro.aplicacao.ServicoDeJogadores;
 import br.pdq.cadastro.aplicacao.ServicoDeJogadores.ApelidoCriado;
@@ -122,6 +124,7 @@ class ControladorDeJogadores {
     }
 
     @GetMapping
+    @Exige(Permissao.JOGADORES_CONSULTAR)
     List<JogadorNaLista> listar(
             @RequestParam(required = false) String busca,
             @RequestParam(required = false) String situacao,
@@ -138,12 +141,14 @@ class ControladorDeJogadores {
     }
 
     @GetMapping("/{id}")
+    @Exige(Permissao.JOGADORES_CONSULTAR)
     Jogador ver(@PathVariable long id) {
         return consulta.ver(id);
     }
 
     /** CT-API-06 sem foto: JSON. */
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    @Exige(Permissao.JOGADORES_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     Cadastro cadastrar(@RequestBody PedidoDoJogador pedido) {
         return servico.cadastrar(pedido.dados(true), null);
@@ -151,6 +156,7 @@ class ControladorDeJogadores {
 
     /** CT-API-06 com foto: partes {@code dados} (o mesmo JSON) e {@code foto}. */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Exige(Permissao.JOGADORES_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     Cadastro cadastrarComFoto(
             @RequestPart("dados") PedidoDoJogador pedido,
@@ -159,23 +165,27 @@ class ControladorDeJogadores {
     }
 
     @PutMapping("/{id}")
+    @Exige(Permissao.JOGADORES_GERIR)
     Jogador alterar(@PathVariable long id, @RequestBody PedidoDoJogador pedido) {
         return servico.alterar(id, pedido.dados(false));
     }
 
     @PostMapping("/{id}/apelidos")
+    @Exige(Permissao.JOGADORES_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     ApelidoCriado adicionarApelido(@PathVariable long id, @RequestBody PedidoDeApelido pedido) {
         return servico.adicionarApelido(id, pedido.texto());
     }
 
     @DeleteMapping("/{id}/apelidos/{apelidoId}")
+    @Exige(Permissao.JOGADORES_GERIR)
     ResponseEntity<Void> removerApelido(@PathVariable long id, @PathVariable long apelidoId) {
         servico.removerApelido(id, apelidoId);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}/situacao")
+    @Exige(Permissao.JOGADORES_GERIR)
     Jogador definirSituacao(@PathVariable long id, @RequestBody PedidoDeSituacao pedido) {
         if (pedido.ativo() == null) {
             throw new RequisicaoInvalida("ativo");
@@ -184,12 +194,14 @@ class ControladorDeJogadores {
     }
 
     @DeleteMapping("/{id}")
+    @Exige(Permissao.JOGADORES_GERIR)
     ResponseEntity<Void> excluir(@PathVariable long id) {
         servico.excluir(id);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/{id}/contatos")
+    @Exige(Permissao.JOGADORES_GERIR)
     ContatosDefinidos definirContatos(@PathVariable long id, @RequestBody PedidoDeContatos pedido) {
         return servico.definirContatos(id, pedido.textos());
     }

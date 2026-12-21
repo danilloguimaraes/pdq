@@ -1,5 +1,7 @@
 package br.pdq.calendario.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.calendario.aplicacao.ConsultaDeCalendario;
 import br.pdq.calendario.aplicacao.ConsultaDeCalendario.DiasDeJogoNaLista;
 import br.pdq.calendario.aplicacao.ServicoDeDiasDeJogo;
@@ -39,22 +41,26 @@ class ControladorDeDiasDeJogo {
     }
 
     @GetMapping
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     List<DiasDeJogoNaLista> listar() {
         return consulta.listar();
     }
 
     @PostMapping
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     DiasDeJogoNaLista criar(@RequestBody PedidoDeDiasDeJogo pedido) {
         return servico.criar(pedido.vigenteDesde(), pedido.dias());
     }
 
     @PutMapping("/{id}")
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     DiasDeJogoNaLista alterar(@PathVariable long id, @RequestBody PedidoDeDiasDeJogo pedido) {
         return servico.alterar(id, pedido.vigenteDesde(), pedido.dias());
     }
 
     @DeleteMapping("/{id}")
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     ResponseEntity<Void> excluir(@PathVariable long id) {
         servico.excluir(id);
         return ResponseEntity.noContent().build();

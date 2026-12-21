@@ -251,13 +251,13 @@ class ConvencoesAcessoIT extends IntegracaoHttp {
         problema(localhost, 401, "sessao_ausente");
 
         ClienteApi loopback = cliente().comHost("127.0.0.1:8080");
-        assertThat(loopback.entrar(MassaBase.ORGANIZADOR, senha).status()).isEqualTo(200);
+        assertThat(loopback.entrar(MassaBase.ORGANIZADOR).status()).isEqualTo(204);
         assertThat(loopback.get("/api/sessao").status()).isEqualTo(200);
 
         Map<String, Long> antes = ContagemTabelas.contar(jdbc);
         for (String hostInvalido : List.of("pdq.exemplo:8080", "192.168.0.10:8080")) {
             ClienteApi externo = cliente().comHost(hostInvalido);
-            Resposta entrada = externo.entrar(MassaBase.ORGANIZADOR, senha);
+            Resposta entrada = externo.entrar(MassaBase.ORGANIZADOR);
             problema(entrada, 421, "host_invalido");
             assertThat(entrada.setCookie(ClienteApi.COOKIE_SESSAO))
                     .as("sem sessão para %s", hostInvalido)

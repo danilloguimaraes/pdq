@@ -67,6 +67,9 @@ abstract class MigracaoHistoricoBase {
     Map<String, Long> contagens() {
         Map<String, Long> contagens = new TreeMap<>();
         for (String tabela : tabelas()) {
+            if (br.pdq.integracao.apoio.ContagemTabelas.ACESSO.contains(tabela)) {
+                continue;
+            }
             contagens.put(tabela, contar("select count(*) from \"" + tabela + "\""));
         }
         return contagens;

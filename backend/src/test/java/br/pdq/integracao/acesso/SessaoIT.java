@@ -31,7 +31,7 @@ class SessaoIT extends IntegracaoHttp {
         Resposta as10h = cliente.get("/api/sessao");
         assertThat(as10h.status()).as("%s", as10h).isEqualTo(200);
         JsonNode corpo = as10h.json();
-        assertThat(corpo.path("login").asString()).isEqualTo("organizador");
+        assertThat(corpo.path("email").asString()).isEqualTo("organizador");
         assertThat(corpo.path("hoje").asString()).isEqualTo("2026-12-16");
         assertThat(expiracao(corpo)).isEqualTo(OffsetDateTime.parse("2026-12-16T18:00:00-03:00"));
 
@@ -117,6 +117,6 @@ class SessaoIT extends IntegracaoHttp {
                 .as("a sessão continua depois do DELETE recusado")
                 .isEqualTo(200);
         assertThat(MassaBase.ORGANIZADOR)
-                .isEqualTo(outra.get("/api/sessao").json().path("login").asString());
+                .isEqualTo(outra.get("/api/sessao").json().path("email").asString());
     }
 }

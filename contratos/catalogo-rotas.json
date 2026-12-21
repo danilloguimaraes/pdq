@@ -121,25 +121,14 @@
       "tela": "T-20",
       "rota": "/jogadores/:id/presencas",
       "exemplo": "/jogadores/1/presencas"
+    },
+    {
+      "tela": "T-21",
+      "rota": "/usuarios",
+      "exemplo": "/usuarios"
     }
   ],
   "operacoes": [
-    {
-      "contrato": "CT-API-01",
-      "metodo": "POST",
-      "rota": "/api/sessao",
-      "exemplo": "/api/sessao",
-      "respostaSemSessao": null,
-      "corpos": [
-        {
-          "tipo": "json",
-          "exemplo": {
-            "login": "organizador",
-            "senha": "senha-de-exemplo-123"
-          }
-        }
-      ]
-    },
     {
       "contrato": "CT-API-02",
       "metodo": "GET",
@@ -968,6 +957,155 @@
           }
         }
       ]
+    },
+    {
+      "contrato": "CT-API-54",
+      "metodo": "GET",
+      "rota": "/api/usuarios",
+      "exemplo": "/api/usuarios",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-55",
+      "metodo": "GET",
+      "rota": "/api/usuarios/{id}",
+      "exemplo": "/api/usuarios/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-56",
+      "metodo": "POST",
+      "rota": "/api/usuarios",
+      "exemplo": "/api/usuarios",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "email": "novo@exemplo.com",
+            "nome": "Novo",
+            "papeis": ["atleta"]
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-57",
+      "metodo": "PUT",
+      "rota": "/api/usuarios/{id}/email",
+      "exemplo": "/api/usuarios/1/email",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "email": "outro@exemplo.com"
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-58",
+      "metodo": "PUT",
+      "rota": "/api/usuarios/{id}/ativo",
+      "exemplo": "/api/usuarios/1/ativo",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "ativo": true
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-59",
+      "metodo": "PUT",
+      "rota": "/api/usuarios/{id}/papeis/{papel}",
+      "exemplo": "/api/usuarios/1/papeis/atleta",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-59",
+      "metodo": "DELETE",
+      "rota": "/api/usuarios/{id}/papeis/{papel}",
+      "exemplo": "/api/usuarios/1/papeis/atleta",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-60",
+      "metodo": "PUT",
+      "rota": "/api/usuarios/{id}/jogos/{jogoId}",
+      "exemplo": "/api/usuarios/1/jogos/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-60",
+      "metodo": "DELETE",
+      "rota": "/api/usuarios/{id}/jogos/{jogoId}",
+      "exemplo": "/api/usuarios/1/jogos/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-61",
+      "metodo": "PUT",
+      "rota": "/api/usuarios/{id}/locais/{localId}",
+      "exemplo": "/api/usuarios/1/locais/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-61",
+      "metodo": "DELETE",
+      "rota": "/api/usuarios/{id}/locais/{localId}",
+      "exemplo": "/api/usuarios/1/locais/1",
+      "respostaSemSessao": 401,
+      "corpos": []
+    },
+    {
+      "contrato": "CT-API-62",
+      "metodo": "PUT",
+      "rota": "/api/jogos/{id}/ativo",
+      "exemplo": "/api/jogos/1/ativo",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "ativo": false
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-63",
+      "metodo": "PUT",
+      "rota": "/api/locais/{id}/ativo",
+      "exemplo": "/api/locais/1/ativo",
+      "respostaSemSessao": 401,
+      "corpos": [
+        {
+          "tipo": "json",
+          "exemplo": {
+            "ativo": false
+          }
+        }
+      ]
+    },
+    {
+      "contrato": "CT-API-64",
+      "metodo": "GET",
+      "rota": "/api/usuarios/catalogo",
+      "exemplo": "/api/usuarios/catalogo",
+      "respostaSemSessao": 401,
+      "corpos": []
     }
   ]
 }

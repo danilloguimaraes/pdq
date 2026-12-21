@@ -1,7 +1,7 @@
 package br.pdq.integracao.presencas;
 
+import static br.pdq.integracao.apoio.ApoioAcesso.user;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 
 import br.pdq.integracao.apoio.ApoioIntegracao;
 import com.jayway.jsonpath.JsonPath;

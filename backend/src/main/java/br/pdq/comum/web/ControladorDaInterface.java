@@ -39,6 +39,7 @@ class ControladorDaInterface {
         "/extratos/{id}/conciliacao",
         "/extratos/{id}/conciliacao/resumo",
         "/pendencias",
+        "/usuarios",
         "/presencas"
     })
     ResponseEntity<Resource> arquivoBase() {

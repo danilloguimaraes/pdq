@@ -1,5 +1,7 @@
 package br.pdq.extratos.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.comum.erros.RequisicaoInvalida;
 import br.pdq.extratos.aplicacao.ConferenciaDeExtrato;
 import br.pdq.extratos.aplicacao.ServicoDeConciliacao;
@@ -48,12 +50,14 @@ class ControladorDeExtratos {
 
     /** CT-API-33. */
     @GetMapping("/api/extratos")
+    @Exige(Permissao.EXTRATOS_GERIR)
     List<ExtratoNaLista> listar(@RequestParam(required = false) String comPendentes) {
         return extratos.listar(comPendentes);
     }
 
     /** CT-API-34. */
     @PostMapping(path = "/api/extratos", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @Exige(Permissao.EXTRATOS_GERIR)
     @ResponseStatus(HttpStatus.ACCEPTED)
     ExtratoEnviado enviar(@RequestParam(name = "arquivo", required = false) MultipartFile arquivo) {
         if (arquivo == null) {
@@ -70,6 +74,7 @@ class ControladorDeExtratos {
 
     /** CT-API-35. */
     @GetMapping("/api/extratos/{id}/arquivo")
+    @Exige(Permissao.EXTRATOS_GERIR)
     ResponseEntity<byte[]> arquivo(@PathVariable long id) {
         ArquivoDoExtrato arquivo = extratos.arquivo(id);
         return ResponseEntity.ok()
@@ -86,6 +91,7 @@ class ControladorDeExtratos {
 
     /** CT-API-36. */
     @PostMapping("/api/extratos/{id}/leitura")
+    @Exige(Permissao.EXTRATOS_GERIR)
     @ResponseStatus(HttpStatus.ACCEPTED)
     LeituraIniciada lerDeNovo(@PathVariable long id) {
         return extratos.lerDeNovo(id);
@@ -93,6 +99,7 @@ class ControladorDeExtratos {
 
     /** CT-API-37: 202 enquanto lê (ADR-05). */
     @GetMapping("/api/extratos/{id}/conferencia")
+    @Exige(Permissao.EXTRATOS_GERIR)
     ResponseEntity<Conferencia> conferencia(
             @PathVariable long id, @RequestParam(required = false) String somentePendentes) {
         Conferencia conferencia = conferencias.conferencia(id, somentePendentes);
@@ -102,12 +109,14 @@ class ControladorDeExtratos {
 
     /** CT-API-38. */
     @PostMapping("/api/extratos/{id}/conciliacao/previa")
+    @Exige(Permissao.EXTRATOS_GERIR)
     PreviaDaConciliacao previa(@PathVariable long id, @RequestBody PedidoDeConciliacao pedido) {
         return conciliacao.previa(id, pedido);
     }
 
     /** CT-API-39. */
     @PostMapping("/api/extratos/{id}/conciliacao")
+    @Exige(Permissao.EXTRATOS_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     ConciliacaoConfirmada confirmar(@PathVariable long id, @RequestBody PedidoDeConciliacao pedido) {
         return conciliacao.confirmar(id, pedido);

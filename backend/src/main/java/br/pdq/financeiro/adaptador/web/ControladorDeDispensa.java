@@ -1,5 +1,7 @@
 package br.pdq.financeiro.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.financeiro.aplicacao.ServicoDeDispensa;
 import br.pdq.financeiro.aplicacao.ServicoDeDispensa.Resultado;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -23,6 +25,7 @@ class ControladorDeDispensa {
     }
 
     @PostMapping("/api/cobrancas/{id}/dispensa")
+    @Exige(Permissao.COBRANCAS_GERIR)
     Resultado dispensar(@PathVariable long id, @RequestBody PedidoDeDispensa pedido) {
         return servico.dispensar(id, pedido.motivo());
     }

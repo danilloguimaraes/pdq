@@ -1,5 +1,7 @@
 package br.pdq.consultas.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.consultas.aplicacao.ConsultaDeJogos;
 import br.pdq.consultas.aplicacao.VistasDeJogo.JogoCompleto;
 import br.pdq.consultas.aplicacao.VistasDeJogo.JogoNaLista;
@@ -22,6 +24,7 @@ class ControladorDeConsultaDeJogos {
     }
 
     @GetMapping
+    @Exige(Permissao.JOGOS_CONSULTAR)
     List<JogoNaLista> listar(
             @RequestParam(required = false) String de,
             @RequestParam(required = false) String ate,
@@ -31,6 +34,7 @@ class ControladorDeConsultaDeJogos {
     }
 
     @GetMapping("/{id}")
+    @Exige(Permissao.JOGOS_CONSULTAR)
     JogoCompleto ver(@PathVariable long id) {
         return consulta.ver(id);
     }

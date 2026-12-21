@@ -120,7 +120,7 @@ final class ApoioExtrato {
      * e mensalidade 12000 desde 2026-12-01 (vencimento dia 10), dias de jogo "quinta-feira" desde 2026-12-01.
      */
     void massaBase() {
-        jdbc.sql("insert into usuario (login, hash_senha, ativo) values ('organizador', '$argon2id$v=19$teste', true)")
+        jdbc.sql("insert into usuario (email, ativo) values ('organizador', true)")
                 .update();
         fairPlay = local("Fair Play");
         configuracaoAvulso = configuracaoValor("avulso", 2500, null, DEZ_01);
@@ -536,6 +536,9 @@ final class ApoioExtrato {
     Map<String, Long> contagens() {
         Map<String, Long> contagens = new TreeMap<>();
         for (String tabela : tabelas()) {
+            if (br.pdq.integracao.apoio.ContagemTabelas.ACESSO.contains(tabela)) {
+                continue;
+            }
             contagens.put(tabela, quantidade(tabela));
         }
         return contagens;

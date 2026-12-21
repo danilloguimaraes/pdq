@@ -47,6 +47,9 @@ final class ApoioMensalidades {
     Map<String, Long> contagens() {
         Map<String, Long> contagem = new TreeMap<>();
         for (String tabela : tabelas()) {
+            if (br.pdq.integracao.apoio.ContagemTabelas.ACESSO.contains(tabela)) {
+                continue;
+            }
             contagem.put(tabela, contar(tabela));
         }
         return contagem;

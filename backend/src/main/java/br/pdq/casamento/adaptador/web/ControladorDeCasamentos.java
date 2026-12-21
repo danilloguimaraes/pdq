@@ -1,5 +1,7 @@
 package br.pdq.casamento.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.casamento.aplicacao.ServicoDeCasamento;
 import br.pdq.casamento.aplicacao.ServicoDeCasamento.NomeNaResposta;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -24,6 +26,7 @@ class ControladorDeCasamentos {
     }
 
     @PostMapping
+    @Exige(Permissao.JOGADORES_CONSULTAR)
     List<NomeNaResposta> classificar(@RequestBody PedidoDeCasamento pedido) {
         return servico.classificar(pedido.nomes());
     }

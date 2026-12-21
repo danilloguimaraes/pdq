@@ -1,5 +1,7 @@
 package br.pdq.financeiro.adaptador.web;
 
+import br.pdq.acesso.config.Exige;
+import br.pdq.acesso.dominio.Permissao;
 import br.pdq.comum.web.InteiroEstrito;
 import br.pdq.financeiro.aplicacao.ServicoDeConfiguracoesDeValor;
 import br.pdq.financeiro.aplicacao.ServicoDeConfiguracoesDeValor.Configuracoes;
@@ -43,23 +45,27 @@ class ControladorDeConfiguracoesDeValor {
     }
 
     @GetMapping
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     Configuracoes listar() {
         return servico.listar();
     }
 
     @PostMapping
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     @ResponseStatus(HttpStatus.CREATED)
     Item criar(@RequestBody PedidoDeConfiguracao pedido) {
         return servico.criar(pedido.tipo(), pedido.vigenteDesde(), pedido.valorCentavos(), pedido.diaVencimento());
     }
 
     @PutMapping("/{id}")
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     Item alterar(@PathVariable long id, @RequestBody PedidoDeConfiguracao pedido) {
         return servico.alterar(
                 id, pedido.tipo(), pedido.vigenteDesde(), pedido.valorCentavos(), pedido.diaVencimento());
     }
 
     @DeleteMapping("/{id}")
+    @Exige(Permissao.CONFIGURACOES_GERIR)
     ResponseEntity<Void> excluir(@PathVariable long id) {
         servico.excluir(id);
         return ResponseEntity.noContent().build();

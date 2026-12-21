@@ -15,6 +15,9 @@ public final class ContagemTabelasLocais {
     public static Map<String, Long> de(JdbcTemplate jdbc) {
         Map<String, Long> contagens = new LinkedHashMap<>();
         for (String tabela : new BancoDeTesteLocais(jdbc).tabelas()) {
+            if (ContagemTabelas.ACESSO.contains(tabela)) {
+                continue;
+            }
             contagens.put(tabela, jdbc.queryForObject("select count(*) from " + tabela, Long.class));
         }
         return contagens;

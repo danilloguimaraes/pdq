@@ -1,43 +1,60 @@
 package br.pdq.acesso.aplicacao;
 
 import br.pdq.acesso.adaptador.persistencia.RepositorioDeUsuarios;
+import br.pdq.acesso.dominio.Email;
 import br.pdq.acesso.dominio.Usuario;
-import java.security.SecureRandom;
-import java.util.HexFormat;
 import java.util.Optional;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Confere login e senha (UC-01 passo 4, CT-API-01). Usuário inexistente, senha errada e usuário inativo têm o mesmo
- * resultado e o mesmo custo de hash (RN-02, ADR-07).
+ * Decide quem entra depois que o Google autenticou a pessoa (UC-01): só entra quem já está cadastrado no PDQ, está
+ * ativo e usa a mesma conta Google de antes.
  */
 @Service
 public class ServicoDeEntrada {
 
-    private final RepositorioDeUsuarios usuarios;
-    private final PasswordEncoder codificador;
-    private final String hashFicticio;
-
-    public ServicoDeEntrada(RepositorioDeUsuarios usuarios, PasswordEncoder codificador) {
-        this.usuarios = usuarios;
-        this.codificador = codificador;
-        byte[] aleatorio = new byte[24];
-        new SecureRandom().nextBytes(aleatorio);
-        this.hashFicticio = codificador.encode(HexFormat.of().formatHex(aleatorio));
+    public enum Recusa {
+        NAO_CADASTRADO,
+        INATIVO,
+        CONTA_DIFERENTE
     }
 
-    /** @return o login do usuário ativo cuja senha confere; vazio nos três casos de falha */
-    public Optional<String> autenticar(String login, String senha) {
-        Optional<Usuario> usuario = usuarios.porLogin(login);
-        if (usuario.isEmpty()) {
-            codificador.matches(senha, hashFicticio);
-            return Optional.empty();
+    public record Resultado(Usuario usuario, Recusa recusa) {
+
+        public boolean entrou() {
+            return usuario != null;
         }
-        boolean confere = codificador.matches(senha, usuario.get().hashSenha());
-        if (!confere || !usuario.get().ativo()) {
-            return Optional.empty();
+    }
+
+    private final RepositorioDeUsuarios usuarios;
+
+    public ServicoDeEntrada(RepositorioDeUsuarios usuarios) {
+        this.usuarios = usuarios;
+    }
+
+    /**
+     * @param emailVerificado se o Google atesta que a conta controla o e-mail
+     * @param sub identificador estável da conta Google
+     */
+    @Transactional
+    public Resultado entrarComGoogle(String email, boolean emailVerificado, String sub, String nome) {
+        String normalizado = Email.normalizar(email);
+        if (normalizado == null || !emailVerificado || sub == null || sub.isBlank()) {
+            return new Resultado(null, Recusa.NAO_CADASTRADO);
         }
-        return Optional.of(usuario.get().login());
+        Optional<Usuario> encontrado = usuarios.porEmail(normalizado);
+        if (encontrado.isEmpty()) {
+            return new Resultado(null, Recusa.NAO_CADASTRADO);
+        }
+        Usuario usuario = encontrado.get();
+        if (!usuario.ativo()) {
+            return new Resultado(null, Recusa.INATIVO);
+        }
+        if (usuario.googleSub() != null && !usuario.googleSub().equals(sub)) {
+            return new Resultado(null, Recusa.CONTA_DIFERENTE);
+        }
+        usuarios.registrarGoogle(usuario.id(), sub, nome == null || nome.isBlank() ? null : nome);
+        return new Resultado(usuarios.porId(usuario.id()).orElseThrow(), null);
     }
 }

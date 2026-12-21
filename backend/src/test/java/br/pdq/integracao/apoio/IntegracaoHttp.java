@@ -14,8 +14,7 @@ import org.springframework.test.context.ActiveProfiles;
 /**
  * Base dos testes de integração por HTTP: servidor em porta aleatória, banco do Testcontainers, WireMock no lugar do
  * provedor e relógio ajustável no instante padrão (2026-12-16T10:00-03:00). Antes de cada caso: banco limpo, relógio
- * no padrão e WireMock sem registros. Os usuários "organizador" (ativo) e "antigo" (inativo) são criados com uma senha
- * gerada na execução.
+ * no padrão e WireMock sem registros. Os usuários "organizador" (ativo) e "antigo" (inativo) são criados por SQL.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @Import({ApoioIntegracao.class, ApoioRelogio.class})
@@ -34,26 +33,23 @@ public abstract class IntegracaoHttp {
     @Autowired
     protected RelogioAjustavel relogio;
 
-    protected String senha;
-
     @BeforeEach
     void prepararAmbiente() {
         MassaBase.limpar(jdbc);
         relogio.voltarAoPadrao();
         provedorLlm.resetAll();
-        senha = MassaBase.senhaDeTeste();
-        MassaBase.criarUsuarios(jdbc, senha);
+        MassaBase.criarUsuarios(jdbc);
     }
 
     protected ClienteApi cliente() {
         return new ClienteApi(porta);
     }
 
-    /** Cliente com sessão do "organizador" aberta por {@code POST /api/sessao}. */
+    /** Cliente com a sessão do "organizador" aberta (sem passar pelo Google, que o teste não alcança). */
     protected ClienteApi clienteComSessao() {
         ClienteApi cliente = cliente();
-        Resposta entrada = cliente.entrar(MassaBase.ORGANIZADOR, senha);
-        assertThat(entrada.status()).as("entrada do organizador: %s", entrada).isEqualTo(200);
+        Resposta entrada = cliente.entrar(MassaBase.ORGANIZADOR);
+        assertThat(entrada.status()).as("entrada do organizador: %s", entrada).isEqualTo(204);
         assertThat(cliente.cookie(ClienteApi.COOKIE_SESSAO))
                 .as("cookie de sessão")
                 .isPresent();

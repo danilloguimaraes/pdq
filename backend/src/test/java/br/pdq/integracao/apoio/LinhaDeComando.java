@@ -38,7 +38,7 @@ public final class LinhaDeComando {
 
     /**
      * @param entrada linhas digitadas no terminal (cada uma termina com quebra de linha)
-     * @param argumentos por exemplo {@code usuario criar --login organizador}
+     * @param argumentos por exemplo {@code usuario criar --email organizador@exemplo.com}
      */
     public static Execucao executar(Banco banco, List<String> entrada, String... argumentos) {
         List<String> comando = new ArrayList<>();

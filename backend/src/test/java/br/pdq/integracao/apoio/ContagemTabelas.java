@@ -26,10 +26,20 @@ public final class ContagemTabelas {
                 .list();
     }
 
-    /** Quantidade de registros por tabela. */
+    /**
+     * Cadastro de acesso (usuários, papéis e atribuições): o apoio de teste o cria sob demanda para abrir a sessão,
+     * então ele não entra na prova de "nada gravado".
+     */
+    public static final java.util.Set<String> ACESSO =
+            java.util.Set.of("usuario", "usuario_papel", "jogo_organizador", "local_administrador");
+
+    /** Quantidade de registros por tabela, sem o cadastro de acesso. */
     public static Map<String, Long> contar(JdbcClient jdbc) {
         Map<String, Long> contagem = new TreeMap<>();
         for (String tabela : tabelas(jdbc)) {
+            if (ACESSO.contains(tabela)) {
+                continue;
+            }
             contagem.put(
                     tabela,
                     jdbc.sql("select count(*) from \"" + tabela + "\"")
