@@ -11,10 +11,10 @@ export const TEXTOS = {
   },
   t01: {
     titulo: "Entrar no PDQ",
-    usuario: "Usuário",
-    senha: "Senha",
-    entrar: "Entrar",
-    erro: "Usuário ou senha inválidos.",
+    entrar: "Entrar com Google",
+    naoCadastrado:
+      "Esta conta Google não está cadastrada no PDQ. Peça ao administrador para cadastrar o seu e-mail.",
+    inativo: "Seu acesso está desativado. Fale com o administrador.",
     sessaoExpirada: "Sua sessão expirou. Entre de novo.",
   },
   t02: {

@@ -29,13 +29,13 @@ import {
   entrarComoOrganizador,
   entrarDeNovo,
   esperarTelaDeEntrada,
-  informarCredenciais,
   itemDoMenu,
   sair,
   telaDeEntrada,
   tokenCsrf,
 } from "../apoio/sessao.ts";
-import { senhaDeTeste } from "../apoio/suporte.ts";
+import { comBanco } from "../apoio/banco.ts";
+import { abrirSessaoDeTeste, EMAIL_ORGANIZADOR } from "../apoio/suporte.ts";
 import { TEXTOS } from "../apoio/textos.ts";
 
 test.beforeEach(async () => {
@@ -71,7 +71,7 @@ test("CT-A001 (CA-01) usuário ativo entra, vê T-02 e abre T-03 sem novo login"
   await page.goto("/");
   await esperarTelaDeEntrada(page);
 
-  await informarCredenciais(page, "organizador", senhaDeTeste());
+  await abrirSessaoDeTeste(page);
 
   await expect(page).toHaveURL((url) => url.pathname === "/");
   await expect(page.getByRole("heading", { name: TEXTOS.t02.titulo, exact: true })).toBeVisible();
@@ -83,64 +83,35 @@ test("CT-A001 (CA-01) usuário ativo entra, vê T-02 e abre T-03 sem novo login"
   await expect(telaDeEntrada(page).titulo).toHaveCount(0);
 });
 
-test("CT-A002 (CA-02) senha errada mostra a mensagem de erro e continua em T-01", async ({
+test("CT-A002 (CA-02) conta Google que o PDQ não cadastrou mostra a mensagem e continua em T-01", async ({
   page,
 }) => {
-  await page.goto("/entrar");
-  await esperarTelaDeEntrada(page);
+  await page.goto("/entrar?erro=nao_cadastrado");
 
-  await informarCredenciais(page, "organizador", "senha-errada");
-
-  await expect(page.getByRole("alert")).toHaveText(TEXTOS.t01.erro);
+  await expect(page.getByRole("alert")).toHaveText(TEXTOS.t01.naoCadastrado);
   await expect(page).toHaveURL((url) => url.pathname === "/entrar");
-  const tela = telaDeEntrada(page);
-  await expect(tela.titulo).toBeVisible();
-  await expect(tela.usuario).toHaveValue("organizador");
-  await expect(tela.senha).toHaveValue("");
+  await expect(telaDeEntrada(page).titulo).toBeVisible();
+  await expect(telaDeEntrada(page).entrar).toBeEnabled();
 
   await page.goto("/");
   await esperarTelaDeEntrada(page);
 });
 
-test("CT-A003 (CA-03, RN-02) usuário inativo recebe a mesma mensagem do usuário inexistente", async ({
+test("CT-A003 (CA-03) usuário inativo não entra, e quem é desativado com a sessão aberta a perde", async ({
   page,
 }) => {
-  interface Tentativa {
-    texto: string;
-    status: number;
-    codigo: string | undefined;
-  }
+  await page.goto("/entrar?erro=inativo");
+  await expect(page.getByRole("alert")).toHaveText(TEXTOS.t01.inativo);
+  await expect(page).toHaveURL((url) => url.pathname === "/entrar");
 
-  // Status e corpo lidos antes de qualquer navegação: o navegador descarta o corpo depois dela.
-  async function tentarEntrar(login: string): Promise<Tentativa> {
-    await page.goto("/entrar");
-    await esperarTelaDeEntrada(page);
-    const [resposta] = await Promise.all([
-      page.waitForResponse(
-        (r) => new URL(r.url()).pathname === "/api/sessao" && r.request().method() === "POST",
-      ),
-      informarCredenciais(page, login, senhaDeTeste()),
-    ]);
-    const status = resposta.status();
-    const corpo = (await resposta.json()) as { codigo?: string };
-    const alerta = page.getByRole("alert");
-    await expect(alerta).toHaveText(TEXTOS.t01.erro);
-    await expect(page).toHaveURL((url) => url.pathname === "/entrar");
-    return { texto: ((await alerta.textContent()) ?? "").trim(), status, codigo: corpo.codigo };
-  }
+  await entrarComoOrganizador(page);
+  await comBanco(async (cliente) => {
+    await cliente.query("update usuario set ativo = false where email = $1", [EMAIL_ORGANIZADOR]);
+  });
 
-  const inativo = await tentarEntrar("antigo");
-  const inexistente = await tentarEntrar("ninguem");
-
-  expect(inativo.texto).toBe(TEXTOS.t01.erro);
-  expect(inexistente.texto).toBe(inativo.texto);
-  expect(inativo.status).toBe(401);
-  expect(inexistente.status).toBe(401);
-  expect(inativo.codigo).toBe("credenciais_invalidas");
-  expect(inexistente.codigo).toBe(inativo.codigo);
-
-  await page.goto("/");
+  await page.goto("/jogadores");
   await esperarTelaDeEntrada(page);
+  await expect(page.locator("body")).not.toContainText("Naaldi");
 });
 
 test("CT-A004 (CA-04, RN-01, RNF-20) sem sessão, toda rota da SPA leva a T-01 sem dado nenhum", async ({

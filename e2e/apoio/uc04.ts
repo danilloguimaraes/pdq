@@ -4,7 +4,7 @@ import { expect, type APIResponse, type Locator, type Page } from "@playwright/t
 import { comBanco } from "./banco.ts";
 import { roteirizar } from "./llm-falso.ts";
 import { criarMassaBase } from "./massa-base.ts";
-import { ajustarRelogio, senhaDeTeste } from "./suporte.ts";
+import { ajustarRelogio, abrirSessaoDeTeste } from "./suporte.ts";
 
 /** "Hoje" dos CTs de partidas da mensalidade (08, Relógio: CA-136 e CA-146 usam 17/12/2026). */
 export const AGORA_PARTIDAS = "2026-12-17T10:00:00-03:00";
@@ -107,9 +107,7 @@ export function acao(escopo: Page | Locator, nome: string | RegExp): Locator {
 /** Entra em T-01 como "organizador" com a senha de teste. */
 export async function entrar(page: Page): Promise<void> {
   await page.goto("/entrar");
-  await page.getByLabel("Usuário", { exact: true }).fill("organizador");
-  await page.getByLabel("Senha", { exact: true }).fill(senhaDeTeste());
-  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await abrirSessaoDeTeste(page);
   await expect(page).not.toHaveURL(/\/entrar/);
 }
 

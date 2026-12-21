@@ -1,12 +1,6 @@
 // Textos de T-01, T-03 e T-04 usados pelos CTs do UC-02, copiados de 05-ux.md (seção Textos).
 // Mudança de texto na UX muda este arquivo, não os CTs.
 
-export const TEXTOS_ENTRADA = {
-  usuario: "Usuário",
-  senha: "Senha",
-  entrar: "Entrar",
-} as const;
-
 export const TEXTOS_JOGADORES = {
   // Comum aos formulários
   camposInvalidos: "Corrija os campos marcados. Nada foi salvo.",

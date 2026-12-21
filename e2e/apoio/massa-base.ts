@@ -6,7 +6,8 @@ import {
   ajustarRelogio,
   criarUsuario,
   limparBanco,
-  senhaDeTeste,
+  EMAIL_ANTIGO,
+  EMAIL_ORGANIZADOR,
 } from "./suporte.ts";
 
 /** Bit do dia da semana em configuracao_dias_jogo.dias_semana: bit 0 = segunda ... bit 6 = domingo. */
@@ -27,7 +28,7 @@ export interface OpcoesMassaBase {
 
 /**
  * Banco limpo, relógio em 2026-12-16T10:00-03:00, LLM falso reiniciado e:
- * usuários "organizador" (ativo) e "antigo" (inativo); local "Fair Play";
+ * usuários "organizador" (ativo, papel organizador) e "antigo" (inativo); local "Fair Play";
  * avulso 2500 e mensalidade 12000 (vencimento dia 10) desde 2026-12-01;
  * dias de jogo "quinta" desde 2026-12-01.
  */
@@ -37,9 +38,8 @@ export async function criarMassaBase(opcoes: OpcoesMassaBase = {}): Promise<void
   await ajustarRelogio(AGORA_PADRAO);
   await reiniciarLlmFalso();
 
-  const senha = senhaDeTeste();
-  await criarUsuario("organizador", senha, true);
-  await criarUsuario("antigo", senha, false);
+  await criarUsuario(EMAIL_ORGANIZADOR, ["organizador"], true);
+  await criarUsuario(EMAIL_ANTIGO, ["organizador"], false);
 
   await comBanco(async (cliente) => {
     await cliente.query("insert into local (nome, nome_chave) values ($1, $2)", [
