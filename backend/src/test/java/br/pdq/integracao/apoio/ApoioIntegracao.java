@@ -13,13 +13,14 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
 /**
- * Ambiente dos testes de integração (ADR-10): Postgres 18 descartável do Testcontainers e WireMock no lugar
+ * Ambiente dos testes de integração (ADR-10): Postgres 18 descartável do Testcontainers (outra versão: {@code -Dpdq.teste.postgres=postgres:16}) e WireMock no lugar
  * do provedor de LLM. Uso: {@code @SpringBootTest @Import(ApoioIntegracao.class) @ActiveProfiles("integracao")}.
  */
 @TestConfiguration(proxyBeanMethods = false)
 public class ApoioIntegracao {
 
-    public static final DockerImageName IMAGEM_POSTGRES = DockerImageName.parse("postgres:18");
+    public static final DockerImageName IMAGEM_POSTGRES =
+            DockerImageName.parse(System.getProperty("pdq.teste.postgres", "postgres:18"));
 
     @Bean
     @ServiceConnection
